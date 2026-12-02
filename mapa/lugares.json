@@ -983,6 +983,254 @@
 "y": 1958,
 "u": "geografía/pueblos/mouth-o'-gargoyles",
 "r": ""
+},
+{
+"n": "Tower Hlithal",
+"t": "castillo",
+"x": 3771,
+"y": 289
+},
+{
+"n": "Abandoned Keep",
+"t": "castillo",
+"x": 3233,
+"y": 962
+},
+{
+"n": "Forgotten Keep",
+"t": "castillo",
+"x": 3686,
+"y": 1307
+},
+{
+"n": "Tower of Ruin",
+"t": "castillo",
+"x": 4490,
+"y": 758
+},
+{
+"n": "Tower Tranquil",
+"t": "castillo",
+"x": 5576,
+"y": 616
+},
+{
+"n": "Orvaskyte Keep",
+"t": "castillo",
+"x": 5423,
+"y": 2070,
+"u": "geografía/otros-lugares/orvaskyte-keep",
+"r": ""
+},
+{
+"n": "Mage Keep",
+"t": "castillo",
+"x": 3340,
+"y": 2696
+},
+{
+"n": "Bloodtower",
+"t": "castillo",
+"x": 3096,
+"y": 3444
+},
+{
+"n": "Castle Nacacia",
+"t": "castillo",
+"x": 4611,
+"y": 301
+},
+{
+"n": "Well of Dragons",
+"t": "sitio",
+"x": 1371,
+"y": 842
+},
+{
+"n": "Elfmound",
+"t": "sitio",
+"x": 4808,
+"y": 1022
+},
+{
+"n": "Realm of the Wailing Fog",
+"t": "sitio",
+"x": 5379,
+"y": 1187
+},
+{
+"n": "The Monolith",
+"t": "sitio",
+"x": 3602,
+"y": 3303
+},
+{
+"n": "Tomb of Chonis",
+"t": "sitio",
+"x": 5031,
+"y": 2323,
+"u": "geografía/otros-lugares/tomb-of-chonis",
+"r": ""
+},
+{
+"n": "Cliffs of Karthaut",
+"t": "sitio",
+"x": 5052,
+"y": 3403
+},
+{
+"n": "Stonewoods",
+"t": "region2",
+"x": 3875,
+"y": 374,
+"rot": -18.0
+},
+{
+"n": "Semberholme",
+"t": "region2",
+"x": 5807,
+"y": 505,
+"rot": 62.0,
+"u": "geografía/vecinos-del-reino/semberholme",
+"r": ""
+},
+{
+"n": "Moander's Footstep",
+"t": "region2",
+"x": 3213,
+"y": 307,
+"rot": -12.0
+},
+{
+"n": "The Quarter of Emptiness",
+"t": "region2",
+"x": 2073,
+"y": 309
+},
+{
+"n": "High Moors",
+"t": "region2",
+"x": 3073,
+"y": 1117,
+"rot": -25.0,
+"u": "geografía/otros-lugares/high-moors",
+"r": ""
+},
+{
+"n": "Tempest Valley",
+"t": "paraje",
+"x": 3251,
+"y": 1257,
+"rot": -12.0
+},
+{
+"n": "Infested Hills",
+"t": "region2",
+"x": 5672,
+"y": 1921,
+"rot": 20.0
+},
+{
+"n": "Sunset Vale",
+"t": "region2",
+"x": 456,
+"y": 2539,
+"rot": -25.0
+},
+{
+"n": "Fens of Tun",
+"t": "paraje",
+"x": 1867,
+"y": 1973,
+"rot": 22.0
+},
+{
+"n": "Hunter's Hills",
+"t": "paraje",
+"x": 4125,
+"y": 254
+},
+{
+"n": "Mount Rausrawna",
+"t": "paraje",
+"x": 4265,
+"y": 371,
+"rot": 18.0
+},
+{
+"n": "Twin Peaks of Urlspur",
+"t": "paraje",
+"x": 5494,
+"y": 458,
+"rot": -55.0
+},
+{
+"n": "Thunder Gap",
+"t": "paraje",
+"x": 5719,
+"y": 947,
+"u": "geografía/otros-lugares/thunder-gap",
+"r": ""
+},
+{
+"n": "Yellow Snake Pass",
+"t": "paraje",
+"x": 1573,
+"y": 1102
+},
+{
+"n": "The Neck",
+"t": "paraje",
+"x": 5554,
+"y": 2966
+},
+{
+"n": "The Skeleton Shore",
+"t": "paraje",
+"x": 5023,
+"y": 3338,
+"rot": -35.0
+},
+{
+"n": "Castaway Coast",
+"t": "paraje",
+"x": 4094,
+"y": 3574,
+"rot": -10.0
+},
+{
+"n": "Falls of Tumbling Stars",
+"t": "paraje",
+"x": 5182,
+"y": 532
+},
+{
+"n": "The Warm Waterfall",
+"t": "paraje",
+"x": 3082,
+"y": 1368
+},
+{
+"n": "Bridge of Fallen Men",
+"t": "paraje",
+"x": 2392,
+"y": 3095,
+"u": "geografía/otros-lugares/bridge-of-fallen-men",
+"r": ""
+},
+{
+"n": "Calantar's Bridge",
+"t": "paraje",
+"x": 3881,
+"y": 2307,
+"u": "geografía/rutas/calantar's-bridge",
+"r": "En Calantar's Bridge y sus alrededores tuvieron lugar varios episodios de la crisis de los ghazneths."
+},
+{
+"n": "Masoner's Bridge",
+"t": "paraje",
+"x": 4515,
+"y": 1377
 }
 ]
 }

@@ -629,7 +629,7 @@
    "capa": "principales",
    "tipo": "linea",
    "clase": "camino-principal",
-   "nombre": "",
+   "nombre": "Way of the Manticore",
    "desc": "",
    "u": "",
    "ancho": 5,
@@ -692,14 +692,19 @@
      "a": null,
      "b": null
     }
-   ]
+   ],
+   "rotulo": {
+    "activo": true,
+    "texto": "Way of the Manticore",
+    "pos": 50
+   }
   },
   {
    "id": "tmwu11dv1f40",
    "capa": "principales",
    "tipo": "linea",
    "clase": "camino-principal",
-   "nombre": "",
+   "nombre": "Way of the Manticore",
    "desc": "",
    "u": "",
    "ancho": 5,
@@ -772,7 +777,7 @@
    "capa": "principales",
    "tipo": "linea",
    "clase": "camino-principal",
-   "nombre": "",
+   "nombre": "Way of the Manticore",
    "desc": "",
    "u": "",
    "ancho": 5,
@@ -842,7 +847,7 @@
    "capa": "principales",
    "tipo": "linea",
    "clase": "camino-principal",
-   "nombre": "",
+   "nombre": "Way of the Manticore",
    "desc": "",
    "u": "",
    "ancho": 5,
