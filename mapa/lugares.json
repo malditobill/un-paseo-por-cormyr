@@ -21,8 +21,8 @@
 {
 "n": "Marsember",
 "t": "ciudad",
-"x": 4195,
-"y": 2554,
+"x": 4152,
+"y": 2562,
 "dx": -69.0,
 "dy": 25.0,
 "u": "geografía/ciudades/marsember",
@@ -151,8 +151,8 @@
 {
 "n": "Gray Oaks",
 "t": "caserio",
-"x": 3724,
-"y": 2275,
+"x": 3833,
+"y": 2201,
 "dx": -100.0,
 "dy": 26.0,
 "u": "geografía/pueblos/gray-oaks",
@@ -267,16 +267,16 @@
 {
 "n": "Ghars",
 "t": "pueblo",
-"x": 5000,
-"y": 1861,
+"x": 5053,
+"y": 1853,
 "u": "geografía/pueblos/ghars",
 "r": "Ghars vive a la sombra de una guarnición de Purple Dragons que patrulla al norte y al este del Vast Swamp, y su suerte es estar justo dentro del alcance de las incursiones que salen de esa ciénaga. Fue una aldea, y la guarnición la hizo crecer hasta pueblo de…"
 },
 {
 "n": "Gladehap",
 "t": "aldea",
-"x": 4108,
-"y": 2134,
+"x": 4210,
+"y": 2154,
 "dx": 1.0,
 "u": "geografía/pueblos/gladehap",
 "r": "Gladehap ocupa el lecho de un lago seco junto al Way of the Manticore, al oeste de Wheloon. La hondonada, al norte del camino, se llama Lost Lake. El lago desapareció cuando una batalla entre magos, que se disputaban sus surlfish plateados, rompió las rocas…"
@@ -304,8 +304,8 @@
 {
 "n": "Wheloon",
 "t": "pueblo",
-"x": 4668,
-"y": 2291,
+"x": 4634,
+"y": 2306,
 "u": "geografía/pueblos/wheloon",
 "r": "Wheloon se extiende a ambos lados del Wyvernflow, sin murallas ni barreras naturales, en calles sinuosas sobre terreno de colinas. Sus techos de pizarra verde brillan al sol: la pizarra local se vuelve verde brillante con el sol, y de ahí sus «jade towers».…"
 },
@@ -530,8 +530,8 @@
 {
 "n": "Teziir",
 "t": "extranjera",
-"x": 4764,
-"y": 3594,
+"x": 4732,
+"y": 3639,
 "dx": -35.0,
 "dy": 25.0
 },
@@ -562,8 +562,8 @@
 {
 "n": "Berdusk",
 "t": "extranjera",
-"x": 183,
-"y": 4003,
+"x": 192,
+"y": 3969,
 "u": "geografía/ciudades/berdusk",
 "r": "Berdusk tiene fama de amable. La llaman la Jewel of the Vale, y es la ciudad del Sunset Vale adonde se va a firmar la paz, a escuchar música y a estudiar canciones. Se asienta junto al Chionthar, en un tramo donde el río se pone difícil: aguas arriba están…"
 },
@@ -605,8 +605,8 @@
 {
 "n": "Smuggler's Stone",
 "t": "aldea",
-"x": 5123,
-"y": 2657,
+"x": 5120,
+"y": 2697,
 "dx": -111.0,
 "dy": 38.0
 },
@@ -619,16 +619,16 @@
 {
 "n": "Battlerise",
 "t": "caserio",
-"x": 5517,
-"y": 2611,
+"x": 5496,
+"y": 2575,
 "dx": -50.0,
 "dy": 18.0
 },
 {
 "n": "Pros",
 "t": "aldea",
-"x": 3685,
-"y": 3652,
+"x": 3650,
+"y": 3677,
 "u": "geografía/pueblos/pros",
 "r": "Pros es un puerto de la Dragon Coast, cerca de la ciudad de Elversult. En 1374 no forma parte de Cormyr."
 },
@@ -707,6 +707,282 @@
 "t": "region2",
 "x": 2187,
 "y": 749
+},
+{
+"n": "Rasilith",
+"t": "aldea",
+"x": 2910,
+"y": 247
+},
+{
+"n": "Ruins of Amazandar",
+"t": "ruina",
+"x": 3844,
+"y": 442
+},
+{
+"n": "Lundeth",
+"t": "aldea",
+"x": 1862,
+"y": 593
+},
+{
+"n": "Thandril",
+"t": "sitio",
+"x": 2207,
+"y": 645
+},
+{
+"n": "Gwarch",
+"t": "aldea",
+"x": 3547,
+"y": 655,
+"u": "geografía/otros-lugares/gwarch",
+"r": ""
+},
+{
+"n": "Skullwatch",
+"t": "aldea",
+"x": 1142,
+"y": 927
+},
+{
+"n": "Ladydove",
+"t": "sitio",
+"x": 1346,
+"y": 973
+},
+{
+"n": "Slingdyke",
+"t": "castillo",
+"x": 4218,
+"y": 1104,
+"u": "geografía/castillos/slingdyke",
+"r": ""
+},
+{
+"n": "Aris",
+"t": "castillo",
+"x": 2119,
+"y": 1188
+},
+{
+"n": "Redspring",
+"t": "aldea",
+"x": 3881,
+"y": 1275,
+"u": "geografía/otros-lugares/redspring",
+"r": ""
+},
+{
+"n": "Thunderholme",
+"t": "sitio",
+"x": 5683,
+"y": 1452,
+"u": "geografía/otros-lugares/thunderholme",
+"r": ""
+},
+{
+"n": "Swampgate",
+"t": "aldea",
+"x": 2271,
+"y": 1622
+},
+{
+"n": "Wyrmhall",
+"t": "aldea",
+"x": 1914,
+"y": 1637
+},
+{
+"n": "Nyka's Rest",
+"t": "aldea",
+"x": 2157,
+"y": 1701
+},
+{
+"n": "Highcastle",
+"t": "aldea",
+"x": 5761,
+"y": 1718,
+"u": "geografía/pueblos/highcastle",
+"r": "Highcastle no es cormyrense en 1374 DR. Formaba parte de los Dalelands, con el resto de High Dale, y solo pasó a ser protectorado de Cormyr tras la guerra con Sembia (1485–1486 DR). Que figure en esta wiki se debe a lo que vendrá después, y a un vecino que ya…"
+},
+{
+"n": "Hidden Vale",
+"t": "aldea",
+"x": 5576,
+"y": 1744
+},
+{
+"n": "Corm Orp",
+"t": "aldea",
+"x": 686,
+"y": 1780
+},
+{
+"n": "Besert",
+"t": "aldea",
+"x": 5201,
+"y": 1770
+},
+{
+"n": "Threetrees",
+"t": "aldea",
+"x": 2133,
+"y": 1859
+},
+{
+"n": "Swords Hollow",
+"t": "aldea",
+"x": 2168,
+"y": 2007
+},
+{
+"n": "Golden Ruins",
+"t": "ruina",
+"x": 4962,
+"y": 2000
+},
+{
+"n": "Skull Crag",
+"t": "ruina",
+"x": 2557,
+"y": 2176,
+"u": "geografía/territorios-y-ruinas/skull-crag",
+"r": "Skull Crag ocupa un espolón de cima plana que domina el High Road a lo largo de kilómetros en ambas direcciones. El espolón es del Old Blind Mage Mountain y ofrece una posición ideal para una base militar. La fuerza militar protege a todos los que se instalan…"
+},
+{
+"n": "Ongul's Water",
+"t": "aldea",
+"x": 4357,
+"y": 2241,
+"u": "geografía/otros-lugares/ongul's-water",
+"r": ""
+},
+{
+"n": "Kallamarn",
+"t": "aldea",
+"x": 4060,
+"y": 2264
+},
+{
+"n": "Maloren's Rest",
+"t": "aldea",
+"x": 2118,
+"y": 2322,
+"u": "geografía/otros-lugares/maloren's-rest",
+"r": ""
+},
+{
+"n": "Azoun's Hold",
+"t": "castillo",
+"x": 5658,
+"y": 2526
+},
+{
+"n": "Kirinwood",
+"t": "aldea",
+"x": 5314,
+"y": 2689,
+"u": "geografía/pueblos/kirinwood",
+"r": ""
+},
+{
+"n": "Greatgaunt",
+"t": "pueblo",
+"x": 2455,
+"y": 2868
+},
+{
+"n": "Nalufaen",
+"t": "aldea",
+"x": 4090,
+"y": 2870
+},
+{
+"n": "Dawngleam",
+"t": "extranjera",
+"x": 5533,
+"y": 2916,
+"u": "geografía/ciudades/dawngleam",
+"r": ""
+},
+{
+"n": "Telvanlu",
+"t": "aldea",
+"x": 3511,
+"y": 2986
+},
+{
+"n": "Accardi",
+"t": "aldea",
+"x": 5545,
+"y": 3038
+},
+{
+"n": "Valkur's Roar",
+"t": "aldea",
+"x": 3119,
+"y": 3141
+},
+{
+"n": "Fort Helm",
+"t": "castillo",
+"x": 2102,
+"y": 3183
+},
+{
+"n": "Corsuor",
+"t": "aldea",
+"x": 4875,
+"y": 3221
+},
+{
+"n": "Proskur",
+"t": "extranjera",
+"x": 2266,
+"y": 3240,
+"u": "geografía/ciudades/proskur",
+"r": ""
+},
+{
+"n": "Haunted Ilipur",
+"t": "ruina",
+"x": 3509,
+"y": 3498
+},
+{
+"n": "Reddansyr",
+"t": "aldea",
+"x": 5091,
+"y": 3645
+},
+{
+"n": "Smuggler's Bank",
+"t": "aldea",
+"x": 5092,
+"y": 3768
+},
+{
+"n": "Easting",
+"t": "aldea",
+"x": 1291,
+"y": 3867
+},
+{
+"n": "Fendarl's Gate",
+"t": "aldea",
+"x": 579,
+"y": 3874
+},
+{
+"n": "Mouth o' Gargoyles",
+"t": "aldea",
+"x": 3787,
+"y": 1958,
+"u": "geografía/pueblos/mouth-o'-gargoyles",
+"r": ""
 }
 ]
 }
