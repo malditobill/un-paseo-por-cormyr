@@ -10,6 +10,9 @@
   // «Mostrar todo»: zoom al que íconos, nombres y líneas tienen su tamaño de estilo. Fuera de ese zoom crecen y
   // achican con el mapa, como en una lámina impresa; 3,6 iguala la proporción de letras y símbolos del mapa de 1479.
   const ZREF = 3.6
+  // Vista normal: las líneas tienen su grosor de estilo desde este zoom; de más lejos adelgazan con el mapa
+  // (a la vista inicial, ~2,4, quedan a ~0,4), con un piso para que no desaparezcan.
+  const ZLINEA = 3.75
   let W = 6144, H = 4096 // se reemplazan con las medidas de lugares.json
   const TIPOS = { region: "Región mayor", region2: "Región menor", paraje: "Paraje" } // el resto, desde iconos.js
   // Estilos de fábrica por tipo de lugar; web/mapa/estilos.json (editor) los reemplaza.
@@ -304,7 +307,7 @@
     const pintar = () => {
       cargarFuentes(datosTrazos.trazos.map((t) => t.rotulo && t.rotulo.activo && t.rotulo.fuente).filter(Boolean))
       T.dibujar(svg, datosTrazos, { editar: EDITAR, escala: 2 ** ((escalaMapa ? ZREF : map.getZoom()) - Z), zoom: map.getZoom(),
-        todo: verTodo || escalaMapa, kLinea: kObj() })
+        todo: verTodo || escalaMapa, kLinea: escalaMapa ? kObj() : Math.min(1, Math.max(0.3, 2 ** (map.getZoom() - ZLINEA))) })
       capasOcultas.forEach((id) => svg.querySelectorAll(`.capa[data-capa="${id}"]`).forEach((g) => (g.style.display = "none")))
       svg.querySelectorAll(".trazo-zona").forEach((g) => g.classList.toggle("activa", zonaActiva.has(g.dataset.nombre)))
       // nombres de regiones con zona: en granate

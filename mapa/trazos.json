@@ -12,14 +12,14 @@
    "nombre": "Caminos secundarios",
    "clase": "camino-secundario",
    "visible": true,
-   "zoom": 3
+   "zoom": 0
   },
   {
    "id": "senderos",
    "nombre": "Senderos",
    "clase": "sendero",
    "visible": true,
-   "zoom": 3.5
+   "zoom": 3
   },
   {
    "id": "fronteras",
