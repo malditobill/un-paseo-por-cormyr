@@ -186,9 +186,9 @@
       centro: ["50%", "50%", "translate(-50%,-50%)", "center"],
     }
     // contorno en em: acompaña el tamaño de la letra (también cuando «Mostrar todo» la escala)
-    const halo = (e) => {
+    const halo = (e, mult = 1) => {
       if (!e.contorno) return "none"
-      const fs = +e.tamTexto || 16, w = (+e.contornoAncho || 2) / fs, c = e.contornoColor || "#faf7ee", out = []
+      const fs = +e.tamTexto || 16, w = ((+e.contornoAncho || 2) * mult) / fs, c = e.contornoColor || "#faf7ee", out = []
       for (let a = 0; a < 360; a += 30) out.push(`${(Math.cos((a * Math.PI) / 180) * w).toFixed(4)}em ${(Math.sin((a * Math.PI) / 180) * w).toFixed(4)}em 0 ${c}`)
       out.push(`0 0 ${(w + 2 / fs).toFixed(4)}em ${c}`)
       return out.join(",")
@@ -201,6 +201,7 @@
           `font-weight:${e.peso};font-style:${e.cursiva ? "italic" : "normal"};text-transform:${e.mayus ? "uppercase" : "none"};` +
           `letter-spacing:${e.espaciado}em;color:${e.color};text-shadow:${halo(e)};left:${p[0]};top:${p[1]};transform-origin:${p[3]}}` +
           `.mapa-lienzo.lejos .lugar-${t} .et{font-size:calc(var(--fs)*.62)!important}` +
+          `.mapa-lienzo.todo .lugar-${t} .et{text-shadow:${halo(e, 1.7)}}` + // «Mostrar todo»: contorno más firme
           `.mapa-lienzo.oz-${t} .lugar-${t}{display:none}\n`
       }
       estiloCss.textContent = css
@@ -418,10 +419,38 @@
       map.flyTo(m.getLatLng(), Math.max(map.getZoom(), map.getMinZoom() + 1.5))
       map.once("moveend", () => m.fire("click"))
     })
+    // «Mostrar todo»: dos reguladores para el dibujo de fondo (cuánto se ve y cuánto sepia), recordados en el navegador
+    const AJ = "mapa-dibujo"
+    let aj = { op: 60, sep: 40 }
+    try { aj = Object.assign(aj, JSON.parse(localStorage.getItem(AJ) || "{}")) } catch (e) {}
+    const aplicarAj = () => {
+      lienzo.style.setProperty("--dibujo-op", aj.op / 100)
+      lienzo.style.setProperty("--dibujo-sep", aj.sep / 100)
+    }
+    aplicarAj()
+    const AjCtl = L.Control.extend({
+      onAdd() {
+        const d = L.DomUtil.create("div", "mapa-ajustes")
+        d.innerHTML =
+          `<label>Dibujo <input type="range" min="20" max="100" step="5" data-k="op" value="${aj.op}" aria-label="Intensidad del dibujo"><output>${aj.op}%</output></label>` +
+          `<label>Sepia <input type="range" min="0" max="100" step="5" data-k="sep" value="${aj.sep}" aria-label="Tono sepia del dibujo"><output>${aj.sep}%</output></label>`
+        d.querySelectorAll("input").forEach((i) => i.addEventListener("input", () => {
+          aj[i.dataset.k] = +i.value
+          i.nextElementSibling.textContent = i.value + "%"
+          aplicarAj()
+          try { localStorage.setItem(AJ, JSON.stringify(aj)) } catch (e) {}
+        }))
+        L.DomEvent.disableClickPropagation(d)
+        L.DomEvent.disableScrollPropagation(d)
+        return d
+      },
+    })
+    const ajCtl = new AjCtl({ position: "topleft" })
     const todo = barra.querySelector(".mapa-todo")
     todo.addEventListener("click", () => {
       escalaMapa = !escalaMapa
       todo.setAttribute("aria-pressed", escalaMapa)
+      escalaMapa ? ajCtl.addTo(map) : ajCtl.remove()
       zonas(); reescalar(); pintar()
     })
     const completa = barra.querySelector(".mapa-completa")
