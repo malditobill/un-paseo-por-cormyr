@@ -104,6 +104,9 @@
     barra.innerHTML =
       '<input type="search" class="mapa-buscar" placeholder="Buscar un lugar…" list="mapa-lista" aria-label="Buscar un lugar">' +
       '<datalist id="mapa-lista">' + lugares.map((l) => `<option value="${esc(l.n)}">`).join("") + "</datalist>" +
+      '<div class="mapa-ajustes">' +
+      '<label>Dibujo <input type="range" min="20" max="100" step="5" data-k="op" aria-label="Intensidad del dibujo"><output></output></label>' +
+      '<label>Sepia <input type="range" min="0" max="100" step="5" data-k="sep" aria-label="Tono sepia del dibujo"><output></output></label></div>' +
       '<button type="button" class="mapa-boton mapa-todo" aria-pressed="false" title="Ver todos los lugares y nombres a cualquier zoom, a escala del mapa">Mostrar todo</button>' +
       '<button type="button" class="mapa-boton mapa-completa" aria-pressed="false">Pantalla completa</button>'
     el.append(barra, lienzo)
@@ -419,38 +422,29 @@
       map.flyTo(m.getLatLng(), Math.max(map.getZoom(), map.getMinZoom() + 1.5))
       map.once("moveend", () => m.fire("click"))
     })
-    // «Mostrar todo»: dos reguladores para el dibujo de fondo (cuánto se ve y cuánto sepia), recordados en el navegador
+    // Dos reguladores del dibujo de fondo (cuánto se ve y cuánto sepia), en la barra y siempre disponibles.
+    // Guardan un juego de valores para la vista normal y otro para «Mostrar todo»; el navegador los recuerda.
     const AJ = "mapa-dibujo"
-    let aj = { op: 60, sep: 40 }
-    try { aj = Object.assign(aj, JSON.parse(localStorage.getItem(AJ) || "{}")) } catch (e) {}
+    let aj = { normal: { op: 100, sep: 0 }, todo: { op: 60, sep: 40 } }
+    try { const g = JSON.parse(localStorage.getItem(AJ) || "{}"); if (g.normal) Object.assign(aj.normal, g.normal); if (g.todo) Object.assign(aj.todo, g.todo) } catch (e) {}
+    const ajuste = barra.querySelector(".mapa-ajustes")
     const aplicarAj = () => {
-      lienzo.style.setProperty("--dibujo-op", aj.op / 100)
-      lienzo.style.setProperty("--dibujo-sep", aj.sep / 100)
+      const v = aj[escalaMapa ? "todo" : "normal"]
+      lienzo.style.setProperty("--dibujo-op", v.op / 100)
+      lienzo.style.setProperty("--dibujo-sep", v.sep / 100)
+      ajuste.querySelectorAll("input").forEach((i) => { i.value = v[i.dataset.k]; i.nextElementSibling.textContent = v[i.dataset.k] + "%" })
     }
+    ajuste.querySelectorAll("input").forEach((i) => i.addEventListener("input", () => {
+      aj[escalaMapa ? "todo" : "normal"][i.dataset.k] = +i.value
+      aplicarAj()
+      try { localStorage.setItem(AJ, JSON.stringify(aj)) } catch (e) {}
+    }))
     aplicarAj()
-    const AjCtl = L.Control.extend({
-      onAdd() {
-        const d = L.DomUtil.create("div", "mapa-ajustes")
-        d.innerHTML =
-          `<label>Dibujo <input type="range" min="20" max="100" step="5" data-k="op" value="${aj.op}" aria-label="Intensidad del dibujo"><output>${aj.op}%</output></label>` +
-          `<label>Sepia <input type="range" min="0" max="100" step="5" data-k="sep" value="${aj.sep}" aria-label="Tono sepia del dibujo"><output>${aj.sep}%</output></label>`
-        d.querySelectorAll("input").forEach((i) => i.addEventListener("input", () => {
-          aj[i.dataset.k] = +i.value
-          i.nextElementSibling.textContent = i.value + "%"
-          aplicarAj()
-          try { localStorage.setItem(AJ, JSON.stringify(aj)) } catch (e) {}
-        }))
-        L.DomEvent.disableClickPropagation(d)
-        L.DomEvent.disableScrollPropagation(d)
-        return d
-      },
-    })
-    const ajCtl = new AjCtl({ position: "topleft" })
     const todo = barra.querySelector(".mapa-todo")
     todo.addEventListener("click", () => {
       escalaMapa = !escalaMapa
       todo.setAttribute("aria-pressed", escalaMapa)
-      escalaMapa ? ajCtl.addTo(map) : ajCtl.remove()
+      aplicarAj()
       zonas(); reescalar(); pintar()
     })
     const completa = barra.querySelector(".mapa-completa")

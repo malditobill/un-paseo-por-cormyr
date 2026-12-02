@@ -22,13 +22,12 @@
 /* en pantalla completa el lienzo toma todo el alto libre: sin proporción fija ni tope de altura */
 #mapa-reino.pantalla-completa .mapa-lienzo { flex: 1 1 auto; height: auto; aspect-ratio: auto; max-height: none; min-height: 0; }
 
-/* «Mostrar todo»: el dibujo de fondo se aclara y entona en sepia (reguladores dentro del mapa) */
-.mapa-lienzo.todo .leaflet-tile-pane { opacity: var(--dibujo-op, .6); filter: sepia(var(--dibujo-sep, .4)); }
-.mapa-ajustes { background: #fcfaf6; border: 1px solid #b08d3c; border-radius: 4px; padding: .35rem .6rem; color: #262040;
-  font-family: var(--bodyFont), Georgia, serif; font-size: .85rem; }
-.mapa-ajustes label { display: grid; grid-template-columns: 3.4rem 7.5rem 2.6rem; align-items: center; gap: .3rem; margin: .1rem 0; }
-.mapa-ajustes input[type=range] { width: 100%; margin: 0; accent-color: #3d3265; }
-.mapa-ajustes output { text-align: right; font-variant-numeric: tabular-nums; color: #5d5574; }
+/* dibujo de fondo: intensidad y sepia, desde los reguladores de la barra */
+.mapa-lienzo .leaflet-tile-pane { opacity: var(--dibujo-op, 1); filter: sepia(var(--dibujo-sep, 0)); }
+.mapa-ajustes { display: flex; gap: .9rem; align-items: center; flex-wrap: wrap; color: var(--darkgray); font-size: .85rem; }
+.mapa-ajustes label { display: flex; align-items: center; gap: .35rem; margin: 0; }
+.mapa-ajustes input[type=range] { width: 7rem; margin: 0; accent-color: var(--secondary); }
+.mapa-ajustes output { min-width: 2.4rem; font-variant-numeric: tabular-nums; color: var(--gray); }
 
 /* lugares */
 .lugar { background: none; border: 0; }
