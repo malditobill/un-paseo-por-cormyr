@@ -30,6 +30,14 @@
     centro.prepend(b)
     aplicar(leer())
   }
+  // Entradas cortadas con «…» en el explorador y los retroenlaces (2026-12-02): al pasar el mouse muestran el título
+  // completo. Delegado en el documento porque el explorador se arma y se rehace en el navegador.
+  document.addEventListener("mouseover", (e) => {
+    const a = e.target.closest && e.target.closest(".explorer-content a.nav-file-title, .backlinks li a")
+    if (!a) return
+    if (a.scrollWidth > a.clientWidth + 1) { if (!a.title) a.title = a.textContent.trim() }
+    else if (a.title === a.textContent.trim()) a.removeAttribute("title")
+  })
   html.classList.toggle("cronica-ancha", leer()) // antes de pintar, para que no salte
   document.addEventListener("nav", poner)
   if (document.readyState !== "loading") poner()

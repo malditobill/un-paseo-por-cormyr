@@ -13,7 +13,7 @@
   "tam": 40,
   "tamTexto": 25,
   "peso": 700,
-  "color": "#3d3265",
+  "color": "#2b2440",
   "zoom": 0,
   "posicion": "abajo"
  },
@@ -31,7 +31,7 @@
   "tam": 30,
   "tamTexto": 21,
   "peso": 700,
-  "color": "#3d3265",
+  "color": "#2b2440",
   "zoom": 0,
   "posicion": "derecha"
  },
@@ -49,7 +49,7 @@
   "tam": 30,
   "tamTexto": 21,
   "peso": 700,
-  "color": "#3d3265",
+  "color": "#2b2440",
   "zoom": 0,
   "posicion": "derecha"
  },
@@ -67,7 +67,7 @@
   "tam": 15,
   "tamTexto": 18,
   "peso": 600,
-  "color": "#262040",
+  "color": "#1d1a2b",
   "zoom": 3,
   "posicion": "derecha"
  },
@@ -85,7 +85,7 @@
   "tam": 15,
   "tamTexto": 17,
   "peso": 600,
-  "color": "#262040",
+  "color": "#1d1a2b",
   "zoom": 3.25,
   "posicion": "derecha"
  },
@@ -103,7 +103,7 @@
   "tam": 11,
   "tamTexto": 16,
   "peso": 500,
-  "color": "#262040",
+  "color": "#1d1a2b",
   "zoom": 3.75,
   "posicion": "derecha"
  },
@@ -121,7 +121,7 @@
   "tam": 24,
   "tamTexto": 17,
   "peso": 600,
-  "color": "#262040",
+  "color": "#1d1a2b",
   "zoom": 3.25,
   "posicion": "derecha"
  },
@@ -139,7 +139,7 @@
   "tam": 24,
   "tamTexto": 17,
   "peso": 600,
-  "color": "#262040",
+  "color": "#1d1a2b",
   "zoom": 3.5,
   "posicion": "derecha"
  },
@@ -157,7 +157,7 @@
   "tam": 22,
   "tamTexto": 17,
   "peso": 600,
-  "color": "#262040",
+  "color": "#1d1a2b",
   "zoom": 3.5,
   "posicion": "derecha"
  },
@@ -175,7 +175,7 @@
   "tam": 18,
   "tamTexto": 17,
   "peso": 600,
-  "color": "#262040",
+  "color": "#1d1a2b",
   "zoom": 3.5,
   "posicion": "derecha"
  },
@@ -193,7 +193,7 @@
   "tam": 20,
   "tamTexto": 17,
   "peso": 500,
-  "color": "#5d5574",
+  "color": "#463f55",
   "zoom": 2.75,
   "posicion": "derecha"
  },
@@ -247,7 +247,7 @@
   "tam": 0,
   "tamTexto": 17,
   "peso": 600,
-  "color": "#4a3f78",
+  "color": "#342c54",
   "zoom": 3.5,
   "posicion": "centro"
  }
