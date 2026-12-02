@@ -7,6 +7,9 @@
   const conV = (u) => (V ? u + "?v=" + V : u)
   const RAIZ = BASE.replace(/mapa\/$/, "")
   const Z = 5
+  // «Mostrar todo»: zoom al que íconos, nombres y líneas tienen su tamaño de estilo. Fuera de ese zoom crecen y
+  // achican con el mapa, como en una lámina impresa; 3,6 iguala la proporción de letras y símbolos del mapa de 1479.
+  const ZREF = 3.6
   let W = 6144, H = 4096 // se reemplazan con las medidas de lugares.json
   const TIPOS = { region: "Región mayor", region2: "Región menor", paraje: "Paraje" } // el resto, desde iconos.js
   // Estilos de fábrica por tipo de lugar; web/mapa/estilos.json (editor) los reemplaza.
@@ -101,7 +104,8 @@
     barra.innerHTML =
       '<input type="search" class="mapa-buscar" placeholder="Buscar un lugar…" list="mapa-lista" aria-label="Buscar un lugar">' +
       '<datalist id="mapa-lista">' + lugares.map((l) => `<option value="${esc(l.n)}">`).join("") + "</datalist>" +
-      '<button type="button" class="mapa-completa" aria-pressed="false">Pantalla completa</button>'
+      '<button type="button" class="mapa-boton mapa-todo" aria-pressed="false" title="Ver todos los lugares y nombres a cualquier zoom, a escala del mapa">Mostrar todo</button>' +
+      '<button type="button" class="mapa-boton mapa-completa" aria-pressed="false">Pantalla completa</button>'
     el.append(barra, lienzo)
 
     // Editor (dirección terminada en #editar): mover lugares y dibujar caminos, fronteras y zonas.
@@ -134,7 +138,9 @@
       panel.querySelector(".mover-estado").textContent = `${movidos.size} lugar(es) movido(s).`
     }
 
-    let verTodo = false
+    let verTodo = false // editor: todo visible, tamaños normales
+    let escalaMapa = false // botón «Mostrar todo»: todo visible y a escala del mapa
+    const kObj = () => (escalaMapa ? 2 ** (map.getZoom() - ZREF) : 1)
     const capaTrazos = { alternarZona() {} } // se completa más abajo, cuando se dibujan los trazos
     const map = L.map(lienzo, { crs: L.CRS.Simple, zoomSnap: 0, zoomDelta: 0.5, wheelPxPerZoomLevel: 120, attributionControl: false })
     const lim = L.latLngBounds(map.unproject([0, H], Z), map.unproject([W, 0], Z))
@@ -179,18 +185,19 @@
       arriba: ["50%", "-2px", "translate(-50%,-100%)", "center bottom"],
       centro: ["50%", "50%", "translate(-50%,-50%)", "center"],
     }
+    // contorno en em: acompaña el tamaño de la letra (también cuando «Mostrar todo» la escala)
     const halo = (e) => {
       if (!e.contorno) return "none"
-      const w = +e.contornoAncho || 2, c = e.contornoColor || "#faf7ee", out = []
-      for (let a = 0; a < 360; a += 30) out.push(`${(Math.cos((a * Math.PI) / 180) * w).toFixed(2)}px ${(Math.sin((a * Math.PI) / 180) * w).toFixed(2)}px 0 ${c}`)
-      out.push(`0 0 ${w + 2}px ${c}`)
+      const fs = +e.tamTexto || 16, w = (+e.contornoAncho || 2) / fs, c = e.contornoColor || "#faf7ee", out = []
+      for (let a = 0; a < 360; a += 30) out.push(`${(Math.cos((a * Math.PI) / 180) * w).toFixed(4)}em ${(Math.sin((a * Math.PI) / 180) * w).toFixed(4)}em 0 ${c}`)
+      out.push(`0 0 ${(w + 2 / fs).toFixed(4)}em ${c}`)
       return out.join(",")
     }
     const aplicarCss = () => {
       let css = ""
       for (const t in E) {
         const e = E[t], p = POS[e.posicion] || POS.derecha
-        css += `.lugar-${t} .et{font-family:"${e.fuente}",Georgia,serif;--fs:${e.tamTexto}px;font-size:var(--fs);` +
+        css += `.lugar-${t} .et{font-family:"${e.fuente}",Georgia,serif;--fs:${e.tamTexto}px;font-size:calc(var(--fs) * var(--k, 1));` +
           `font-weight:${e.peso};font-style:${e.cursiva ? "italic" : "normal"};text-transform:${e.mayus ? "uppercase" : "none"};` +
           `letter-spacing:${e.espaciado}em;color:${e.color};text-shadow:${halo(e)};left:${p[0]};top:${p[1]};transform-origin:${p[3]}}` +
           `.mapa-lienzo.lejos .lugar-${t} .et{font-size:calc(var(--fs)*.62)!important}` +
@@ -201,11 +208,12 @@
     // transformación del nombre: posición del tipo + corrimiento y giro propios (y giro del tipo)
     const etTransform = (l) => {
       const e = E[l.t] || {}, p = POS[e.posicion] || POS.derecha
-      return `${p[2]} translate(${l.dx || 0}px,${l.dy || 0}px) rotate(${(+e.rot || 0) + (+l.rot || 0)}deg)`
+      const k = kObj()
+      return `${p[2]} translate(${(l.dx || 0) * k}px,${(l.dy || 0) * k}px) rotate(${(+e.rot || 0) + (+l.rot || 0)}deg)`
     }
     const crearIcono = (l) => {
       const e = E[l.t] || {}, ic = e.icono && ICONOS[e.icono]
-      const s = ic ? +e.tam || ic[0] : 0
+      const s = ic ? (+e.tam || ic[0]) * kObj() : 0
       return L.divIcon({
         className: `lugar lugar-${l.t}`,
         html: `${ic ? `<span class="pt">${ic[2]}</span>` : ""}<span class="et" style="transform:${etTransform(l)}">${esc(l.n)}</span>`,
@@ -291,7 +299,8 @@
     const zonaActiva = new Set(), capasOcultas = new Set()
     const pintar = () => {
       cargarFuentes(datosTrazos.trazos.map((t) => t.rotulo && t.rotulo.activo && t.rotulo.fuente).filter(Boolean))
-      T.dibujar(svg, datosTrazos, { editar: EDITAR, escala: 2 ** (map.getZoom() - Z), zoom: map.getZoom(), todo: verTodo })
+      T.dibujar(svg, datosTrazos, { editar: EDITAR, escala: 2 ** ((escalaMapa ? ZREF : map.getZoom()) - Z), zoom: map.getZoom(),
+        todo: verTodo || escalaMapa, kLinea: kObj() })
       capasOcultas.forEach((id) => svg.querySelectorAll(`.capa[data-capa="${id}"]`).forEach((g) => (g.style.display = "none")))
       svg.querySelectorAll(".trazo-zona").forEach((g) => g.classList.toggle("activa", zonaActiva.has(g.dataset.nombre)))
       // nombres de regiones con zona: en granate
@@ -324,10 +333,20 @@
     // así el editor muestra exactamente lo que se ve en la web al mismo zoom. «Mostrar todo» es solo del editor.
     function zonas() {
       const z = map.getZoom()
-      for (const t in E) lienzo.classList.toggle("oz-" + t, !verTodo && z < (+E[t].zoom || 0))
-      lienzo.classList.toggle("lejos", map.getZoom() < 1.75) // mapa chico (pantallas angostas): letras menores
+      for (const t in E) lienzo.classList.toggle("oz-" + t, !verTodo && !escalaMapa && z < (+E[t].zoom || 0))
+      lienzo.classList.toggle("lejos", !escalaMapa && z < 1.75) // mapa chico (pantallas angostas): letras menores
+      lienzo.classList.toggle("todo", escalaMapa)
+      lienzo.style.setProperty("--k", kObj())
     }
     map.on("zoomend", zonas)
+    // con «Mostrar todo», cada cambio de zoom rehace los íconos a la escala nueva
+    const reescalar = () => {
+      marcas.forEach(({ m, l }) => {
+        m.setIcon(crearIcono(l))
+        if (m === elegida && m.getElement()) m.getElement().classList.add("mapa-elegido")
+      })
+    }
+    map.on("zoomend", () => { if (escalaMapa) reescalar() })
     zonas()
 
     // Referencias: un recuadro en la barra derecha (pantallas anchas) y, en pantallas angostas, dentro del mapa.
@@ -398,6 +417,12 @@
       if (!m) return
       map.flyTo(m.getLatLng(), Math.max(map.getZoom(), map.getMinZoom() + 1.5))
       map.once("moveend", () => m.fire("click"))
+    })
+    const todo = barra.querySelector(".mapa-todo")
+    todo.addEventListener("click", () => {
+      escalaMapa = !escalaMapa
+      todo.setAttribute("aria-pressed", escalaMapa)
+      zonas(); reescalar(); pintar()
     })
     const completa = barra.querySelector(".mapa-completa")
     completa.addEventListener("click", () => {

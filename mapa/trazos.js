@@ -94,6 +94,11 @@ window.MAPA_TRAZOS = (function () {
       g.classList.add("capa-" + capa.id)
       for (const t of datos.trazos.filter((x) => x.capa === capa.id)) {
         const zona = t.tipo === "zona", e = estiloDe(t, datos)
+        // «Mostrar todo»: el grosor de las líneas acompaña la escala del mapa (opts.kLinea)
+        if (opts.kLinea && opts.kLinea !== 1) {
+          e.ancho = (+e.ancho || 2) * opts.kLinea
+          e.contorno = { ...e.contorno, ancho: (+e.contorno.ancho || 2) * opts.kLinea }
+        }
         const gt = el("g", { class: `trazo trazo-${t.tipo}${zona && t.siempre ? " siempre" : ""}${e.oculta ? " oculta" : ""}`, "data-id": t.id, "data-nombre": t.nombre || "" }, g)
         const camino = d(t.nodos, zona)
         if (zona) el("path", { class: "relleno", d: camino, fill: e.relleno || e.color, "fill-opacity": e.opacidad ?? 0.22, stroke: "none" }, gt)
