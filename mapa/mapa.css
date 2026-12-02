@@ -23,7 +23,11 @@
 #mapa-reino.pantalla-completa .mapa-lienzo { flex: 1 1 auto; height: auto; aspect-ratio: auto; max-height: none; min-height: 0; }
 
 /* dibujo de fondo: intensidad y sepia, desde los reguladores de la barra */
-.mapa-lienzo .leaflet-tile-pane { opacity: var(--dibujo-op, 1); filter: sepia(var(--dibujo-sep, 0)); }
+/* sepia corrido al ocre: el sepia del navegador tira a amarillo; se gira el tono hacia el rojo, con menos saturación
+   y un poco más oscuro, en proporción al regulador */
+.mapa-lienzo .leaflet-tile-pane { opacity: var(--dibujo-op, 1);
+  filter: sepia(var(--dibujo-sep, 0)) hue-rotate(calc(var(--dibujo-sep, 0) * -14deg))
+          saturate(calc(1 - var(--dibujo-sep, 0) * .2)) brightness(calc(1 - var(--dibujo-sep, 0) * .07)); }
 .mapa-ajustes { display: flex; gap: .9rem; align-items: center; flex-wrap: wrap; color: var(--darkgray); font-size: .85rem; }
 .mapa-ajustes label { display: flex; align-items: center; gap: .35rem; margin: 0; }
 .mapa-ajustes input[type=range] { width: 7rem; margin: 0; accent-color: var(--secondary); }
