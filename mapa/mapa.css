@@ -19,7 +19,8 @@
   position: fixed; inset: 0; z-index: 1000; margin: 0; padding: .8rem; background: var(--light);
   display: flex; flex-direction: column;
 }
-#mapa-reino.pantalla-completa .mapa-lienzo { flex: 1; height: auto; }
+/* en pantalla completa el lienzo toma todo el alto libre: sin proporción fija ni tope de altura */
+#mapa-reino.pantalla-completa .mapa-lienzo { flex: 1 1 auto; height: auto; aspect-ratio: auto; max-height: none; min-height: 0; }
 
 /* lugares */
 .lugar { background: none; border: 0; }
