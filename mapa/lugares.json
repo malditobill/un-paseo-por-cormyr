@@ -237,6 +237,8 @@
 "t": "aldea",
 "x": 4639,
 "y": 1925,
+"dx": -14.0,
+"dy": 17.0,
 "u": "geografía/pueblos/juniril",
 "r": "Juniril pasa por ser la aldea más anodina de Cormyr. Está rodeada de granjas frutales entre ciénagas y se llega a ella por dos caminos. Sus 700 vecinos viven de pescar y de tejer los juncos de los pantanos. Apenas tiene dos cosas de interés, una posada y unas…"
 },
@@ -332,8 +334,8 @@
 {
 "n": "Wormtower",
 "t": "aldea",
-"x": 5465,
-"y": 2843,
+"x": 5458,
+"y": 2838,
 "u": "geografía/pueblos/wormtower",
 "r": "Wormtower es un laberinto de parcelas empinadas, cabañas, senderos sinuosos de grava, jardincitos con setos, muros de escombros y muchos árboles, en el que cuesta orientarse. Se esconde en un pequeño valle apartado al norte del Bluemist Trail, a medio día de…"
 },
@@ -533,13 +535,17 @@
 "x": 4732,
 "y": 3639,
 "dx": -35.0,
-"dy": 25.0
+"dy": 25.0,
+"u": "geografía/ciudades/teziir",
+"r": ""
 },
 {
 "n": "Elversult",
 "t": "extranjera",
 "x": 3362,
 "y": 3941,
+"dx": -38.0,
+"dy": 26.0,
 "u": "geografía/ciudades/elversult",
 "r": ""
 },
@@ -548,6 +554,8 @@
 "t": "extranjera",
 "x": 2166,
 "y": 3928,
+"dx": -21.0,
+"dy": -25.0,
 "u": "geografía/ciudades/priapurl",
 "r": ""
 },
@@ -556,6 +564,8 @@
 "t": "extranjera",
 "x": 897,
 "y": 3662,
+"dx": -95.0,
+"dy": -5.0,
 "u": "geografía/ciudades/iriaebor",
 "r": "Iriaebor se ve antes de llegar. Sobre el brazo norte del River Chionthar se levanta el Tor, una cresta de 91 m de altura media, y encima de la cresta, apretadas hasta no dejar un palmo libre, las torres que le dieron el nombre de City of a Thousand Spires. Al…"
 },
@@ -564,6 +574,8 @@
 "t": "extranjera",
 "x": 192,
 "y": 3969,
+"dx": -55.0,
+"dy": -29.0,
 "u": "geografía/ciudades/berdusk",
 "r": "Berdusk tiene fama de amable. La llaman la Jewel of the Vale, y es la ciudad del Sunset Vale adonde se va a firmar la paz, a escuchar música y a estudiar canciones. Se asienta junto al Chionthar, en un tramo donde el río se pone difícil: aguas arriba están…"
 },
@@ -621,8 +633,8 @@
 "t": "caserio",
 "x": 5496,
 "y": 2575,
-"dx": -50.0,
-"dy": 18.0
+"dx": -116.0,
+"dy": 7.0
 },
 {
 "n": "Pros",
@@ -892,7 +904,9 @@
 "n": "Greatgaunt",
 "t": "pueblo",
 "x": 2455,
-"y": 2868
+"y": 2868,
+"u": "geografía/pueblos/greatgaunt",
+"r": ""
 },
 {
 "n": "Nalufaen",
@@ -903,8 +917,8 @@
 {
 "n": "Dawngleam",
 "t": "extranjera",
-"x": 5533,
-"y": 2916,
+"x": 5542,
+"y": 2886,
 "u": "geografía/ciudades/dawngleam",
 "r": ""
 },
@@ -917,8 +931,10 @@
 {
 "n": "Accardi",
 "t": "aldea",
-"x": 5545,
-"y": 3038
+"x": 5513,
+"y": 3085,
+"dx": -75.0,
+"dy": 19.0
 },
 {
 "n": "Valkur's Roar",
@@ -962,13 +978,17 @@
 "n": "Smuggler's Bank",
 "t": "aldea",
 "x": 5092,
-"y": 3768
+"y": 3768,
+"dx": -139.0,
+"dy": 34.0
 },
 {
 "n": "Easting",
 "t": "aldea",
 "x": 1291,
-"y": 3867
+"y": 3867,
+"dx": -64.0,
+"dy": 18.0
 },
 {
 "n": "Fendarl's Gate",
