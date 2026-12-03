@@ -471,7 +471,16 @@
   // ───────────── Cabecera: la fecha de hoy, Selûne y el tiempo en un lugar del reino al azar ─────────────
   // Va en el hueco a la izquierda del logo (pantallas anchas). Cambia de lugar cada 20 s (no mientras el mouse está encima).
   // Quartz rehace el <body> al navegar: se vuelve a crear en cada "nav", con el mismo lugar.
-  let rotador = null, lugarCab = null
+  let rotador = null, lugarCab = null, cabFija = false
+  // lugar de la página que se está viendo: el artículo de un lugar, o un establecimiento de ese lugar (clima.py arma _paginas)
+  function lugarDePagina() {
+    if (!D._paginas) return null
+    const raiz = decodeURIComponent(new URL(RAIZ, location.href).pathname)
+    let p = decodeURIComponent(location.pathname)
+    if (!p.startsWith(raiz)) return null
+    p = p.slice(raiz.length).replace(/\.html$/, "").replace(/\/$/, "")
+    return D._paginas[p] || D._paginas[p + "/index"] || D._paginas[p.replace(/\/index$/, "")] || null
+  }
   function poolCabecera() {
     const fuera = new Set(D.fueraDelReino || [])
     return Object.keys(D._enlaces || {}).filter((x) => !fuera.has(x))
@@ -494,7 +503,9 @@
   function pintarCabecera(el, otro) {
     const pool = poolCabecera()
     if (!pool.length) return
-    if (otro || !lugarCab) { let x; do { x = pool[Math.floor(Math.random() * pool.length)] } while (pool.length > 1 && x === lugarCab); lugarCab = x }
+    const propio = otro ? null : lugarDePagina()
+    if (propio) { lugarCab = propio; cabFija = true }
+    else if (otro || !lugarCab || cabFija) { let x; do { x = pool[Math.floor(Math.random() * pool.length)] } while (pool.length > 1 && x === lugarCab); lugarCab = x; cabFija = false }
     const f = hoy(), l = luna(f), c = clima(f, perfilDeNombre(lugarCab), lugarCab)
     const dia = f.festivo ? f.festivo : `${f.dia} de ${MESES[f.mes][0]}`
     const sub = f.festivo ? FESTIVO_ES[f.festivo] : `${ORD[(f.dia - 1) % 10]} día de la ${ORDF[Math.floor((f.dia - 1) / 10)]} tenday`
@@ -527,7 +538,7 @@
     if (!rotador) {
       rotador = setInterval(() => {
         const e = document.getElementById("cl-cabecera")
-        if (!e || e.hidden || e.matches(":hover")) return
+        if (!e || e.hidden || e.matches(":hover") || cabFija) return   // en la página de un lugar, queda fijo
         e.classList.add("clc-cambia")
         setTimeout(() => { pintarCabecera(e, true); e.classList.remove("clc-cambia") }, 400)
       }, 20000)
