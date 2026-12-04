@@ -700,7 +700,7 @@
 "dy": 11.0
 },
 {
-"n": "Redwater",
+"n": "Lago Redwater",
 "t": "region2",
 "x": 5710,
 "y": 3726
@@ -1251,6 +1251,12 @@
 "t": "paraje",
 "x": 4515,
 "y": 1377
+},
+{
+"n": "Redwater",
+"t": "extranjera",
+"x": 5678,
+"y": 3650
 }
 ]
 }
