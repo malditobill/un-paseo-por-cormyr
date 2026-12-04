@@ -197,6 +197,24 @@
   "zoom": 2.2,
   "posicion": "derecha"
  },
+ "vecino": {
+  "nombre": "Vecino del reino",
+  "contorno": true,
+  "contornoColor": "#faf7ee",
+  "contornoAncho": 2,
+  "rot": 0,
+  "espaciado": 0.02,
+  "cursiva": true,
+  "mayus": false,
+  "fuente": "Cormorant SC",
+  "icono": "vecino",
+  "tam": 20,
+  "tamTexto": 17,
+  "peso": 500,
+  "color": "#463f55",
+  "zoom": 2.2,
+  "posicion": "derecha"
+ },
  "region": {
   "nombre": "Región",
   "contorno": true,

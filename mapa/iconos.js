@@ -53,5 +53,9 @@ window.MAPA_ICONOS = (function () {
     extranjera: [20, "Ciudad de otro reino", svg(
       `<circle cx="16" cy="16" r="11.5" fill="${P}" stroke="${G}" stroke-width="2.2"/>` +
       `<circle cx="16" cy="16" r="4.6" fill="${G}"/>`)],
+    vecino: [20, "Vecino del reino", svg(
+      `<circle cx="16" cy="16" r="11.5" fill="${P}" stroke="${G}" stroke-width="2.2"/>` +
+      `<circle cx="16" cy="16" r="6.2" fill="none" stroke="${G}" stroke-width="1.8"/>` +
+      `<circle cx="16" cy="16" r="2.3" fill="${G}"/>`)],
   }
 })()

@@ -30,6 +30,7 @@
     templo: { ...H0, icono: "templo", tam: 22, tamTexto: 17, peso: 600, color: "#262040", zoom: 3.5, posicion: "derecha" },
     sitio: { ...H0, icono: "sitio", tam: 18, tamTexto: 17, peso: 600, color: "#262040", zoom: 3.5, posicion: "derecha" },
     extranjera: { ...H0, icono: "extranjera", tam: 20, tamTexto: 17, peso: 500, cursiva: true, color: "#5d5574", zoom: 2.75, posicion: "derecha" },
+    vecino: { ...H0, icono: "vecino", tam: 20, tamTexto: 17, peso: 500, cursiva: true, color: "#5d5574", zoom: 2.75, posicion: "derecha" },
     region: { ...H0, icono: "", tam: 0, tamTexto: 22, peso: 700, mayus: true, espaciado: 0.14, color: "#5b2a6e", zoom: 0, posicion: "centro" },
     region2: { ...H0, icono: "", tam: 0, tamTexto: 16, peso: 600, mayus: true, espaciado: 0.1, color: "#5b2a6e", zoom: 2.5, posicion: "centro" },
     paraje: { ...H0, icono: "", tam: 0, tamTexto: 17, peso: 600, cursiva: true, espaciado: 0.04, color: "#4a3f78", zoom: 3.5, posicion: "centro" },
@@ -64,7 +65,7 @@
     ["Pueblos y aldeas", ["pueblo", "aldea", "caserio"]],
     ["Castillos, ruinas y otros lugares", ["castillo", "ruina", "templo", "sitio"]],
     ["Regiones y parajes", ["region", "region2", "paraje"]],
-    ["Fuera del reino", ["extranjera"]],
+    ["Fuera del reino", ["vecino", "extranjera"]],
   ]
   let leaflet = null
 
@@ -361,7 +362,7 @@
     const presentes = new Set(lugares.map((l) => l.t))
     const ORDEN = [
       ["Asentamientos", ["capital", "ciudad", "arrasada", "pueblo", "aldea", "caserio"]],
-      ["Otros lugares", ["castillo", "ruina", "templo", "sitio", "extranjera"]],
+      ["Otros lugares", ["castillo", "ruina", "templo", "sitio", "vecino", "extranjera"]],
       ["Nombres", ["region", "region2", "paraje"]],
     ]
     const muestra = (t) => ICONOS[t]

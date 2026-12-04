@@ -41,7 +41,7 @@
 "t": "aldea",
 "x": 2390,
 "y": 1499,
-"u": "geografía/territorios-y-ruinas/eagle-peak",
+"u": "geografía/pueblos/eagle-peak",
 "r": "Eagle Peak es un lugar sombrío. Todo en él es de piedra, teja y pizarra, para que los proyectiles incendiarios no prendan en un asedio, y esa misma elección facilita reactivar las muchas alarmas mágicas del pueblo. Se encarama en una saliente de los…"
 },
 {
@@ -81,7 +81,7 @@
 "t": "paraje",
 "x": 2935,
 "y": 1693,
-"u": "geografía/territorios-y-ruinas/plungepool",
+"u": "geografía/sitios-naturales/plungepool",
 "r": "El rugido no cesa nunca. En el King's Forest, el río Sharragh, que nace en los bosques rocosos al este de Espar, corre varios kilómetros al sureste por bosque denso hasta un pozo natural de caliza que se lo traga en una cascada interminable, siempre lleno de…"
 },
 {
@@ -170,10 +170,10 @@
 },
 {
 "n": "Old Axe",
-"t": "castillo",
+"t": "caserio",
 "x": 2383,
 "y": 2422,
-"u": "geografía/castillos/old-axe",
+"u": "geografía/pueblos/old-axe",
 "r": "Old Axe es una aldea que se esconde a sí misma. El High Road pasa cerca de un pico abruptamente elevado, el Old Axe, y a su sombra, al sur de Skull Crag, está el poblado que le debe el nombre. Los edificios que se ven desde fuera están abandonados y quemados,…"
 },
 {
@@ -181,7 +181,7 @@
 "t": "aldea",
 "x": 4365,
 "y": 509,
-"u": "geografía/territorios-y-ruinas/griffon-hill",
+"u": "geografía/pueblos/griffon-hill",
 "r": "Griffon Hill es una altura rocosa a la que se llega por el Stonebolt Trail, al este del legendario cementerio goblin donde la mayoría de los mapas muestran que el sendero cambia de dirección. Poco hay en ella: una posada, quemada varias veces por saqueadores…"
 },
 {
@@ -189,7 +189,7 @@
 "t": "pueblo",
 "x": 4414,
 "y": 672,
-"u": "geografía/territorios-y-ruinas/halfhap",
+"u": "geografía/pueblos/halfhap",
 "r": "Halfhap es un lugar sombrío que existe para abastecer. Sus murallas, ovaladas como una papa gigante, encierran un pueblo con el aire, y el encanto, de un campamento armado; no hay nada pintoresco que ver. Por todas partes marchan, entrenan o reparan…"
 },
 {
@@ -366,7 +366,7 @@
 "rot": -29.0,
 "dx": 94.0,
 "dy": -70.0,
-"u": "geografía/castillos/helmlands",
+"u": "geografía/regiones/helmlands",
 "r": "Los Helmlands son un pedazo de tierra donde las reglas dejaron de valer. Quedan en el borde oriental de los Stormhorn Mountains, cerca del Gnoll Pass y de Castle Crag, y los cormyrenses los rehúyen. Nunca se asentaron allí: una superstición que viene del Time…"
 },
 {
@@ -523,30 +523,30 @@
 },
 {
 "n": "Westgate",
-"t": "extranjera",
+"t": "vecino",
 "x": 5869,
 "y": 3271,
-"u": "geografía/ciudades/westgate",
+"u": "geografía/vecinos-del-reino/westgate",
 "r": ""
 },
 {
 "n": "Teziir",
-"t": "extranjera",
+"t": "vecino",
 "x": 4732,
 "y": 3639,
 "dx": -35.0,
 "dy": 25.0,
-"u": "geografía/ciudades/teziir",
+"u": "geografía/vecinos-del-reino/teziir",
 "r": ""
 },
 {
 "n": "Elversult",
-"t": "extranjera",
+"t": "vecino",
 "x": 3362,
 "y": 3941,
 "dx": -38.0,
 "dy": 26.0,
-"u": "geografía/ciudades/elversult",
+"u": "geografía/vecinos-del-reino/elversult",
 "r": ""
 },
 {
@@ -638,10 +638,10 @@
 },
 {
 "n": "Pros",
-"t": "aldea",
+"t": "vecino",
 "x": 3650,
 "y": 3677,
-"u": "geografía/pueblos/pros",
+"u": "geografía/vecinos-del-reino/pros",
 "r": "Pros es un puerto de la Dragon Coast, cerca de la ciudad de Elversult. En 1374 no forma parte de Cormyr."
 },
 {
@@ -814,10 +814,10 @@
 },
 {
 "n": "Highcastle",
-"t": "aldea",
+"t": "vecino",
 "x": 5761,
 "y": 1718,
-"u": "geografía/pueblos/highcastle",
+"u": "geografía/vecinos-del-reino/highcastle",
 "r": "Highcastle no es cormyrense en 1374 DR. Formaba parte de los Dalelands, con el resto de High Dale, y solo pasó a ser protectorado de Cormyr tras la guerra con Sembia (1485–1486 DR). Que figure en esta wiki se debe a lo que vendrá después, y a un vecino que ya…"
 },
 {
@@ -858,10 +858,10 @@
 },
 {
 "n": "Skull Crag",
-"t": "ruina",
+"t": "pueblo",
 "x": 2557,
 "y": 2176,
-"u": "geografía/territorios-y-ruinas/skull-crag",
+"u": "geografía/pueblos/skull-crag",
 "r": "Skull Crag ocupa un espolón de cima plana que domina el High Road a lo largo de kilómetros en ambas direcciones. El espolón es del Old Blind Mage Mountain y ofrece una posición ideal para una base militar. La fuerza militar protege a todos los que se instalan…"
 },
 {
@@ -956,10 +956,10 @@
 },
 {
 "n": "Proskur",
-"t": "extranjera",
+"t": "vecino",
 "x": 2266,
 "y": 3240,
-"u": "geografía/ciudades/proskur",
+"u": "geografía/vecinos-del-reino/proskur",
 "r": ""
 },
 {
