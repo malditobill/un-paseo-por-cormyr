@@ -138,6 +138,7 @@
         g.nota ? g.nota : "",
         ent.nota ? ent.nota : "",
         c.pagina ? "" : `<span class="enc-pend">Hoja de juego pendiente en el bestiario.</span>`,
+        c.resumen ? `<details class="enc-hojas"><summary>Hoja rápida</summary>${c.resumen}</details>` : "",
       ],
       fuente: ent.fuente,
     }
@@ -145,13 +146,28 @@
 
   function resolverPerfil(p, ctx) {
     const act = p.actitud && p.actitud !== "variable" ? p.actitud : actitud()
-    return {
-      tipo: "viajeros",
-      titulo: p.nombre,
-      enlace: p.pagina,
-      lineas: [p.descripcion, p.composicion ? `<b>Composición:</b> ${p.composicion}` : "", `Actitud inicial: ${act}`],
-      fuente: p.fuentes,
+    const lineas = [p.descripcion]
+    if (p.unidades && p.unidades.length) {
+      // tropas de Cormyr con hoja propia: se tira la cantidad de cada una y se calcula el NE
+      const partes = p.unidades.map((u) => {
+        const c = criaturaDe(u.ref) || { nombre: u.ref, vd: "1" }
+        return { c, n: tira(u.cantidad, `Cantidad de ${c.plural || c.nombre}`) }
+      }).filter((x) => x.n > 0)
+      const el = ne(partes.map((x) => [x.c.vd, x.n]))
+      const [dif, clase] = dificultad(el, ctx.ng)
+      const nom = (x) => {
+        const t = `${x.n} ${x.n === 1 ? x.c.nombre : x.c.plural || x.c.nombre} (VD ${x.c.vd})`
+        return x.c.pagina ? `<a class="internal" href="${RAIZ}${x.c.pagina}">${t}</a>` : t
+      }
+      lineas.push(`<b>Tropa:</b> ${partes.map(nom).join(", ")}`, `NE ${el} · <b class="enc-${clase}">${dif}</b> para el grupo (NG ${ctx.ng})`)
+      if (p.composicion) lineas.push(`<b>Composición:</b> ${p.composicion}`)
+      lineas.push(`Actitud inicial: ${act}`)
+      const hojas = partes.filter((x) => x.c.resumen).map((x) => x.c.resumen).join("")
+      if (hojas) lineas.push(`<details class="enc-hojas"><summary>Hojas rápidas</summary>${hojas}</details>`)
+    } else {
+      lineas.push(p.composicion ? `<b>Composición:</b> ${p.composicion}` : "", `Actitud inicial: ${act}`)
     }
+    return { tipo: "viajeros", titulo: p.nombre, enlace: p.pagina, lineas, fuente: p.fuentes }
   }
 
   function perfilesPara(ctx) {
