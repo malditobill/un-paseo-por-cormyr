@@ -63,7 +63,9 @@
     datos[c] = datos[c] || Promise.all([
       fetch(conV(RAIZ + `planos/${c}/plano.json`)).then((r) => r.json()),
       fetch(conV(RAIZ + `planos/${c}/locales.json`)).then((r) => r.json()),
-    ])
+      // inmediaciones (scripts/web/plano_fondo.py): opcional
+      fetch(conV(RAIZ + `planos/${c}/fondo/fondo.json`)).then((r) => (r.ok ? r.json() : null)).catch(() => null),
+    ]).then(([p, l, f]) => { p._fondo = f; return [p, l] })
     return datos[c]
   }
   // ruta de la página actual, igual que la columna «art» de locales.json
@@ -85,19 +87,63 @@
   function armar(el, plano, locales) {
     const foco = (el.dataset.foco || "").split(",").filter(Boolean)
     const aqui = paginaActual()
-    el.classList.add(foco.length ? "pc-chico" : "pc-grande")
-    el.innerHTML = `<div class="pc-lienzo"></div>
+    const grande = !foco.length
+    el.classList.add(grande ? "pc-grande" : "pc-chico")
+    // barra como la del mapa del reino (buscar, reguladores del dibujo, pantalla completa); el plano chico de un
+    // local se queda con el botón ⛶
+    const barra = grande ? `<div class="pc-herr">
+        <input type="search" class="pc-buscar" placeholder="Buscar un local…" aria-label="Buscar un local" list="pc-lista-${esc(plano.ciudad)}">
+        <datalist id="pc-lista-${esc(plano.ciudad)}">${locales.filter((l) => l.x != null).map((l) => `<option value="${esc(l.n + " · " + l.nombre)}">`).join("")}</datalist>
+        <div class="pc-ajustes">
+          <label>Dibujo <input type="range" min="20" max="100" step="5" data-k="op" aria-label="Intensidad del dibujo"><output></output></label>
+          <label>Sepia <input type="range" min="0" max="100" step="5" data-k="sep" aria-label="Tono sepia del dibujo"><output></output></label>
+        </div>
+        <button type="button" class="pc-boton pc-completa" aria-pressed="false">Pantalla completa</button>
+      </div>` : ""
+    el.innerHTML = barra + `<div class="pc-marco"><div class="pc-lienzo"></div>
       <div class="pc-velo" role="button" tabindex="0">Tocá el plano para explorarlo</div>
-      <button class="pc-pantalla" type="button" title="Pantalla completa" aria-label="Pantalla completa">⛶</button>`
+      ${grande ? "" : '<button class="pc-pantalla" type="button" title="Pantalla completa" aria-label="Pantalla completa">⛶</button>'}</div>`
     const lienzo = el.querySelector(".pc-lienzo")
     const W = plano.ancho, H = plano.alto, lim = [[-H, 0], [0, W]]
-    const mapa = L.map(lienzo, { crs: L.CRS.Simple, minZoom: -3, maxZoom: 2, zoomSnap: 0.25, zoomDelta: 0.5,
+    const F = plano._fondo
+    const ext = F ? [[-F.encuadre[3], F.encuadre[0]], [-F.encuadre[1], F.encuadre[2]]] : null
+    if (F) el.style.setProperty("--pc-ar", `${F.encuadre[2] - F.encuadre[0]} / ${F.encuadre[3] - F.encuadre[1]}`)
+    const mapa = L.map(lienzo, { crs: L.CRS.Simple, minZoom: -5, maxZoom: 2, zoomSnap: 0, zoomDelta: 0.5, wheelPxPerZoomLevel: 120,
       attributionControl: false, scrollWheelZoom: false, dragging: false, tap: false, touchZoom: false,
       doubleClickZoom: false, boxZoom: false, keyboard: false })
     L.tileLayer(RAIZ + `planos/${plano.ciudad}/mosaicos/{z}/{x}/{y}.webp?t=${plano.version}`, {
-      tileSize: 256, minZoom: -3, maxZoom: 2, minNativeZoom: -2, maxNativeZoom: 2, noWrap: true, bounds: lim,
+      tileSize: 256, minZoom: -5, maxZoom: 2, minNativeZoom: -2, maxNativeZoom: 2, noWrap: true, bounds: lim,
       keepBuffer: 3 }).addTo(mapa)
-    mapa.setMaxBounds([[-H * 1.15, -W * 0.15], [H * 0.15, W * 1.15]])
+    // Inmediaciones (pedido del usuario, 2026-12-05): con el zoom más alejado se ve la ilustración entera de la
+    // ciudad y sus alrededores (encaja con la muralla del plano); al acercarse, el plano aparece encima y la
+    // ilustración queda muy atenuada como fondo, con el interior de la muralla en blanco (fondo.webp). Las teselas
+    // se mezclan con «multiply», así su papel deja ver el fondo.
+    if (F) {
+      const fu = (n) => RAIZ + `planos/${plano.ciudad}/fondo/${n}.webp?t=${F.version}`
+      mapa.createPane("pcFondo").style.zIndex = 150
+      mapa.createPane("pcVista").style.zIndex = 250
+      L.imageOverlay(fu("fondo"), ext, { pane: "pcFondo", interactive: false }).addTo(mapa)
+      L.imageOverlay(fu("vista"), ext, { pane: "pcVista", interactive: false }).addTo(mapa)
+      lienzo.classList.add("pc-con-fondo")
+    }
+    const marcoLim = L.latLngBounds(ext || lim)
+    mapa.setMaxBounds(F ? marcoLim.pad(0.02) : [[-H * 1.15, -W * 0.15], [H * 0.15, W * 1.15]])
+    // zoom mínimo: el encuadre entero (la ilustración, o el plano si no hay fondo); se recalcula si cambia el marco
+    const zMin = () => mapa.getBoundsZoom(marcoLim)
+    mapa.setMinZoom(zMin())
+    mapa.on("resize", () => {
+      const lejos = mapa.getZoom() - mapa.getMinZoom() < 0.05
+      mapa.setMinZoom(-5); mapa.setMinZoom(zMin())
+      if (lejos) mapa.fitBounds(marcoLim, { animate: false })
+    })
+    // fundido ilustración → plano: t = 0 en el zoom más alejado, 1 a partir de un nivel y cuarto más cerca
+    const fundido = (z) => {
+      const t = F ? Math.min(1, Math.max(0, (z - mapa.getMinZoom() - 0.25) / 1)) : 1
+      lienzo.style.setProperty("--pc-t", t)
+      lienzo.classList.toggle("pc-lejos", t < 0.5)
+    }
+    mapa.on("zoomanim", (e) => fundido(e.zoom))
+    mapa.on("zoomend", () => fundido(mapa.getZoom()))
 
     // activar con un toque; la rueda se suelta al salir del plano
     const activo = (si) => {
@@ -111,17 +157,47 @@
     el.addEventListener("mouseleave", () => { if (!el.classList.contains("pc-full")) activo(false) })
 
     // pantalla completa (por CSS: anda igual en el celular)
-    const bPant = el.querySelector(".pc-pantalla")
+    const bPant = el.querySelector(grande ? ".pc-completa" : ".pc-pantalla")
     const pantalla = (si) => {
       el.classList.toggle("pc-full", si)
       document.documentElement.classList.toggle("pc-sin-scroll", si)
-      bPant.textContent = si ? "✕" : "⛶"
-      bPant.title = si ? "Salir de pantalla completa" : "Pantalla completa"
+      if (grande) {
+        bPant.textContent = si ? "Salir de pantalla completa" : "Pantalla completa"
+        bPant.setAttribute("aria-pressed", si)
+      } else {
+        bPant.textContent = si ? "✕" : "⛶"
+        bPant.title = si ? "Salir de pantalla completa" : "Pantalla completa"
+      }
       activo(si)
       setTimeout(() => mapa.invalidateSize(), 50)
     }
     bPant.addEventListener("click", () => pantalla(!el.classList.contains("pc-full")))
     document.addEventListener("keydown", (e) => { if (e.key === "Escape" && el.classList.contains("pc-full")) pantalla(false) })
+
+    // reguladores del dibujo (intensidad y sepia), como en el mapa del reino; el navegador los recuerda
+    if (grande) {
+      const AJ = "plano-dibujo"
+      const aj = { op: 100, sep: 0 }
+      try { Object.assign(aj, JSON.parse(localStorage.getItem(AJ) || "{}")) } catch (e) {}
+      const ajs = el.querySelectorAll(".pc-ajustes input")
+      const aplicarAj = () => {
+        lienzo.style.setProperty("--dibujo-op", aj.op / 100)
+        lienzo.style.setProperty("--dibujo-sep", aj.sep / 100)
+        ajs.forEach((i) => { i.value = aj[i.dataset.k]; i.nextElementSibling.textContent = aj[i.dataset.k] + "%" })
+      }
+      ajs.forEach((i) => i.addEventListener("input", () => {
+        aj[i.dataset.k] = +i.value; aplicarAj()
+        try { localStorage.setItem(AJ, JSON.stringify(aj)) } catch (e) {}
+      }))
+      aplicarAj()
+      const buscar = el.querySelector(".pc-buscar")
+      buscar.addEventListener("change", () => {
+        const v = buscar.value.trim().toLowerCase(); if (!v) return
+        const l = locales.find((x) => x.x != null && ((x.n + " · " + x.nombre).toLowerCase() === v || x.nombre.toLowerCase() === v || x.n === v))
+          || locales.find((x) => x.x != null && x.nombre.toLowerCase().includes(v))
+        if (l) { activo(true); ir(l.n) }
+      })
+    }
 
     // escala
     if (plano.pies_por_px) {
@@ -153,6 +229,9 @@
         return `<div class="pc-pop-n">${esc(l.n)} · ${esc(et)}</div><div class="pc-pop-t">${esc(l.nombre)}</div>` +
           `<div class="pc-pop-r">${esc(l.rubro)}</div>${enlace}`
       }, { maxWidth: 260 })
+      // nombre y rubro al pasar el mouse, sin tener que ir a las referencias
+      m.bindTooltip(`<span class="pc-tip-n">${esc(l.nombre)}</span>` + (l.rubro ? `<span class="pc-tip-r">${esc(l.rubro)}</span>` : ""),
+        { direction: "top", offset: [0, -9], className: "pc-tip" })
       m._l = l; m._sel = sel
       m.addTo(mapa)
       marcas[l.n] = m
@@ -165,8 +244,9 @@
     if (enFoco.length) {
       const b = L.latLngBounds(enFoco.map((m) => m.getLatLng()))
       mapa.fitBounds(b, { padding: [50, 50], maxZoom: 0, animate: false })
-    } else mapa.fitBounds(lim, { animate: false })
+    } else mapa.fitBounds(marcoLim, { animate: false })
     redibujar()
+    fundido(mapa.getZoom())
 
     const ir = (n) => {
       const m = marcas[n]; if (!m) return

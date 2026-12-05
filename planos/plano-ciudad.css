@@ -1,12 +1,56 @@
 /* Planos de ciudad en los artículos (web/planos/plano-ciudad.js, 2026-12-04). Se carga solo donde hay plano. */
-.plano-ciudad {
-  position: relative; clear: both; margin: 1.2rem 0 0.6rem; height: min(62vh, 520px);
-  border: 1px solid var(--secondary); box-shadow: 0 0 0 3px var(--light), 0 0 0 4px var(--oro, #b08d3c);
-  background: #f5efe2; overflow: hidden; border-radius: 2px;
-}
+.plano-ciudad { position: relative; clear: both; margin: 1.2rem 0 0.6rem; height: min(62vh, 520px); }
+.plano-ciudad.pc-grande { height: auto; }
 .plano-ciudad.pc-chico { height: min(42vh, 320px); }
+/* marco del plano (el borde va acá, la barra queda afuera) */
+.plano-ciudad .pc-marco {
+  position: relative; overflow: hidden; border-radius: 2px; background: #fcfaf6;
+  isolation: isolate;   /* las capas de Leaflet (z-index 400–1000) no tapan el encabezado ni otros paneles */
+  border: 1px solid var(--secondary); box-shadow: 0 0 0 3px var(--light), 0 0 0 4px var(--oro, #b08d3c);
+}
+.plano-ciudad.pc-chico .pc-marco { position: absolute; inset: 0; }
+/* grande: la proporción de la ilustración de las inmediaciones, para que el zoom más alejado la muestre entera */
+.plano-ciudad.pc-grande .pc-marco { width: 100%; aspect-ratio: var(--pc-ar, 3 / 2); max-height: 78vh; min-height: 260px; }
+
+/* barra: como la del mapa del reino */
+.plano-ciudad .pc-herr { display: flex; gap: .6rem; flex-wrap: wrap; align-items: center; margin-bottom: .6rem; }
+.plano-ciudad .pc-buscar {
+  flex: 1 1 12rem; min-width: 0; padding: .45rem .7rem; font: inherit;
+  border: 1px solid var(--lightgray); border-radius: 4px; background: var(--light); color: var(--dark);
+}
+.plano-ciudad .pc-boton {
+  padding: .45rem .9rem; font: inherit; font-size: .92rem; cursor: pointer;
+  border: 1px solid var(--secondary); border-radius: 4px; background: transparent; color: var(--secondary);
+}
+.plano-ciudad .pc-boton:hover, .plano-ciudad .pc-boton[aria-pressed="true"] { background: var(--secondary); color: var(--light); }
+.plano-ciudad .pc-ajustes { display: flex; gap: .9rem; align-items: center; flex-wrap: wrap; color: var(--darkgray); font-size: .85rem; }
+.plano-ciudad .pc-ajustes label { display: flex; align-items: center; gap: .35rem; margin: 0; }
+.plano-ciudad .pc-ajustes input[type=range] { width: 7rem; margin: 0; accent-color: var(--secondary); }
+.plano-ciudad .pc-ajustes output { min-width: 2.4rem; font-variant-numeric: tabular-nums; color: var(--gray); }
+
+/* dibujo: intensidad y sepia (mismo filtro que el mapa del reino) y fundido ilustración → plano (--pc-t) */
+.plano-ciudad .pc-lienzo .leaflet-tile-pane,
+.plano-ciudad .pc-lienzo .leaflet-pcVista-pane {
+  filter: sepia(var(--dibujo-sep, 0)) hue-rotate(calc(var(--dibujo-sep, 0) * -14deg))
+          saturate(calc(1 - var(--dibujo-sep, 0) * .2)) brightness(calc(1 - var(--dibujo-sep, 0) * .07));
+}
+.plano-ciudad .pc-lienzo .leaflet-tile-pane { opacity: calc(var(--pc-t, 1) * var(--dibujo-op, 1)); transition: opacity .3s; }
+.plano-ciudad .pc-lienzo.pc-con-fondo .leaflet-tile-pane { mix-blend-mode: multiply; }
+.plano-ciudad .pc-lienzo .leaflet-pcVista-pane { opacity: calc((1 - var(--pc-t, 1)) * var(--dibujo-op, 1)); transition: opacity .3s; }
+/* de lejos (la ilustración entera) las marcas no se ven */
+.plano-ciudad .pc-lienzo .leaflet-marker-pane, .plano-ciudad .pc-lienzo .leaflet-tooltip-pane { transition: opacity .3s; }
+.plano-ciudad .pc-lienzo.pc-lejos .leaflet-marker-pane,
+.plano-ciudad .pc-lienzo.pc-lejos .leaflet-tooltip-pane { opacity: 0; pointer-events: none; }
+.plano-ciudad .pc-lienzo.pc-lejos .leaflet-marker-pane * { pointer-events: none !important; }
+.plano-ciudad .leaflet-tooltip.pc-tip {
+  background: #fcfaf6; color: #262040; border: 1px solid #b08d3c; border-radius: 3px; box-shadow: 0 1px 3px rgba(38, 32, 64, .3);
+  font-size: .85rem; font-weight: 600; padding: 2px 7px;
+}
+.plano-ciudad .pc-tip .pc-tip-n { display: block; }
+.plano-ciudad .pc-tip .pc-tip-r { display: block; max-width: 16rem; white-space: normal; font-size: .78rem; font-weight: 400; font-style: italic; color: #8a6a1f; }
+.plano-ciudad .leaflet-tooltip-top.pc-tip::before { border-top-color: #b08d3c; }
 .popover .plano-ciudad, .popover .pc-leyenda, .popover .pc-ver, .popover #plano-de-la-ciudad { display: none !important; }
-.plano-ciudad .pc-lienzo { position: absolute; inset: 0; background: #f5efe2; font-family: inherit; }
+.plano-ciudad .pc-lienzo { position: absolute; inset: 0; background: #fcfaf6; font-family: inherit; }
 .plano-ciudad .leaflet-container { font-family: inherit; }
 
 /* velo: el plano no se mueve hasta que se lo toca */
@@ -27,8 +71,11 @@
 }
 .plano-ciudad .pc-pantalla:hover { background: #f3ead9; }
 .plano-ciudad.pc-full {
-  position: fixed; inset: 0; z-index: 10000; height: auto; margin: 0; border: 0; box-shadow: none;
+  position: fixed; inset: 0; z-index: 10000; height: auto; margin: 0; padding: .8rem; background: var(--light);
+  display: flex; flex-direction: column;
 }
+/* en pantalla completa el marco toma todo el alto libre: sin proporción fija ni tope */
+.plano-ciudad.pc-full .pc-marco { position: relative; inset: auto; flex: 1 1 auto; aspect-ratio: auto; max-height: none; min-height: 0; }
 html.pc-sin-scroll, html.pc-sin-scroll body { overflow: hidden !important; }
 
 .plano-ciudad .pc-rosa {

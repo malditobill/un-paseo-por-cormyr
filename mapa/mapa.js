@@ -158,6 +158,9 @@
     map.setMinZoom(map.getZoom())
     map.setMaxZoom(Z + 1.5)
     map.setMaxBounds(lim.pad(0.05))
+    // vista inicial (pedido del usuario, 2026-12-05): el corazón del reino, de los Stonelands al Dragonmere y de los
+    // Stormhorns a los Thunder Peaks (en píxeles del mapa); se puede alejar hasta ver el mapa entero
+    if (!EDITAR) map.fitBounds(L.latLngBounds(map.unproject([2004, 3319], Z), map.unproject([6147, 583], Z)))
     // si cambia el tamaño del marco (p. ej. «ancho completo»), el zoom mínimo se recalcula; si estaba en la vista
     // completa, se vuelve a encuadrar el mapa entero
     if (!EDITAR) map.on("resize", () => {
@@ -247,6 +250,9 @@
       if (elegida && elegida.getElement()) elegida.getElement().classList.remove("mapa-elegido")
       elegida = null
     }
+    // ciudades con plano en su artículo (sección «Plano de la ciudad»; ver web/planos.tsv): al sumar una ciudad allá,
+    // sumarla también acá
+    const CON_PLANO = new Set(["Arabel"])
     function mostrarFicha(f, marca) {
       const d = fichaCtl.getContainer()
       if (elegida && elegida.getElement()) elegida.getElement().classList.remove("mapa-elegido")
@@ -255,7 +261,8 @@
       d.innerHTML = `<button type="button" class="mapa-ficha-cerrar" aria-label="Cerrar">×</button>` +
         `<b>${esc(f.n)}</b>${f.tipo ? `<small>${esc(f.tipo)}</small>` : ""}` +
         (f.r ? `<p>${esc(f.r)}</p>` : "") +
-        (f.u ? `<a href="${RAIZ}${encodeURI(f.u)}" class="internal">Leer el artículo →</a>` : "")
+        (f.u ? `<a href="${RAIZ}${encodeURI(f.u)}" class="internal">Leer el artículo →</a>` : "") +
+        (f.u && CON_PLANO.has(f.n) ? `<br><a href="${RAIZ}${encodeURI(f.u)}#plano-de-la-ciudad" class="internal">Ver plano de la ciudad →</a>` : "")
       d.querySelector(".mapa-ficha-cerrar").addEventListener("click", cerrarFicha)
       d.hidden = false
     }
