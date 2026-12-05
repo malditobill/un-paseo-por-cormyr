@@ -1,0 +1,95 @@
+/* Planos de ciudad en los artículos (web/planos/plano-ciudad.js, 2026-12-04). Se carga solo donde hay plano. */
+.plano-ciudad {
+  position: relative; clear: both; margin: 1.2rem 0 0.6rem; height: min(62vh, 520px);
+  border: 1px solid var(--secondary); box-shadow: 0 0 0 3px var(--light), 0 0 0 4px var(--oro, #b08d3c);
+  background: #f5efe2; overflow: hidden; border-radius: 2px;
+}
+.plano-ciudad.pc-chico { height: min(42vh, 320px); }
+.popover .plano-ciudad, .popover .pc-leyenda, .popover .pc-ver, .popover #plano-de-la-ciudad { display: none !important; }
+.plano-ciudad .pc-lienzo { position: absolute; inset: 0; background: #f5efe2; font-family: inherit; }
+.plano-ciudad .leaflet-container { font-family: inherit; }
+
+/* velo: el plano no se mueve hasta que se lo toca */
+.plano-ciudad .pc-velo {
+  position: absolute; inset: 0; z-index: 900; display: flex; align-items: flex-end; justify-content: center;
+  padding-bottom: 0.9rem; cursor: pointer; color: #262040; font-size: 0.9rem; font-style: italic;
+}
+.plano-ciudad .pc-velo::after { content: ""; }
+.plano-ciudad .pc-velo { text-shadow: 0 0 4px #fcfaf6, 0 0 8px #fcfaf6; opacity: 0; transition: opacity 0.2s; }
+.plano-ciudad:hover .pc-velo, .plano-ciudad .pc-velo:focus-visible { opacity: 1; }
+@media (hover: none) { .plano-ciudad .pc-velo { opacity: 1; } }
+.plano-ciudad.pc-activo .pc-velo { display: none; }
+
+.plano-ciudad .pc-pantalla {
+  position: absolute; top: 8px; right: 8px; z-index: 1000; width: 32px; height: 32px; padding: 0;
+  border: 1px solid #3d3265; border-radius: 3px; background: #fcfaf6; color: #262040; font-size: 18px;
+  line-height: 30px; cursor: pointer;
+}
+.plano-ciudad .pc-pantalla:hover { background: #f3ead9; }
+.plano-ciudad.pc-full {
+  position: fixed; inset: 0; z-index: 10000; height: auto; margin: 0; border: 0; box-shadow: none;
+}
+html.pc-sin-scroll, html.pc-sin-scroll body { overflow: hidden !important; }
+
+.plano-ciudad .pc-rosa {
+  background: rgba(252, 250, 246, 0.9); border: 1px solid #3d3265; color: #262040; border-radius: 3px;
+  padding: 2px 7px; font-size: 11px; line-height: 1.1; text-align: center; font-weight: 600;
+}
+.plano-ciudad .pc-escala {
+  background: rgba(252, 250, 246, 0.9); color: #262040; font-size: 11px; padding: 2px 6px; border-radius: 2px;
+}
+.plano-ciudad .pc-barra { height: 4px; border: 1px solid #262040; border-top: 0; margin-bottom: 1px; }
+.plano-ciudad .leaflet-control-zoom a { color: #262040; background: #fcfaf6; }
+
+/* marcas numeradas */
+.pc-marca {
+  box-sizing: border-box; border: 1.5px solid; border-radius: 50%; display: flex; align-items: center;
+  justify-content: center; font-weight: 700; line-height: 1; font-family: Georgia, serif;
+  box-shadow: 0 1px 2px rgba(38, 32, 64, 0.45); cursor: pointer;
+}
+.pc-marca.sel { border-width: 2.5px; box-shadow: 0 0 0 3px #fcfaf6, 0 0 0 5px #6b2a3a, 0 2px 4px rgba(38, 32, 64, 0.5); }
+
+/* ficha de la marca */
+.plano-ciudad .leaflet-popup-content-wrapper { background: #fcfaf6; color: #262040; border-radius: 3px; border: 1px solid #b08d3c; }
+.plano-ciudad .leaflet-popup-tip { background: #fcfaf6; }
+.plano-ciudad .leaflet-popup-content { margin: 10px 14px; line-height: 1.35; }
+.pc-pop-n { font-size: 0.75rem; color: #8a6a1f; text-transform: uppercase; letter-spacing: 0.04em; }
+.pc-pop-t { font-size: 1.05rem; font-weight: 700; margin: 2px 0; }
+.pc-pop-r { font-size: 0.88rem; font-style: italic; }
+.plano-ciudad a.pc-ir { display: inline-block; margin-top: 6px; color: #3d3265; font-weight: 600; }
+
+/* leyenda plegable */
+.pc-leyenda { margin: 0.9rem 0 1.4rem; border-top: 1px solid var(--lightgray); border-bottom: 1px solid var(--lightgray); }
+.pc-leyenda > summary { cursor: pointer; padding: 0.45rem 0.2rem; font-weight: 600; color: var(--secondary); }
+.pc-leyenda[open] { padding-bottom: 0.6rem; }
+.pc-leyenda .pc-grupo { break-inside: avoid; margin: 0.2rem 0 0.7rem; }
+.pc-leyenda[open] > .pc-grupo:first-of-type { margin-top: 0.4rem; }
+.pc-leyenda { column-width: 15rem; column-gap: 1.6rem; }
+.pc-leyenda > summary { column-span: all; }
+.pc-leyenda .pc-cat { font-size: 0.85rem; font-variant: small-caps; letter-spacing: 0.03em; color: var(--darkgray); margin-bottom: 0.15rem; }
+.pc-leyenda ol { list-style: none; margin: 0; padding: 0; }
+.pc-leyenda li { margin: 0; }
+.pc-leyenda button {
+  all: unset; box-sizing: border-box; display: flex; gap: 0.4rem; width: 100%; padding: 0.08rem 0.2rem;
+  font-size: 0.88rem; line-height: 1.3; color: var(--dark); cursor: pointer; border-radius: 2px;
+}
+.pc-leyenda button:hover, .pc-leyenda button:focus-visible { background: var(--highlight); color: var(--secondary); }
+.pc-leyenda button[disabled] { opacity: 0.55; cursor: default; }
+.pc-leyenda .pc-num { flex: 0 0 1.9rem; text-align: right; color: var(--oro, #b08d3c); font-weight: 700; font-variant-numeric: tabular-nums; }
+.pc-punto { display: inline-block; width: 0.7rem; height: 0.7rem; border-radius: 50%; border: 1.5px solid; margin-right: 0.35rem; vertical-align: -0.05rem; }
+
+/* botón «ver en el plano» al lado de los enlaces del texto */
+.pc-ver {
+  all: unset; display: inline-block; margin-left: 0.15em; padding: 0 0.15em; font-size: 0.85em; line-height: 1;
+  color: var(--oro, #b08d3c); cursor: pointer; vertical-align: 0.05em; border-radius: 2px;
+}
+.pc-ver:hover, .pc-ver:focus-visible { color: var(--secondary); background: var(--highlight); }
+
+/* plano chico de un local: las demás marcas quedan atrás; enlace al plano completo */
+.plano-ciudad.pc-chico .pc-marca:not(.sel) { opacity: 0.6; }
+.plano-ciudad a.pc-ciudad {
+  position: absolute; right: 8px; bottom: 8px; z-index: 1000; padding: 3px 9px; font-size: 0.82rem;
+  background: rgba(252, 250, 246, 0.94); border: 1px solid #b08d3c; border-radius: 3px; color: #3d3265;
+  text-decoration: none; font-weight: 600;
+}
+.plano-ciudad a.pc-ciudad:hover { background: #f3ead9; }

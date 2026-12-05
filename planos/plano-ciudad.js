@@ -1,0 +1,265 @@
+/* Planos de ciudad dentro de los artículos (2026-12-04). Lo agrega scripts/web/planos.py a todas las páginas.
+   Busca <div class="plano-ciudad" data-ciudad="arabel" [data-foco="12,13"]> y, recién cuando entra en pantalla,
+   carga Leaflet (mapa/leaflet), las teselas y los locales del plano (planos/<ciudad>/).
+   - Artículo de la ciudad: plano entero, leyenda plegable por categoría y, al lado de cada enlace del texto a
+     un local con marca, un botón que lleva el plano hasta él.
+   - Artículo de un local (data-foco): plano chico centrado en sus marcas, resaltadas.
+   El plano no atrapa la rueda ni el dedo hasta que se lo toca; botón de pantalla completa.
+   Funciona con la navegación sin recarga de Quartz (evento "nav"). */
+(function () {
+  "use strict"
+  const yo = document.currentScript && document.currentScript.src
+  if (!yo) return
+  const RAIZ = yo.replace(/planos\/plano-ciudad\.js.*$/, "")
+  const V = (yo.match(/[?&]v=([^&]+)/) || [])[1] || ""
+  const conV = (u) => u + (V ? (u.includes("?") ? "&" : "?") + "v=" + V : "")
+
+  const P = { perg: "#FCFAF6", tinta: "#262040", viol: "#3D3265", oro: "#B08D3C", oroO: "#8A6A1F",
+    oroC: "#D9B56C", marfil: "#F3EAD9", gran: "#6B2A3A" }
+  // mismas categorías y colores que el visor de Codex (Arabel - copia/lector.js)
+  const CATS = {
+    gobierno: ["Gobierno y guarnición", P.gran, P.tinta, P.perg],
+    puerta: ["Puertas", P.tinta, P.tinta, P.perg],
+    templo: ["Templos y santuarios", P.viol, P.tinta, P.perg],
+    casa: ["Casas nobles y mercantes", P.oro, P.tinta, P.tinta],
+    posada: ["Posadas", P.oroC, P.tinta, P.tinta],
+    pension: ["Pensiones", P.marfil, P.oroO, P.tinta],
+    taberna: ["Tabernas", P.perg, P.gran, P.gran],
+    comida: ["Comedores", P.marfil, P.gran, P.gran],
+    festhall: ["Casas de placer", P.perg, P.viol, P.viol],
+    tienda: ["Tiendas y oficios", P.perg, P.tinta, P.tinta],
+    servicio: ["Servicios", P.marfil, P.viol, P.viol],
+    mercado: ["Mercados", P.oro, P.oroO, P.perg],
+    almacen: ["Almacenes y corrales", P.oroO, P.tinta, P.perg],
+    otro: ["Otros", P.perg, P.oroO, P.oroO],
+  }
+  const esc = (s) => String(s || "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c])
+
+  function cargar(tag, attrs) {
+    return new Promise((ok, mal) => {
+      const e = document.createElement(tag)
+      Object.assign(e, attrs)
+      e.onload = ok; e.onerror = mal
+      document.head.appendChild(e)
+    })
+  }
+  function estilos() {
+    for (const [id, href] of [["plano-ciudad-leaflet", RAIZ + "mapa/leaflet/leaflet.css"],
+      ["plano-ciudad-css", conV(RAIZ + "planos/plano-ciudad.css")]]) {
+      if (document.getElementById(id)) continue
+      const l = document.createElement("link")
+      l.id = id; l.rel = "stylesheet"; l.href = href
+      document.head.appendChild(l)
+    }
+  }
+  let leaflet = null
+  function cargarLeaflet() {
+    if (window.L) return Promise.resolve()
+    leaflet = leaflet || cargar("script", { src: RAIZ + "mapa/leaflet/leaflet.js" })
+    return leaflet
+  }
+  const datos = {}
+  function cargarCiudad(c) {
+    datos[c] = datos[c] || Promise.all([
+      fetch(conV(RAIZ + `planos/${c}/plano.json`)).then((r) => r.json()),
+      fetch(conV(RAIZ + `planos/${c}/locales.json`)).then((r) => r.json()),
+    ])
+    return datos[c]
+  }
+  // ruta de la página actual, igual que la columna «art» de locales.json
+  function paginaActual() {
+    try {
+      const p = decodeURIComponent(new URL(location.href).pathname)
+      const r = decodeURIComponent(new URL(RAIZ).pathname)
+      return p.slice(r.length).replace(/\.html$/, "").replace(/\/$/, "")
+    } catch (e) { return "" }
+  }
+
+  function icono(l, d, sel) {
+    const [, f, b, t] = CATS[l.cat] || CATS.otro
+    const fs = Math.max(8, Math.round(d * (l.n.length > 2 ? 0.38 : 0.48)))
+    return L.divIcon({ className: "", iconSize: [d, d], iconAnchor: [d / 2, d / 2], popupAnchor: [0, -d / 2],
+      html: `<div class="pc-marca${sel ? " sel" : ""}" style="width:${d}px;height:${d}px;background:${f};border-color:${b};color:${t};font-size:${fs}px">${esc(l.n)}</div>` })
+  }
+
+  function armar(el, plano, locales) {
+    const foco = (el.dataset.foco || "").split(",").filter(Boolean)
+    const aqui = paginaActual()
+    el.classList.add(foco.length ? "pc-chico" : "pc-grande")
+    el.innerHTML = `<div class="pc-lienzo"></div>
+      <div class="pc-velo" role="button" tabindex="0">Tocá el plano para explorarlo</div>
+      <button class="pc-pantalla" type="button" title="Pantalla completa" aria-label="Pantalla completa">⛶</button>`
+    const lienzo = el.querySelector(".pc-lienzo")
+    const W = plano.ancho, H = plano.alto, lim = [[-H, 0], [0, W]]
+    const mapa = L.map(lienzo, { crs: L.CRS.Simple, minZoom: -3, maxZoom: 2, zoomSnap: 0.25, zoomDelta: 0.5,
+      attributionControl: false, scrollWheelZoom: false, dragging: false, tap: false, touchZoom: false,
+      doubleClickZoom: false, boxZoom: false, keyboard: false })
+    L.tileLayer(RAIZ + `planos/${plano.ciudad}/mosaicos/{z}/{x}/{y}.webp?t=${plano.version}`, {
+      tileSize: 256, minZoom: -3, maxZoom: 2, minNativeZoom: -2, maxNativeZoom: 2, noWrap: true, bounds: lim,
+      keepBuffer: 3 }).addTo(mapa)
+    mapa.setMaxBounds([[-H * 1.15, -W * 0.15], [H * 0.15, W * 1.15]])
+
+    // activar con un toque; la rueda se suelta al salir del plano
+    const activo = (si) => {
+      el.classList.toggle("pc-activo", si)
+      for (const h of [mapa.dragging, mapa.touchZoom, mapa.doubleClickZoom, mapa.boxZoom, mapa.keyboard]) si ? h.enable() : h.disable()
+      si ? mapa.scrollWheelZoom.enable() : mapa.scrollWheelZoom.disable()
+    }
+    const velo = el.querySelector(".pc-velo")
+    velo.addEventListener("click", () => activo(true))
+    velo.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); activo(true) } })
+    el.addEventListener("mouseleave", () => { if (!el.classList.contains("pc-full")) activo(false) })
+
+    // pantalla completa (por CSS: anda igual en el celular)
+    const bPant = el.querySelector(".pc-pantalla")
+    const pantalla = (si) => {
+      el.classList.toggle("pc-full", si)
+      document.documentElement.classList.toggle("pc-sin-scroll", si)
+      bPant.textContent = si ? "✕" : "⛶"
+      bPant.title = si ? "Salir de pantalla completa" : "Pantalla completa"
+      activo(si)
+      setTimeout(() => mapa.invalidateSize(), 50)
+    }
+    bPant.addEventListener("click", () => pantalla(!el.classList.contains("pc-full")))
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && el.classList.contains("pc-full")) pantalla(false) })
+
+    // escala
+    if (plano.pies_por_px) {
+      const d = L.DomUtil.create("div", "pc-escala")
+      const Esc = L.Control.extend({ options: { position: "bottomleft" }, onAdd: () => d })
+      new Esc().addTo(mapa)
+      const upd = () => {
+        const pxPorM = Math.pow(2, mapa.getZoom()) / (plano.pies_por_px * 0.3048)
+        const m = [25, 50, 100, 200, 250, 500, 1000].find((x) => x * pxPorM >= 60) || 1000
+        d.innerHTML = `<div class="pc-barra" style="width:${(m * pxPorM).toFixed(0)}px"></div>${m} m`
+      }
+      mapa.on("zoomend", upd); upd()
+    }
+    const Rosa = L.Control.extend({ options: { position: "topleft" }, onAdd() {
+      const d = L.DomUtil.create("div", "pc-rosa"); d.innerHTML = "▲<br>N"; d.title = "Norte"; return d } })
+    new Rosa().addTo(mapa)
+
+    // marcas
+    const marcas = {}
+    const tam = () => Math.max(14, Math.min(34, Math.round(38 * Math.pow(2, mapa.getZoom()))))
+    for (const l of locales) {
+      if (l.x == null || l.y == null) continue
+      const sel = foco.includes(l.n)
+      const m = L.marker([-l.y, l.x], { icon: icono(l, 20, sel), keyboard: false, zIndexOffset: sel ? 1000 : 0 })
+      m.bindPopup(() => {
+        const [et] = CATS[l.cat] || CATS.otro
+        const enlace = l.art && l.art !== aqui
+          ? `<a class="pc-ir internal" href="${RAIZ + l.art.split("/").map(encodeURIComponent).join("/")}">Leer el artículo →</a>` : ""
+        return `<div class="pc-pop-n">${esc(l.n)} · ${esc(et)}</div><div class="pc-pop-t">${esc(l.nombre)}</div>` +
+          `<div class="pc-pop-r">${esc(l.rubro)}</div>${enlace}`
+      }, { maxWidth: 260 })
+      m._l = l; m._sel = sel
+      m.addTo(mapa)
+      marcas[l.n] = m
+    }
+    const redibujar = () => { const d = tam(); for (const m of Object.values(marcas)) m.setIcon(icono(m._l, m._sel ? Math.round(d * 1.35) : d, m._sel)) }
+    mapa.on("zoomend", redibujar)
+
+    // encuadre inicial
+    const enFoco = foco.map((n) => marcas[n]).filter(Boolean)
+    if (enFoco.length) {
+      const b = L.latLngBounds(enFoco.map((m) => m.getLatLng()))
+      mapa.fitBounds(b, { padding: [50, 50], maxZoom: 0, animate: false })
+    } else mapa.fitBounds(lim, { animate: false })
+    redibujar()
+
+    const ir = (n) => {
+      const m = marcas[n]; if (!m) return
+      mapa.flyTo(m.getLatLng(), Math.max(mapa.getZoom(), 0.5), { duration: 0.6 })
+      setTimeout(() => m.openPopup(), 650)
+    }
+
+    if (foco.length && plano.articulo && plano.articulo !== aqui) {
+      const a = document.createElement("a")
+      a.className = "pc-ciudad internal"
+      a.href = RAIZ + plano.articulo.split("/").map(encodeURIComponent).join("/") + "#plano-de-la-ciudad"
+      a.textContent = `Plano completo de ${plano.nombre} →`
+      el.appendChild(a)
+    }
+    el._mapa = mapa
+    el._ir = ir
+    if (el._pendiente) { ir(el._pendiente); el._pendiente = null }
+  }
+
+  // ir a una marca: si el plano todavía no se armó, queda pendiente para cuando se arme
+  function irA(el, n) {
+    el.scrollIntoView({ behavior: "smooth", block: "center" })
+    if (el._ir) setTimeout(() => el._ir(n), 400)
+    else el._pendiente = n
+  }
+
+  // leyenda y botones del texto: se arman enseguida, sin esperar a Leaflet ni a las teselas
+  function enlaces(el, plano, locales) {
+    const aqui = paginaActual()
+    {
+      // leyenda plegable, por categoría, como la clave de un plano impreso
+      const usadas = Object.keys(CATS).filter((c) => locales.some((l) => (CATS[l.cat] ? l.cat : "otro") === c))
+      const ley = document.createElement("details")
+      ley.className = "pc-leyenda"
+      ley.innerHTML = `<summary>Referencias del plano (${locales.length})</summary>` + usadas.map((c) => {
+        const [et, f, b] = CATS[c]
+        const ls = locales.filter((l) => (CATS[l.cat] ? l.cat : "otro") === c)
+        return `<div class="pc-grupo"><div class="pc-cat"><span class="pc-punto" style="background:${f};border-color:${b}"></span>${et}</div><ol>` +
+          ls.map((l) => `<li><button type="button" data-n="${esc(l.n)}"${l.x == null ? " disabled" : ""}><span class="pc-num">${esc(l.n)}</span>${esc(l.nombre)}</button></li>`).join("") +
+          "</ol></div>"
+      }).join("")
+      ley.addEventListener("click", (e) => {
+        const b = e.target.closest("button[data-n]"); if (!b) return
+        irA(el, b.dataset.n)
+      })
+      el.after(ley)
+
+      // botón «en el plano» al lado de los enlaces del texto a locales con marca
+      const porArt = {}
+      for (const l of locales) if (l.art && l.art !== aqui && l.x != null) (porArt[l.art] = porArt[l.art] || []).push(l.n)
+      const art = el.closest("article") || document
+      for (const a of art.querySelectorAll("a.internal[href]")) {
+        if (a.closest(".plano-ciudad, .pc-leyenda, .callout, section[data-footnotes]") || a.nextElementSibling?.classList.contains("pc-ver")) continue
+        let ruta
+        try { ruta = decodeURIComponent(new URL(a.href).pathname).slice(decodeURIComponent(new URL(RAIZ).pathname).length).replace(/\.html$/, "") } catch (e) { continue }
+        const ns = porArt[ruta]; if (!ns) continue
+        const b = document.createElement("button")
+        b.type = "button"; b.className = "pc-ver"; b.title = "Ver en el plano"; b.setAttribute("aria-label", "Ver en el plano")
+        b.textContent = "⌖"
+        b.addEventListener("click", () => irA(el, ns[0]))
+        a.after(b)
+      }
+    }
+  }
+
+  let obs = null
+  function iniciar() {
+    const els = [...document.querySelectorAll(".plano-ciudad[data-ciudad]")].filter((e) => !e.dataset.listo && !e.closest(".popover"))
+    if (!els.length) return
+    estilos()
+    for (const el of els) if (!el.dataset.foco && !el.dataset.enlaces) {
+      el.dataset.enlaces = "1"
+      cargarCiudad(el.dataset.ciudad).then(([plano, locales]) => enlaces(el, plano, locales)).catch(() => {})
+    }
+    obs && obs.disconnect()
+    obs = new IntersectionObserver((ents) => {
+      for (const ent of ents) {
+        if (!ent.isIntersecting) continue
+        const el = ent.target
+        obs.unobserve(el)
+        if (el.dataset.listo) continue
+        el.dataset.listo = "1"
+        Promise.all([cargarLeaflet(), cargarCiudad(el.dataset.ciudad)])
+          .then(([, [plano, locales]]) => armar(el, plano, locales))
+          .catch(() => { el.textContent = "No se pudo cargar el plano."; delete el.dataset.listo })
+      }
+    }, { rootMargin: "300px" })
+    for (const el of els) obs.observe(el)
+  }
+  document.addEventListener("nav", iniciar)
+  // si Quartz saca del <head> los estilos al navegar, se reponen
+  new MutationObserver(() => { if (document.querySelector(".plano-ciudad[data-listo]")) estilos() })
+    .observe(document.head, { childList: true })
+  if (document.readyState !== "loading") iniciar()
+  else document.addEventListener("DOMContentLoaded", iniciar)
+})()
