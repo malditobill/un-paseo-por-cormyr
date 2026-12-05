@@ -100,9 +100,19 @@
         </div>
         <button type="button" class="pc-boton pc-completa" aria-pressed="false">Pantalla completa</button>
       </div>` : ""
-    el.innerHTML = barra + `<div class="pc-marco"><div class="pc-lienzo"></div>
+    // referencias en la barra izquierda: solo en el plano grande y solo en pantalla completa (pedido del usuario,
+    // 2026-12-05); por categoría, como la leyenda de abajo del plano
+    const refs = grande ? `<aside class="pc-refs" aria-label="Referencias del plano"><h3>Referencias</h3>` +
+      Object.keys(CATS).filter((c) => locales.some((l) => (CATS[l.cat] ? l.cat : "otro") === c)).map((c) => {
+        const [et, f, b] = CATS[c]
+        const ls = locales.filter((l) => (CATS[l.cat] ? l.cat : "otro") === c)
+        return `<div class="pc-grupo"><div class="pc-cat"><span class="pc-punto" style="background:${f};border-color:${b}"></span>${et}</div><ol>` +
+          ls.map((l) => `<li><button type="button" data-n="${esc(l.n)}"${l.x == null ? " disabled" : ""}><span class="pc-num">${esc(l.n)}</span>${esc(l.nombre)}</button></li>`).join("") +
+          "</ol></div>"
+      }).join("") + "</aside>" : ""
+    el.innerHTML = barra + `<div class="pc-cuerpo">${refs}<div class="pc-marco"><div class="pc-lienzo"></div>
       <div class="pc-velo" role="button" tabindex="0">Tocá el plano para explorarlo</div>
-      ${grande ? "" : '<button class="pc-pantalla" type="button" title="Pantalla completa" aria-label="Pantalla completa">⛶</button>'}</div>`
+      ${grande ? "" : '<button class="pc-pantalla" type="button" title="Pantalla completa" aria-label="Pantalla completa">⛶</button>'}</div></div>`
     const lienzo = el.querySelector(".pc-lienzo")
     const W = plano.ancho, H = plano.alto, lim = [[-H, 0], [0, W]]
     const F = plano._fondo
@@ -248,8 +258,20 @@
     redibujar()
     fundido(mapa.getZoom())
 
+    const panel = el.querySelector(".pc-refs")
+    const marcarRef = (n) => {
+      if (!panel) return
+      panel.querySelectorAll("button.activo").forEach((b) => b.classList.remove("activo"))
+      const b = panel.querySelector(`button[data-n="${CSS.escape(n)}"]`)
+      if (b) { b.classList.add("activo"); if (el.classList.contains("pc-full")) b.scrollIntoView({ block: "nearest" }) }
+    }
+    if (panel) {
+      panel.addEventListener("click", (e) => { const b = e.target.closest("button[data-n]"); if (b) ir(b.dataset.n) })
+      for (const m of Object.values(marcas)) m.on("click", () => marcarRef(m._l.n))
+    }
     const ir = (n) => {
       const m = marcas[n]; if (!m) return
+      marcarRef(n)
       mapa.flyTo(m.getLatLng(), Math.max(mapa.getZoom(), 0.5), { duration: 0.6 })
       setTimeout(() => m.openPopup(), 650)
     }
