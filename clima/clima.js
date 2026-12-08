@@ -303,7 +303,10 @@
     else if (c.min < 4) xs.push(`<b>Frío</b> (bajo 4 °C${c.max < 4 ? " todo el día" : " de noche"}): sin protección, salvación de Fortaleza cada hora (CD 15, +1 por cada tirada anterior) o 1d6 de daño no letal. La ropa de invierno lo evita.`)
     if (c.max > 43) xs.push("<b>Calor intenso</b> (más de 43 °C): salvación de Fortaleza cada 10 minutos (CD 15, +1 por cada tirada anterior) o 1d4 de daño no letal; −4 con ropa gruesa o armadura.")
     else if (c.max > 32) xs.push("<b>Calor</b> (más de 32 °C): salvación de Fortaleza cada hora (CD 15, +1 por cada tirada anterior) o 1d4 de daño no letal; −4 con ropa gruesa o armadura.")
-    if (c.max < 4 || c.min < 4) xs.push("Quien sufre daño no letal por frío o calor queda <b>fatigado</b> hasta recuperarlo.")
+    if (c.min < 4 || c.max > 32) {
+      xs.push("Quien sufre daño no letal por frío o calor queda <b>fatigado</b> hasta recuperarlo.")
+      xs.push(`<b>Protección:</b> ${c.min < 4 ? "la ropa de invierno da +5 a esas salvaciones; " : ""}una prueba de Supervivencia (CD 15) da +2 a las salvaciones contra el clima, y +2 a un compañero más por cada punto que supere la CD.`)
+    }
     const W = {
       2: "Viento moderado: 50 % de apagar llamas pequeñas sin proteger, como velas.",
       3: "Viento fuerte: apaga las llamas sin proteger; −2 a los ataques a distancia y a Escuchar. Criaturas Diminutas o menores: Fortaleza CD 10 o derribadas.",
@@ -312,6 +315,7 @@
       6: "Tornado: todo ataque a distancia y toda prueba de Escuchar son imposibles. Fortaleza CD 30 o ser arrastrado hacia el embudo: 1d10 asaltos girando, 6d6 de daño por asalto, y luego despedido.",
     }
     if (W[c.viento]) xs.push(W[c.viento])
+    if (c.viento <= 2 && !["lluvia", "nieve", "aguanieve", "tormenta de nieve", "tormenta eléctrica", "ventisca", "vendaval", "tornado"].includes(c.precip)) xs.push("Ataques a distancia normales; sin efecto sobre las armas de asedio.")
     const PR = {
       "niebla": "Niebla: no se ve (ni con visión en la oscuridad) más allá de 1,5 m; a esa distancia, ocultación (20 % de fallo).",
       "lluvia": "Lluvia: visibilidad a la mitad (−4 a Avistar y Buscar); a las llamas, los ataques a distancia y Escuchar, como viento muy fuerte.",
@@ -327,6 +331,19 @@
     if (PR[c.precip]) xs.push(PR[c.precip])
     if (c.detalle.some((x) => /niebla|neblina/.test(x))) xs.push("Niebla o neblina de las primeras horas: hasta media mañana, no se ve más allá de 1,5 m en los bajos.")
     return xs
+  }
+
+  // resumen de una línea para la cabecera
+  function efectoCorto(c) {
+    if (c.min < -29) return "Frío extremo: 1d6 letal por minuto"
+    if (c.min < -18) return "Frío intenso: Fortaleza CD 15 cada 10 min"
+    if (c.max > 43) return "Calor intenso: Fortaleza CD 15 cada 10 min"
+    if (c.max > 32) return "Calor: Fortaleza CD 15 cada hora"
+    if (c.min < 4) return `Frío${c.max < 4 ? "" : " de noche"}: sin abrigo, Fortaleza CD 15 cada hora`
+    if (c.viento >= 3) return `Viento: ${c.viento >= 5 ? "sin ataques a distancia" : c.viento === 4 ? "−4 a distancia" : "−2 a distancia"}`
+    if (c.precip === "niebla") return "Niebla: no se ve más allá de 1,5 m"
+    if (c.precip) return "Visibilidad a la mitad; −4 a Avistar"
+    return "Sin efectos de juego"
   }
 
   // ───────────── Presentación ─────────────
@@ -362,14 +379,15 @@
           <div class="cl-frase">${frase(c)}</div></div>
         </div>
         <dl class="cl-datos">
+          <dt>Precipitación</dt><dd>${c.precip ? `${c.precip}${c.momento ? " " + c.momento : ""}, ${c.horas >= 24 ? c.horas / 24 + " día" + (c.horas > 24 ? "s" : "") : "unas " + c.horas + " hora" + (c.horas > 1 ? "s" : "")}` : "sin precipitaciones"}</dd>
           <dt>Viento</dt><dd>${vientoTxt}</dd>
-          ${c.sens < c.min - 1 ? `<dt>Sensación térmica</dt><dd>${grados(c.sens)} de noche</dd>` : ""}
+          ${c.viento > 0 && c.sens < c.min - 1 ? `<dt>Sensación térmica</dt><dd>${grados(c.sens)} de noche, con el viento</dd>` : ""}
           <dt>Humedad</dt><dd>${c.humManana} por la mañana, ${c.humTarde} por la tarde</dd>
           <dt>Sol</dt><dd>sale a las ${s.sale}, se pone a las ${s.pone} (${s.horas.toFixed(1).replace(".", ",")} h de luz)</dd>
           <dt>Selûne</dt><dd class="cl-dd-luna">${svgLuna(l, 22)} ${l.nombre} (${Math.round(l.luz * 100)} %)${llena && l.nombre !== "luna llena" ? `; llena el ${nombreFecha(llena, true)}` : ""}${nueva && l.nombre !== "luna nueva" ? `; nueva el ${nombreFecha(nueva, true)}` : ""}</dd>
         </dl>
       </div>
-      ${ef.length ? `<details class="cl-efectos"><summary>Efectos de juego</summary><ul>${ef.map((x) => `<li>${x}</li>`).join("")}</ul></details>` : ""}
+      <div class="cl-efectos"><div class="cl-efectos-tit">Efectos sobre los personajes</div>${ef.length ? `<ul>${ef.map((x) => `<li>${x}</li>`).join("")}</ul>` : `<p>Ninguno: temperatura templada, poco viento y sin precipitaciones.</p>`}</div>
     </div>`
   }
 
@@ -521,6 +539,7 @@
       <div class="clc-lugar">El tiempo en <a href="${href(D._enlaces[lugarCab])}">${lugarCab}</a></div>
       <div class="clc-clima"><span class="clc-icono">${ICONO_P[c.precip] || ICONO[c.cielo] || ""}</span><span><b>${grados(c.max)}</b> / ${grados(c.min)}</span></div>
       <div class="clc-frase">${frase(c)}; ${viento}.</div>
+      <div class="clc-efecto">${efectoCorto(c)}</div>
       <div class="clc-pie"><button type="button" class="clc-otro" title="Otro lugar">otro lugar ↻</button><a href="${href("para-el-dm/clima-y-calendario")}">almanaque ›</a></div>`
     el.querySelector(".clc-otro").addEventListener("click", () => pintarCabecera(el, true))
   }

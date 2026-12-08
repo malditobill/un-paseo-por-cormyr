@@ -19,6 +19,9 @@
 .cl-luna-luz { fill: #f1ead2; }
 .cl-luna-borde { fill: none; stroke: #8a7f5a; stroke-width: 1; }
 .cl-efectos { margin-top: 8px; font-size: 0.82rem; }
+.cl-efectos { border-top: 1px solid var(--lightgray); padding-top: 6px; }
+.cl-efectos-tit { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--gray); }
+.cl-efectos p { margin: 4px 0 0; }
 .cl-efectos > summary { cursor: pointer; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--gray); }
 .cl-efectos ul { margin: 4px 0 0 1.1rem; padding: 0; }
 .cl-efectos li { margin: 2px 0; line-height: 1.4; }
@@ -77,6 +80,7 @@ details.cl-modulo > summary .cl-sum { font-family: var(--bodyFont); font-size: 0
 .clc-clima { display: flex; align-items: center; gap: 8px; }
 .clc-icono { font-size: 1.5rem; line-height: 1; color: #3d3265; }
 .clc-clima b { font-size: 1.05rem; }
+.clc-efecto { font-size: 0.72rem; margin-top: 3px; color: var(--secondary); font-style: italic; }
 .clc-frase { font-size: 0.78rem; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 .clc-pie { margin-top: auto; display: flex; justify-content: space-between; align-items: center; font-size: 0.74rem; }
 .clc-pie a { color: var(--secondary); }
@@ -84,3 +88,4 @@ details.cl-modulo > summary .cl-sum { font-family: var(--bodyFont); font-size: 0
 .clc-otro:hover { color: var(--secondary); }
 #cl-cabecera.clc-compacta .clc-tenday, #cl-cabecera.clc-compacta .clc-sep { display: none; }
 #cl-cabecera.clc-compacta .clc-frase { -webkit-line-clamp: 2; }
+#cl-cabecera.clc-compacta .clc-efecto { display: none; }
