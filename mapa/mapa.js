@@ -6,6 +6,32 @@
   const V = (document.currentScript.src.match(/\?v=([\w-]+)/) || [])[1] || ""
   const conV = (u) => (V ? u + "?v=" + V : u)
   const RAIZ = BASE.replace(/mapa\/$/, "")
+  // Versión inglesa (2026-12-09): las páginas bajo en/ usan lugares-en.json (resúmenes y enlaces en inglés,
+  // lo arma scripts/traduccion/mapa_en.py) y los textos de la interfaz traducidos. Los nombres ya están en inglés.
+  const EN = location.pathname.startsWith(new URL(RAIZ).pathname + "en/")
+  const TR = {
+    "Región mayor": "Major region", "Región menor": "Minor region", "Paraje": "Locale",
+    "Capital del reino": "Capital of the realm", "Ciudad": "City", "Pueblo (más de 900 habitantes)": "Town (over 900 people)",
+    "Aldea (400 a 900)": "Village (400 to 900)", "Caserío (menos de 400)": "Hamlet (under 400)",
+    "Castillo o fortaleza": "Castle or fortress", "Ruina": "Ruin", "Ciudad arrasada": "Razed city",
+    "Templo o monasterio": "Temple or monastery", "Lugar notable": "Notable site", "Ciudad de otro reino": "Foreign city",
+    "Vecino del reino": "Neighbor of the realm",
+    "Ciudades": "Cities", "Pueblos y aldeas": "Towns and villages", "Castillos, ruinas y otros lugares": "Castles, ruins and other sites",
+    "Regiones y parajes": "Regions and locales", "Fuera del reino": "Beyond the realm",
+    "Asentamientos": "Settlements", "Otros lugares": "Other sites", "Nombres": "Names",
+    "Caminos, fronteras y zonas": "Roads, borders and areas", "Referencias": "Legend",
+    "Caminos principales": "Main roads", "Caminos secundarios": "Secondary roads", "Senderos": "Trails",
+    "Fronteras": "Borders", "Zonas": "Areas", "Ríos": "Rivers",
+    "Camino": "Road", "Camino principal": "Main road", "Camino secundario": "Secondary road", "Frontera": "Border",
+    "Río": "River", "Sendero": "Trail", "Zona": "Area", "Reino de Cormyr": "Kingdom of Cormyr",
+    "Buscar un lugar…": "Find a place…", "Buscar un lugar": "Find a place", "Dibujo": "Drawing", "Sepia": "Sepia",
+    "Intensidad del dibujo": "Drawing intensity", "Tono sepia del dibujo": "Sepia tone of the drawing",
+    "Ver todos los lugares y nombres a cualquier zoom, a escala del mapa": "Show every place and name at any zoom, to the map's scale",
+    "Mostrar todo": "Show all", "Pantalla completa": "Full screen", "Salir de pantalla completa": "Exit full screen",
+    "Cerrar": "Close", "Leer el artículo →": "Read the article →", "Ver plano de la ciudad →": "See the city map →",
+    "No se pudo cargar el mapa.": "The map could not be loaded.",
+  }
+  const tx = (t) => (EN && TR[t]) || t
   const Z = 5
   // «Mostrar todo»: zoom al que íconos, nombres y líneas tienen su tamaño de estilo. Fuera de ese zoom crecen y
   // achican con el mapa, como en una lámina impresa; 3,6 iguala la proporción de letras y símbolos del mapa de 1479.
@@ -14,7 +40,7 @@
   // (a la vista inicial, ~2,4, quedan a ~0,4), con un piso para que no desaparezcan.
   const ZLINEA = 3.75
   let W = 6144, H = 4096 // se reemplazan con las medidas de lugares.json
-  const TIPOS = { region: "Región mayor", region2: "Región menor", paraje: "Paraje" } // el resto, desde iconos.js
+  const TIPOS = { region: tx("Región mayor"), region2: tx("Región menor"), paraje: tx("Paraje") } // el resto, desde iconos.js
   // Estilos de fábrica por tipo de lugar; web/mapa/estilos.json (editor) los reemplaza.
   // zoom = nivel de zoom (escala) desde el que aparece; el mapa completo en la columna de la web se ve a ~2,3.
   const H0 = { contorno: true, contornoColor: "#faf7ee", contornoAncho: 2, rot: 0, espaciado: 0.02, cursiva: false, mayus: false, fuente: "Cormorant SC" }
@@ -106,13 +132,13 @@
     const barra = document.createElement("div")
     barra.className = "mapa-barra"
     barra.innerHTML =
-      '<input type="search" class="mapa-buscar" placeholder="Buscar un lugar…" list="mapa-lista" aria-label="Buscar un lugar">' +
+      `<input type="search" class="mapa-buscar" placeholder="${tx("Buscar un lugar…")}" list="mapa-lista" aria-label="${tx("Buscar un lugar")}">` +
       '<datalist id="mapa-lista">' + lugares.map((l) => `<option value="${esc(l.n)}">`).join("") + "</datalist>" +
       '<div class="mapa-ajustes">' +
-      '<label>Dibujo <input type="range" min="20" max="100" step="5" data-k="op" aria-label="Intensidad del dibujo"><output></output></label>' +
-      '<label>Sepia <input type="range" min="0" max="100" step="5" data-k="sep" aria-label="Tono sepia del dibujo"><output></output></label></div>' +
-      '<button type="button" class="mapa-boton mapa-todo" aria-pressed="false" title="Ver todos los lugares y nombres a cualquier zoom, a escala del mapa">Mostrar todo</button>' +
-      '<button type="button" class="mapa-boton mapa-completa" aria-pressed="false">Pantalla completa</button>'
+      `<label>${tx("Dibujo")} <input type="range" min="20" max="100" step="5" data-k="op" aria-label="${tx("Intensidad del dibujo")}"><output></output></label>` +
+      `<label>${tx("Sepia")} <input type="range" min="0" max="100" step="5" data-k="sep" aria-label="${tx("Tono sepia del dibujo")}"><output></output></label></div>` +
+      `<button type="button" class="mapa-boton mapa-todo" aria-pressed="false" title="${tx("Ver todos los lugares y nombres a cualquier zoom, a escala del mapa")}">${tx("Mostrar todo")}</button>` +
+      `<button type="button" class="mapa-boton mapa-completa" aria-pressed="false">${tx("Pantalla completa")}</button>`
     el.append(barra, lienzo)
 
     // Editor (dirección terminada en #editar): mover lugares y dibujar caminos, fronteras y zonas.
@@ -172,7 +198,8 @@
 
     const grupos = {}, porNombre = {}
     const control = L.control.layers(null, null, { collapsed: true, position: "topright" })
-    for (const [titulo, tipos] of CAPAS) {
+    for (const [titulo0, tipos] of CAPAS) {
+      const titulo = tx(titulo0)
       const g = L.layerGroup().addTo(map)
       tipos.forEach((t) => (grupos[t] = g))
       control.addOverlay(g, titulo)
@@ -180,7 +207,7 @@
     control.addTo(map)
 
     const ICONOS = window.MAPA_ICONOS || {}
-    for (const k in ICONOS) TIPOS[k] = ICONOS[k][1]
+    for (const k in ICONOS) TIPOS[k] = tx(ICONOS[k][1])
     // Estilos por tipo (web/mapa/estilos.json sobre los de fábrica) y ajustes por lugar (rot, dx, dy).
     const E = {}
     for (const t in ESTILOS_BASE) E[t] = Object.assign({ nombre: TIPOS[t] || t }, ESTILOS_BASE[t], (estilos || {})[t] || {})
@@ -258,11 +285,11 @@
       if (elegida && elegida.getElement()) elegida.getElement().classList.remove("mapa-elegido")
       elegida = marca
       if (marca && marca.getElement()) marca.getElement().classList.add("mapa-elegido")
-      d.innerHTML = `<button type="button" class="mapa-ficha-cerrar" aria-label="Cerrar">×</button>` +
+      d.innerHTML = `<button type="button" class="mapa-ficha-cerrar" aria-label="${tx("Cerrar")}">×</button>` +
         `<b>${esc(f.n)}</b>${f.tipo ? `<small>${esc(f.tipo)}</small>` : ""}` +
         (f.r ? `<p>${esc(f.r)}</p>` : "") +
-        (f.u ? `<a href="${RAIZ}${encodeURI(f.u)}" class="internal">Leer el artículo →</a>` : "") +
-        (f.u && CON_PLANO.has(f.n) ? `<br><a href="${RAIZ}${encodeURI(f.u)}#plano-de-la-ciudad" class="internal">Ver plano de la ciudad →</a>` : "")
+        (f.u ? `<a href="${RAIZ}${encodeURI(f.u)}" class="internal">${tx("Leer el artículo →")}</a>` : "") +
+        (f.u && CON_PLANO.has(f.n) ? `<br><a href="${RAIZ}${encodeURI(f.u)}#${EN ? "city-map" : "plano-de-la-ciudad"}" class="internal">${tx("Ver plano de la ciudad →")}</a>` : "")
       d.querySelector(".mapa-ficha-cerrar").addEventListener("click", cerrarFicha)
       d.hidden = false
     }
@@ -339,7 +366,7 @@
       const t = datosTrazos.trazos.find((x) => x.id === g.dataset.id)
       if (!t || (!t.nombre && !t.desc)) return
       L.DomEvent.stop(e)
-      mostrarFicha({ n: t.nombre || "", tipo: T.TIPO_TXT[t.clase || t.tipo], r: t.desc, u: t.u }, null)
+      mostrarFicha({ n: tx(t.nombre || ""), tipo: tx(T.TIPO_TXT[t.clase || t.tipo]), r: t.desc, u: t.u && EN ? null : t.u }, null)
       if (t.tipo === "zona") capaTrazos.alternarZona(t.nombre)
     })
 
@@ -375,18 +402,18 @@
     const muestra = (t) => ICONOS[t]
       ? `<span class="ref-ic">${ICONOS[t][2]}</span>`
       : `<span class="ref-ic ref-txt ref-${t}">${t === "region" ? "AB" : t === "region2" ? "ab" : "Ab"}</span>`
-    let refHtml = '<h3 class="ref-titulo">Referencias</h3>'
+    let refHtml = `<h3 class="ref-titulo">${tx("Referencias")}</h3>`
     for (const [g, ts] of ORDEN) {
       const usados = ts.filter((t) => presentes.has(t))
       if (!usados.length) continue
-      refHtml += `<p class="ref-grupo">${g}</p><ul>` + usados.map((t) =>
+      refHtml += `<p class="ref-grupo">${tx(g)}</p><ul>` + usados.map((t) =>
         `<li><button type="button" data-tipo="${t}" aria-pressed="true">${muestra(t)}<span>${esc(TIPOS[t] || t)}</span></button></li>`).join("") + "</ul>"
     }
     const capasUsadas = datosTrazos.capas.filter((c) => c.visible !== false && datosTrazos.trazos.some((t) => t.capa === c.id))
     if (capasUsadas.length) {
-      refHtml += '<p class="ref-grupo">Caminos, fronteras y zonas</p><ul>' + capasUsadas.map((c) => {
+      refHtml += `<p class="ref-grupo">${tx("Caminos, fronteras y zonas")}</p><ul>` + capasUsadas.map((c) => {
         const ej = datosTrazos.trazos.find((t) => t.capa === c.id)
-        return `<li><button type="button" data-capa="${esc(c.id)}" aria-pressed="true">${T.muestra(ej, datosTrazos)}<span>${esc(c.nombre)}</span></button></li>`
+        return `<li><button type="button" data-capa="${esc(c.id)}" aria-pressed="true">${T.muestra(ej, datosTrazos)}<span>${esc(tx(c.nombre))}</span></button></li>`
       }).join("") + "</ul>"
     }
     const alternar = (t) => {
@@ -417,7 +444,7 @@
     const RefControl = L.Control.extend({
       onAdd() {
         const d = L.DomUtil.create("details", "mapa-ref mapa-ref-control")
-        d.innerHTML = "<summary>Referencias</summary>" + refHtml.replace(/<h3[^>]*>.*?<\/h3>/, "")
+        d.innerHTML = `<summary>${tx("Referencias")}</summary>` + refHtml.replace(/<h3[^>]*>.*?<\/h3>/, "")
         L.DomEvent.disableClickPropagation(d)
         L.DomEvent.disableScrollPropagation(d)
         conectar(d)
@@ -462,7 +489,7 @@
     completa.addEventListener("click", () => {
       const on = el.classList.toggle("pantalla-completa")
       completa.setAttribute("aria-pressed", on)
-      completa.textContent = on ? "Salir de pantalla completa" : "Pantalla completa"
+      completa.textContent = tx(on ? "Salir de pantalla completa" : "Pantalla completa")
       setTimeout(() => map.invalidateSize(), 50)
     })
     document.addEventListener("keydown", (e) => {
@@ -478,7 +505,7 @@
     el.dataset.listo = "1"
     try {
       await cargarLeaflet()
-      const datos = await fetch(conV(BASE + "lugares.json")).then((r) => r.json())
+      const datos = await fetch(conV(BASE + (EN ? "lugares-en.json" : "lugares.json"))).then((r) => r.json())
       const opc = (n) => fetch(conV(BASE + n)).then((r) => (r.ok ? r.json() : null)).catch(() => null)
       const [trazos, estilos] = await Promise.all([opc("trazos.json"), opc("estilos.json")])
       const ctx = armar(el, datos, trazos, estilos)
@@ -487,7 +514,7 @@
         window.MAPA_EDITOR.iniciar(ctx)
       }
     } catch (e) {
-      el.textContent = "No se pudo cargar el mapa."
+      el.textContent = tx("No se pudo cargar el mapa.")
       delete el.dataset.listo
     }
   }
