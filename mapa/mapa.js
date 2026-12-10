@@ -10,7 +10,7 @@
   // lo arma scripts/traduccion/mapa_en.py) y los textos de la interfaz traducidos. Los nombres ya están en inglés.
   const EN = location.pathname.startsWith(new URL(RAIZ).pathname + "en/")
   const TR = {
-    "Región mayor": "Major region", "Región menor": "Minor region", "Paraje": "Locale",
+    "Región mayor": "Major region", "Región": "Region", "Región menor": "Minor region", "Paraje": "Locale",
     "Capital del reino": "Capital of the realm", "Ciudad": "City", "Pueblo (más de 900 habitantes)": "Town (over 900 people)",
     "Aldea (400 a 900)": "Village (400 to 900)", "Caserío (menos de 400)": "Hamlet (under 400)",
     "Castillo o fortaleza": "Castle or fortress", "Ruina": "Ruin", "Ciudad arrasada": "Razed city",
@@ -211,7 +211,7 @@
     // Estilos por tipo (web/mapa/estilos.json sobre los de fábrica) y ajustes por lugar (rot, dx, dy).
     const E = {}
     for (const t in ESTILOS_BASE) E[t] = Object.assign({ nombre: TIPOS[t] || t }, ESTILOS_BASE[t], (estilos || {})[t] || {})
-    for (const t in E) TIPOS[t] = E[t].nombre
+    for (const t in E) TIPOS[t] = tx(E[t].nombre)
     const estiloCss = document.createElement("style")
     el.appendChild(estiloCss)
     cargarFuentes(EDITAR ? FUENTES.map((f) => f[0]) : Object.values(E).map((e) => e.fuente))
@@ -320,7 +320,7 @@
     lugares.forEach(agregarMarca)
     aplicarCss()
     const aplicarEstilos = () => {
-      for (const t in E) TIPOS[t] = E[t].nombre
+      for (const t in E) TIPOS[t] = tx(E[t].nombre)
       aplicarCss()
       marcas.forEach(({ l, m }) => m.setIcon(crearIcono(l)))
       zonas()

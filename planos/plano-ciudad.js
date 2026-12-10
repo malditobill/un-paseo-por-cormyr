@@ -122,7 +122,7 @@
       attributionControl: false, scrollWheelZoom: false, dragging: false, tap: false, touchZoom: false,
       doubleClickZoom: false, boxZoom: false, keyboard: false })
     L.tileLayer(RAIZ + `planos/${plano.ciudad}/mosaicos/{z}/{x}/{y}.webp?t=${plano.version}`, {
-      tileSize: 256, minZoom: -5, maxZoom: 2, minNativeZoom: -2, maxNativeZoom: 2, noWrap: true, bounds: lim,
+      tileSize: 256, minZoom: -5, maxZoom: 2, minNativeZoom: plano.zmin_nativo ?? -2, maxNativeZoom: plano.zmax_nativo ?? 2, noWrap: true, bounds: lim,
       keepBuffer: 3 }).addTo(mapa)
     // Inmediaciones (pedido del usuario, 2026-12-05): con el zoom más alejado se ve la ilustración entera de la
     // ciudad y sus alrededores (encaja con la muralla del plano); al acercarse, el plano aparece encima y la
@@ -254,6 +254,10 @@
     if (enFoco.length) {
       const b = L.latLngBounds(enFoco.map((m) => m.getLatLng()))
       mapa.fitBounds(b, { padding: [50, 50], maxZoom: 0, animate: false })
+    } else if (!F && Object.keys(marcas).length) {
+      // sin ilustración de fondo (plano del Atlas, con campo alrededor): arranca encuadrando la ciudad, es decir
+      // las marcas; se puede alejar hasta el plano entero
+      mapa.fitBounds(L.latLngBounds(Object.values(marcas).map((m) => m.getLatLng())), { padding: [24, 24], animate: false })
     } else mapa.fitBounds(marcoLim, { animate: false })
     redibujar()
     fundido(mapa.getZoom())
