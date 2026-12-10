@@ -37,7 +37,7 @@
 .plano-ciudad .pc-lienzo .leaflet-tile-pane { opacity: calc(var(--pc-t, 1) * var(--dibujo-op, 1)); transition: opacity .3s; }
 .plano-ciudad .pc-lienzo.pc-con-fondo .leaflet-tile-pane { mix-blend-mode: multiply; }
 .plano-ciudad .pc-lienzo .leaflet-pcVista-pane { opacity: calc((1 - var(--pc-t, 1)) * var(--dibujo-op, 1)); transition: opacity .3s; }
-/* de lejos (la ilustración entera) las marcas no se ven */
+/* de lejos (la ilustración entera, o los dos niveles más alejados) las marcas no se ven */
 .plano-ciudad .pc-lienzo .leaflet-marker-pane, .plano-ciudad .pc-lienzo .leaflet-tooltip-pane { transition: opacity .3s; }
 .plano-ciudad .pc-lienzo.pc-lejos .leaflet-marker-pane,
 .plano-ciudad .pc-lienzo.pc-lejos .leaflet-tooltip-pane { opacity: 0; pointer-events: none; }

@@ -136,6 +136,30 @@
       L.imageOverlay(fu("vista"), ext, { pane: "pcVista", interactive: false }).addTo(mapa)
       lienzo.classList.add("pc-con-fondo")
     }
+    // Nombres de los caminos (plano.caminos, en px del plano), con el sistema del mapa del reino (trazos.js):
+    // texto sobre el trazo, EB Garamond cursiva, tamaño fijo en pantalla y halo de papel. Pedido del usuario, 2026-12-09.
+    if (plano.caminos && plano.caminos.length) {
+      const NS = "http://www.w3.org/2000/svg"
+      const sv = document.createElementNS(NS, "svg")
+      sv.setAttribute("viewBox", `0 0 ${W} ${H}`)
+      sv.setAttribute("preserveAspectRatio", "none")
+      mapa.createPane("pcCaminos").style.zIndex = 450
+      mapa.getPane("pcCaminos").style.pointerEvents = "none"
+      L.svgOverlay(sv, lim, { pane: "pcCaminos", interactive: false }).addTo(mapa)
+      const rotular = () => {
+        const k = 1 / 2 ** mapa.getZoom(), tam = 14 * k
+        sv.innerHTML = plano.caminos.map((c, i) => {
+          const id = `pc-cam-${plano.ciudad}-${i}`
+          return `<path id="${id}" d="M${c.puntos.map((q) => q.join(",")).join("L")}" fill="none" stroke="none"/>` +
+            `<text font-size="${tam.toFixed(2)}" dy="${(tam * 0.35).toFixed(2)}" font-family="'EB Garamond', Georgia, serif" ` +
+            `font-style="italic" font-weight="500" letter-spacing="${(tam * 0.04).toFixed(2)}" fill="#262040" ` +
+            `stroke="#fcfaf6" stroke-width="${(3 * k).toFixed(2)}" paint-order="stroke" stroke-linejoin="round">` +
+            `<textPath href="#${id}" startOffset="${c.pos ?? 50}%" text-anchor="middle">${esc(c.nombre)}</textPath></text>`
+        }).join("")
+      }
+      rotular()
+      mapa.on("zoomend", rotular)
+    }
     const marcoLim = L.latLngBounds(ext || lim)
     mapa.setMaxBounds(F ? marcoLim.pad(0.02) : [[-H * 1.15, -W * 0.15], [H * 0.15, W * 1.15]])
     // zoom mínimo: el encuadre entero (la ilustración, o el plano si no hay fondo); se recalcula si cambia el marco
@@ -150,7 +174,8 @@
     const fundido = (z) => {
       const t = F ? Math.min(1, Math.max(0, (z - mapa.getMinZoom() - 0.25) / 1)) : 1
       lienzo.style.setProperty("--pc-t", t)
-      lienzo.classList.toggle("pc-lejos", t < 0.5)
+      // los dos niveles más alejados van sin números (pedido del usuario, 2026-12-09), con ilustración o sin ella
+      lienzo.classList.toggle("pc-lejos", t < 0.5 || z - mapa.getMinZoom() < 2)
     }
     mapa.on("zoomanim", (e) => fundido(e.zoom))
     mapa.on("zoomend", () => fundido(mapa.getZoom()))
