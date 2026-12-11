@@ -1,0 +1,1228 @@
+{
+"w": 6096,
+"h": 4128,
+"lugares": [
+{
+"n": "Suzail",
+"t": "capital",
+"x": 3714,
+"y": 2605,
+"u": "en/geography/cities/suzail",
+"r": "Suzail is the Crown City, the capital of Cormyr on the northern shore of the Lake of Dragons, where the king sits and from which the realm is governed. It has a busy harbor, the loveliest gardens to be seen within city walls, a magnificent palace, an immense,…"
+},
+{
+"n": "Arabel",
+"t": "ciudad",
+"x": 4133,
+"y": 1463,
+"u": "en/geography/cities/arabel",
+"r": "Arabel is Cormyr's Caravan City, the place where the roads come together. The High Road, Calantar's Way, the East Way and the Moonsea Ride cross here, and along them come and go the caravans that link the heart of the realm to the riches of the Moonsea and…"
+},
+{
+"n": "Marsember",
+"t": "ciudad",
+"x": 4152,
+"y": 2562,
+"dx": -69.0,
+"dy": 25.0,
+"u": "en/geography/cities/marsember",
+"r": "Marsember is older than Suzail and, in almost everyone's opinion, far more decadent. It rises on the western bank at the mouth of the Starwater, the busiest river in the realm, which comes down from the Stormhorn Mountains, crosses the great forest at the…"
+},
+{
+"n": "Tilverton",
+"t": "arrasada",
+"x": 4522,
+"y": 530,
+"u": "en/geography/cities/tilverton",
+"r": "Where Tilverton stood, there is a crater today. In Mirtul (May) of 1372 DR, in the war against the Shadovar of Thultanthar, the city sank into a magical darkness that has yet to lift, leaving a wound in the earth, the Tilverton Scar. Halfhap, which ceased to…"
+},
+{
+"n": "Eagle Peak",
+"t": "aldea",
+"x": 2390,
+"y": 1499,
+"u": "en/geography/towns/eagle-peak",
+"r": "Eagle Peak is a somber place. Everything in it is made of stone, tile, and slate, so that incendiary missiles cannot set it alight in a siege. The same choice of materials makes it easier to renew the town's many warning wards. It perches on a ledge of the…"
+},
+{
+"n": "High Horn",
+"t": "castillo",
+"x": 2641,
+"y": 1539,
+"u": "en/geography/castles/high-horn",
+"r": "High Horn is the name of the highest point in the line of peaks called the Dragonjaw, and of the castle that crowns it. The fortress occupies the whole summit, hewn into a barrier, and guards the pass through the Storm Horns, Cormyr's “western gate.” The main…"
+},
+{
+"n": "Tyrluk",
+"t": "caserio",
+"x": 2874,
+"y": 1509,
+"u": "en/geography/towns/tyrluk",
+"r": "Tyrluk gives strangers a cold welcome. Its villagers are all but hostile to outsiders. To their minds the world is a wicked place that brings them only ill, though they make an exception for those who need their wares. They live at the western end of the…"
+},
+{
+"n": "Collinwood",
+"t": "aldea",
+"x": 3219,
+"y": 1572,
+"u": "en/geography/towns/collinwood",
+"r": "Collinwood around 1489 DR"
+},
+{
+"n": "Espar",
+"t": "aldea",
+"x": 2852,
+"y": 1800,
+"u": "en/geography/towns/espar",
+"r": "Espar is a stone village among cultivated fields, with the Storm Horns rising to the west and the Way of the Dragon passing to the south. Its hundred and twenty stone buildings house a quiet farming community centered on the worship of Helm. Chauntea is…"
+},
+{
+"n": "Plungepool",
+"t": "paraje",
+"x": 2935,
+"y": 1693,
+"u": "en/geography/natural-sites/plungepool",
+"r": "The roar never ceases. In the King's Forest, the Sharragh River rises in the rocky woods east of Espar and runs several miles southeast through dense forest before a natural limestone sinkhole swallows it in an endless waterfall, the hollow always full of…"
+},
+{
+"n": "Dhedluk",
+"t": "caserio",
+"x": 3447,
+"y": 1821,
+"u": "en/geography/towns/dhedluk",
+"r": "Dhedluk lies in the King's Forest, surrounded by bogs. Log cottages peep out between the trees, with tiny fern gardens and plots of crops. The light comes down through gigantic, moss-grown trees, and it is a lovely place. It stands where the Starwater Road,…"
+},
+{
+"n": "Waymoot",
+"t": "pueblo",
+"x": 3246,
+"y": 1959,
+"u": "en/geography/towns/waymoot",
+"r": "Waymoot is what remains when a kingdom tears a piece out of a forest and decides to keep it. The largest town in the King's Forest stands at the center of a clearing five miles across, cut by hand in the thick of the woods, and from its edges the trees close…"
+},
+{
+"n": "Stagsteads",
+"t": "aldea",
+"x": 3566,
+"y": 1939,
+"u": "en/geography/towns/stagsteads",
+"r": "Stagsteads, also called \"Stag Steads,\" is a hunting lodge dug into the slopes of the King's Forest, moss-covered and hemmed in by trees. It is scarcely visible until one reaches the door, like a turtle half hidden in a pool. Inside it is cool, dark and damp,…"
+},
+{
+"n": "Eveningstar",
+"t": "caserio",
+"x": 3568,
+"y": 1455,
+"u": "en/geography/towns/eveningstar",
+"r": "Eveningstar is a picturesque, prosperous village full of trees and gardens, \"an orchard with buildings in it,\" as Elminster says. It stands where the Starwater Road meets the High Road, which crosses the Starwater River on a wide stone bridge, and at the…"
+},
+{
+"n": "Haunted Halls",
+"t": "ruina",
+"x": 3300,
+"y": 1411,
+"u": "en/geography/territories-and-ruins/haunted-halls",
+"r": "It lies halfway up the west wall of Eveningstar Gorge, near Eveningstar, a fortress hewn into a cliff face, with several levels underground. Dwarves made it long ago for a human bandit lord named Rivior. It was a stronghold of bandits and adventuring…"
+},
+{
+"n": "Knightswood",
+"t": "aldea",
+"x": 3835,
+"y": 1800,
+"u": "en/geography/towns/knightswood",
+"r": "Knightswood lies in a clearing in the King's Forest beside the Starwater, where an arched wooden bridge spans the river. It grew up around the estates of several knights, which gave the hamlet its name, and has stayed quiet and little developed. There is…"
+},
+{
+"n": "Aunkspear",
+"t": "aldea",
+"x": 4053,
+"y": 1884,
+"u": "en/geography/towns/aunkspear",
+"r": "Aunkspear spreads over and between three hills beside Calantar's Way, northwest of Immersea. It is pleasant to look at and of little consequence today, though once it mattered a good deal and was every bit as small. It takes its name from its most celebrated…"
+},
+{
+"n": "Minroe",
+"t": "caserio",
+"x": 2868,
+"y": 2163,
+"u": "en/geography/towns/minroe",
+"r": "Minroe lies hidden in the foothills of the Storm Horns, just west of Waymoot. It was a busy mining center until the gem veins gave out and the medusas came. A few families live there now in foul-smelling huts, wary of strangers and always armed. The only…"
+},
+{
+"n": "Gray Oaks",
+"t": "caserio",
+"x": 3833,
+"y": 2201,
+"dx": -100.0,
+"dy": 26.0,
+"u": "en/geography/towns/gray-oaks",
+"r": "Gray Oaks, once Black Oaks, is a village in Northbank, the halfling farmlands north of the Starwater and south of the King's Forest. It stands at the edge of the forest, near Hilp. It was once the “breadbasket of Northbank” and the largest farmers' market in…"
+},
+{
+"n": "Hilp",
+"t": "caserio",
+"x": 4009,
+"y": 2151,
+"dx": -35.0,
+"dy": 28.0,
+"u": "en/geography/towns/hilp",
+"r": "Hilp stands on the road from Immersea to Suzail, where Calantar's Way meets the Way of the Manticore. Its houses are tall and narrow, slate-roofed, with a shop below and living quarters above, and the town has spilled beyond its wall and strung itself out…"
+},
+{
+"n": "Old Axe",
+"t": "caserio",
+"x": 2383,
+"y": 2422,
+"u": "en/geography/towns/old-axe",
+"r": "Old Axe is a hamlet that keeps itself hidden. The High Road passes near a steeply rising peak, the Old Axe, and in its shadow, south of Skull Crag, lies the settlement that takes its name from it. The buildings visible from outside stand abandoned and burned…"
+},
+{
+"n": "Griffon Hill",
+"t": "aldea",
+"x": 4365,
+"y": 509,
+"u": "en/geography/towns/griffon-hill",
+"r": "Griffon Hill is a rocky height reached by the Stonebolt Trail, east of the legendary goblin graveyard where most maps show the trail changing direction. There is little on it beyond an inn, burned several times by orc raiders, and a few fortified cottages…"
+},
+{
+"n": "Halfhap",
+"t": "pueblo",
+"x": 4414,
+"y": 672,
+"u": "en/geography/towns/halfhap",
+"r": "Halfhap is a bleak place that exists to supply others. Its walls, oval as a giant potato, enclose a town with all the air and charm of an armed camp. There is nothing picturesque to see. Everywhere Purple Dragons are marching, drilling, repairing the…"
+},
+{
+"n": "Castle Crag",
+"t": "castillo",
+"x": 4280,
+"y": 1006,
+"u": "en/geography/castles/castle-crag",
+"r": "Castle Crag is a frontier outpost, pure and simple. Here in north-central Cormyr the Stonelands lie beyond Gnoll Pass, and the fortress is there to stop whatever comes out of them. Close by lie the Helmlands, where magic will not behave, and the ruins of…"
+},
+{
+"n": "Hillmarch",
+"t": "aldea",
+"x": 4489,
+"y": 1159,
+"u": "en/geography/towns/hillmarch",
+"r": "Hillmarch is the closest thing to a mining town in eastern Cormyr. Before a traveler reaches it, there is already a column of smoke to be seen over the hills at the foot of the Gnoll Peaks. It lies a little east of Castle Crag on the Dragon Trail, a day's…"
+},
+{
+"n": "Sunset Hill",
+"t": "pueblo",
+"x": 4498,
+"y": 1501,
+"u": "en/geography/towns/sunset-hill",
+"r": "Sunset Hill owes its name to the golden cast it takes on at dusk, holding the light of the setting sun long after it has left the lowlands all around. It is a high, grassy hill east of Bospir, with a scattered village of some thousand people that has neither…"
+},
+{
+"n": "Bospir",
+"t": "aldea",
+"x": 4376,
+"y": 1571,
+"u": "en/geography/towns/bospir",
+"r": "Bospir is a cluster of old, dusty cottages at a crossing of tracks, in the midst of sheep and cattle ranches gathered around three deep wells. A single good road leads north to the East Way. The smell of sheep dung is everywhere, and only those who appreciate…"
+},
+{
+"n": "Yeoman Bridge",
+"t": "caserio",
+"x": 4298,
+"y": 1673,
+"u": "en/geography/towns/yeoman-bridge",
+"r": "Yeoman Bridge is a handful of farms clustered around a covered stone bridge that carries the Immer Trail over the Sword River. The river, also called the River Arabel, runs southeast from Arabel Springs, south of Arabel, and joins the Wyvernwater just below…"
+},
+{
+"n": "Juniril",
+"t": "aldea",
+"x": 4639,
+"y": 1925,
+"dx": -14.0,
+"dy": 17.0,
+"u": "en/geography/towns/juniril",
+"r": "Juniril has a name for being the dullest village in Cormyr. Fruit farms lie among the bogs on every side, and two roads lead into the village. Its 700 people make their living fishing and weaving the rushes that grow in the marshes. There are scarcely two…"
+},
+{
+"n": "Immersea",
+"t": "aldea",
+"x": 4120,
+"y": 1979,
+"u": "en/geography/towns/immersea",
+"r": "Immersea fans out along the valley of the Immer Stream, which flows east into the Wyvernwater at the head of a bay called both Immer Bay, for the stream, and Mistfisher Bay. The mist that rises from the water keeps everything lush, from the prosperous farms…"
+},
+{
+"n": "Hultail",
+"t": "caserio",
+"x": 4987,
+"y": 1624,
+"u": "en/geography/towns/hultail",
+"r": "Hultail looks like little enough, a few buildings on the shore of the Wyvernwater, too few to warrant a lord. Yet everything that comes down the Thunder River from High Dale passes through its docks, and it is the only port on the lake west of Immersea. The…"
+},
+{
+"n": "Thunderstone",
+"t": "aldea",
+"x": 5237,
+"y": 1662,
+"u": "en/geography/towns/thunderstone",
+"r": "Thunderstone is the last town before the wilds. It stands on the southern edge of the Hullack Forest, on the Thunder River, near the Thunder Peaks and the Vast Swamp. It lies about 150 miles from Suzail by road, a five-day march by a route that passes near…"
+},
+{
+"n": "Ghars",
+"t": "pueblo",
+"x": 5053,
+"y": 1853,
+"u": "en/geography/towns/ghars",
+"r": "Ghars lives in the shadow of a Purple Dragon garrison that patrols north and east of the Vast Swamp, and its lot is to stand just within reach of raids coming out of that mire. Once a village, the garrison made it grow into a market town of 1,200 souls. It is…"
+},
+{
+"n": "Gladehap",
+"t": "aldea",
+"x": 4210,
+"y": 2154,
+"dx": 1.0,
+"u": "en/geography/towns/gladehap",
+"r": "Gladehap lies in the bed of a dry lake beside the Way of the Manticore, west of Wheloon. The dell north of the road is called Lost Lake. The lake vanished when warring wizards, fighting over its silver surlfish, shattered the rocks at its southern end and…"
+},
+{
+"n": "Nesmyth",
+"t": "aldea",
+"x": 4230,
+"y": 2219,
+"dx": -82.0,
+"dy": 26.0,
+"u": "en/geography/towns/nesmyth",
+"r": "Nesmyth is a community at war with itself. It stands among the hills northeast of Marsember, on the high ground north and east of the great bend where the Starwater turns south toward the sea. It lies southeast of Hilp, whence comes the stelk that serves as…"
+},
+{
+"n": "Bogbrook",
+"t": "aldea",
+"x": 4266,
+"y": 2397,
+"dx": -105.0,
+"dy": 16.0,
+"u": "en/geography/towns/bogbrook",
+"r": "Bogbrook takes its name from a spring that forms a marsh and a brook that carries its waters to the Starwater River. It is a wild, untended place of tall grass and bogs. The houses are stone with roofs of planks and sod, their earthen sides planted with…"
+},
+{
+"n": "Wheloon",
+"t": "pueblo",
+"x": 4634,
+"y": 2306,
+"u": "en/geography/towns/wheloon",
+"r": "Wheloon sprawls along both banks of the Wyvernflow, with neither walls nor natural barriers to hem it in, its winding streets following the rise and fall of the hills. The green slate roofs shine in the sun. Sunlight turns the local slate a bright green,…"
+},
+{
+"n": "Blustich",
+"t": "aldea",
+"x": 4610,
+"y": 2527,
+"dx": -61.0,
+"dy": 40.0,
+"u": "en/geography/towns/blustich",
+"r": "Blustich is a small village on the west bank of the Wyvernflow, where Hermit's Wood comes down to the river. Its people live by fishing, hunting in the woods and farming. There is little to detain a traveler."
+},
+{
+"n": "Monksblade",
+"t": "caserio",
+"x": 5186,
+"y": 2576,
+"dx": -85.0,
+"dy": 13.0,
+"u": "en/geography/towns/monksblade",
+"r": ""
+},
+{
+"n": "Wormtower",
+"t": "aldea",
+"x": 5458,
+"y": 2838,
+"u": "en/geography/towns/wormtower",
+"r": "Wormtower is a maze of steep plots, cottages, winding gravel paths, little hedged gardens, rubble walls, and trees enough to make it hard to find one's bearings. It lies tucked away in a small valley north of the Bluemist Trail, half a day's ride west of…"
+},
+{
+"n": "Lost Refuge",
+"t": "ruina",
+"x": 5311,
+"y": 2390,
+"u": "en/geography/territories-and-ruins/lost-refuge",
+"r": "The Lost Refuge was a Cormyrean fort with a town around it, now swallowed by the swamp. It is a long enclosure of crumbling walls draped in vines, with pools of dark water, a gate with a portcullis in the southeastern corner, and a windowless tower on the…"
+},
+{
+"n": "Stonelands",
+"t": "region2",
+"x": 3798,
+"y": 806,
+"rot": -22.0,
+"dx": -17.0,
+"dy": -15.0,
+"u": "en/geography/regions/stonelands",
+"r": "By moonlight the Stonelands look like a sea frozen in the middle of a storm, with waves of stone breaking against giants' teeth. Daylight does them no favors. The ground is dry clay, strewn with boulders of every size, some as big as houses and all the same…"
+},
+{
+"n": "Helmlands",
+"t": "region2",
+"x": 3798,
+"y": 1129,
+"rot": -29.0,
+"dx": 94.0,
+"dy": -70.0,
+"u": "en/geography/regions/helmlands",
+"r": "The Helmlands are a stretch of ground where the rules ceased to hold. They lie at the eastern edge of the Stormhorn Mountains, near Gnoll Pass and Castle Crag, and the people of Cormyr give them a wide berth. They have never settled there. A superstition…"
+},
+{
+"n": "Stormhorns",
+"t": "region",
+"x": 2925,
+"y": 2628,
+"rot": 68.0,
+"dx": -42.0,
+"dy": -63.0,
+"u": "en/geography/regions/stormhorns",
+"r": "Seen from the south, above the pine woods, the Stormhorns are a purple line on the horizon, mountains rearing like fangs against the sky. They are the great wall that shields Cormyr's western flank and the frontier in practice, more real than any boundary…"
+},
+{
+"n": "King's Forest",
+"t": "region",
+"x": 3262,
+"y": 2205,
+"dx": 48.0,
+"dy": -86.0,
+"u": "en/geography/regions/king's-forest",
+"r": "Beneath the trees of the King's Forest, the light comes down green from far overhead. Oaks, maples and rowans lift a high canopy over sparse undergrowth, with scattered clearings, moss-covered trunks and ravines hidden among the trees. It is an old, deep and…"
+},
+{
+"n": "Hullack Forest",
+"t": "region",
+"x": 5175,
+"y": 1310,
+"dx": -67.0,
+"dy": -17.0,
+"u": "en/geography/regions/hullack-forest",
+"r": "From the hills to the west, beyond the silver ribbon of the Immerflow, the Hullack Forest is a dark green line that runs unbroken across the horizon. Inside, it is a different place. The forest is dark, dense, and damp. Trees crowd against one another, and it…"
+},
+{
+"n": "Thunder Peaks",
+"t": "region",
+"x": 5612,
+"y": 1129,
+"rot": -68.0,
+"dx": 49.0,
+"dy": 35.0,
+"u": "en/geography/regions/thunder-peaks",
+"r": "From the west the land rises slowly. The forest opens out, bare rock shows through more and more often, and suddenly the Thunder Peaks rise like a great wall behind the haze. They are high and dark, gray and purple above the tree line, with snow on their…"
+},
+{
+"n": "Vast Swamp",
+"t": "region2",
+"x": 5278,
+"y": 2016,
+"dx": 23.0,
+"dy": 35.0,
+"u": "en/geography/regions/vast-swamp",
+"r": "In the Vast Swamp, even the living trees look dead. Bark and leaves are black, as though the mud rising through the roots had stained them from within, and moss hangs from the branches in green strips like shreds of minced flesh dangling from a corpse. Rushes…"
+},
+{
+"n": "The Tunlands",
+"t": "region2",
+"x": 1980,
+"y": 2411,
+"dx": 8.0,
+"dy": 15.0,
+"u": "en/geography/regions/tunlands",
+"r": "From the top of a rise, the Farsea Marsh looks like a sea of grass. It runs to the horizon: tall meadow grass of a golden green, threaded by channels of bronze-colored water that wind between scattered copses of swamp poplar and bog fir. Mist snags on…"
+},
+{
+"n": "Dragonmere",
+"t": "region",
+"x": 4397,
+"y": 3052,
+"dx": -24.0,
+"dy": -1.0,
+"u": "en/geography/regions/dragonmere",
+"r": "At dusk in Suzail, the breeze comes in off the lake and brings with it the voices of fishermen coming home with their catch. The Dragonmere, also called the Lake of Dragons, is Cormyr's southern border and its way out into the world. To the north the realm…"
+},
+{
+"n": "Wyvernwater",
+"t": "region2",
+"x": 4441,
+"y": 1733,
+"rot": -37.0,
+"dx": 11.0,
+"dy": 7.0,
+"u": "en/geography/regions/wyvernwater",
+"r": ""
+},
+{
+"n": "Gnoll Pass",
+"t": "paraje",
+"x": 4213,
+"y": 750,
+"u": "en/geography/roads/gnoll-pass",
+"r": "Gnoll Pass is one of the ways into Cormyr through the Storm Horns. The Stonelands wait on the far side. On the Cormyrean side stands Castle Crag, set in the north-central part of the realm for the very purpose of stopping intruders who cross the pass. The…"
+},
+{
+"n": "Tilver's Gap",
+"t": "paraje",
+"x": 5314,
+"y": 282,
+"u": "en/geography/regions/tilver's-gap",
+"r": ""
+},
+{
+"n": "Hermit's Wood",
+"t": "region2",
+"x": 4461,
+"y": 2407,
+"u": "en/geography/regions/hermit's-wood",
+"r": ""
+},
+{
+"n": "Sunset Mountains",
+"t": "region",
+"x": 1262,
+"y": 1326,
+"rot": -34.0,
+"dx": 33.0,
+"dy": -29.0,
+"u": "en/geography/regions/sunset-mountains",
+"r": ""
+},
+{
+"n": "Farsea Marshes",
+"t": "region2",
+"x": 1893,
+"y": 1856,
+"dx": 40.0,
+"dy": -32.0
+},
+{
+"n": "Skull Gorge",
+"t": "paraje",
+"x": 456,
+"y": 1062,
+"u": "en/geography/regions/skull-gorge",
+"r": ""
+},
+{
+"n": "Darkhold",
+"t": "castillo",
+"x": 1041,
+"y": 1661,
+"u": "en/geography/castles/darkhold",
+"r": "Darkhold looks as though it were torn from somewhere else and planted on the mountain whole. It rises on a rocky spur of Gray Watcher, or Grey Watcher as some call it, at the far end of a valley hemmed in by two branches of the Sunset Mountains. From there…"
+},
+{
+"n": "Daerlun",
+"t": "extranjera",
+"x": 5905,
+"y": 2542,
+"dx": -68.0,
+"dy": 36.0,
+"u": "en/geography/cities/daerlun",
+"r": "Daerlun is the Sembian city that faces Cormyr. It stands on the Sembian side of the border, and centuries of intermarriage and the closest trading ties in all Sembia bind it to the realm. It is the gate through which Sembian money enters Cormyr, and sometimes…"
+},
+{
+"n": "Westgate",
+"t": "vecino",
+"x": 5869,
+"y": 3271,
+"u": "en/geography/neighbors-of-the-realm/westgate",
+"r": ""
+},
+{
+"n": "Teziir",
+"t": "vecino",
+"x": 4732,
+"y": 3639,
+"dx": -35.0,
+"dy": 25.0
+},
+{
+"n": "Elversult",
+"t": "vecino",
+"x": 3362,
+"y": 3941,
+"dx": -38.0,
+"dy": 26.0,
+"u": "en/geography/neighbors-of-the-realm/elversult",
+"r": ""
+},
+{
+"n": "Priapurl",
+"t": "extranjera",
+"x": 2166,
+"y": 3928,
+"dx": -21.0,
+"dy": -25.0,
+"u": "en/geography/cities/priapurl",
+"r": ""
+},
+{
+"n": "Iriaebor",
+"t": "extranjera",
+"x": 897,
+"y": 3662,
+"dx": -95.0,
+"dy": -5.0,
+"u": "en/geography/cities/iriaebor",
+"r": "Iriaebor comes into view before you reach it. Above the north branch of the River Chionthar rises the Tor, a ridge averaging 300 feet in height, and on top of the ridge, packed together with scarcely a hand's breadth to spare, stand the towers that gave it…"
+},
+{
+"n": "Berdusk",
+"t": "extranjera",
+"x": 192,
+"y": 3969,
+"dx": -55.0,
+"dy": -29.0,
+"u": "en/geography/cities/berdusk",
+"r": "Berdusk has a name for being welcoming. They call it the Jewel of the Vale, and it is the city in Sunset Vale where people go to make peace, listen to music, and study songs. It stands beside the Chionthar where the river grows difficult. Upstream lie the…"
+},
+{
+"n": "Asbravn",
+"t": "extranjera",
+"x": 952,
+"y": 3027,
+"u": "en/geography/cities/asbravn",
+"r": ""
+},
+{
+"n": "Hluthvar",
+"t": "extranjera",
+"x": 721,
+"y": 2217,
+"u": "en/geography/cities/hluthvar",
+"r": ""
+},
+{
+"n": "Eastern Stormhorns",
+"t": "region",
+"x": 3243,
+"y": 988,
+"rot": -25.0,
+"dx": 96.0,
+"dy": 19.0,
+"u": "en/geography/regions/stormhorns",
+"r": "Seen from the south, above the pine woods, the Stormhorns are a purple line on the horizon, mountains rearing like fangs against the sky. They are the great wall that shields Cormyr's western flank and the frontier in practice, more real than any boundary…"
+},
+{
+"n": "Moonever",
+"t": "aldea",
+"x": 4274,
+"y": 2583,
+"u": "en/geography/towns/moonever",
+"r": "Moonever is a fishing village on the east bank of the Starwater, a little inland from the mouth of the river. There is little to see beyond rotting boats and decaying fish. And yet its dripping ice carts are a familiar sight on the coastal roads of Cormyr,…"
+},
+{
+"n": "Smuggler's Stone",
+"t": "aldea",
+"x": 5120,
+"y": 2697,
+"dx": -111.0,
+"dy": 38.0
+},
+{
+"n": "Dreamer's Rock",
+"t": "pueblo",
+"x": 4910,
+"y": 2421
+},
+{
+"n": "Battlerise",
+"t": "caserio",
+"x": 5496,
+"y": 2575,
+"dx": -116.0,
+"dy": 7.0
+},
+{
+"n": "Pros",
+"t": "vecino",
+"x": 3650,
+"y": 3677,
+"u": "en/geography/neighbors-of-the-realm/pros",
+"r": "Pros is a port on the Dragon Coast, near the city of Elversult. In 1374 it lies outside Cormyr."
+},
+{
+"n": "Horse Prairie y Lightning Steppes",
+"t": "region2",
+"x": 4097,
+"y": 3892
+},
+{
+"n": "Goblin Marches",
+"t": "region",
+"x": 3089,
+"y": 557,
+"dx": -136.0,
+"dy": -125.0,
+"u": "en/geography/regions/goblin-marches",
+"r": "North of the Stormhorns, on the far side of the mountain wall that shelters the heart of the realm, begins a country that Cormyr calls its own and scarcely ever sets foot in. The Goblin Marches appear on the Crown's maps, but the road in is hard, the road out…"
+},
+{
+"n": "Shaddan Hills",
+"t": "region2",
+"x": 2723,
+"y": 416,
+"rot": 10.0
+},
+{
+"n": "The Redwoods",
+"t": "region2",
+"x": 3999,
+"y": 1113,
+"rot": -22.0
+},
+{
+"n": "Orlath Woods",
+"t": "region2",
+"x": 3838,
+"y": 189,
+"rot": -18.0,
+"dx": -1.0
+},
+{
+"n": "The Far Hills",
+"t": "region2",
+"x": 1256,
+"y": 2048,
+"dx": -5.0,
+"dy": -26.0
+},
+{
+"n": "Gritstone Moorland",
+"t": "region2",
+"x": 3036,
+"y": 3347,
+"rot": -22.0,
+"dx": -21.0,
+"dy": 11.0
+},
+{
+"n": "Lago Redwater",
+"t": "region2",
+"x": 5710,
+"y": 3726
+},
+{
+"n": "The Reaching Woods",
+"t": "region2",
+"x": 211,
+"y": 2219,
+"rot": -73.0,
+"dx": -11.0,
+"dy": 55.0
+},
+{
+"n": "Sunset Foothills",
+"t": "region2",
+"x": 2187,
+"y": 749
+},
+{
+"n": "Rasilith",
+"t": "aldea",
+"x": 2910,
+"y": 247
+},
+{
+"n": "Ruins of Amazandar",
+"t": "ruina",
+"x": 3844,
+"y": 442
+},
+{
+"n": "Lundeth",
+"t": "aldea",
+"x": 1862,
+"y": 593
+},
+{
+"n": "Thandril",
+"t": "sitio",
+"x": 2207,
+"y": 645
+},
+{
+"n": "Gwarch",
+"t": "aldea",
+"x": 3547,
+"y": 655
+},
+{
+"n": "Skullwatch",
+"t": "aldea",
+"x": 1142,
+"y": 927
+},
+{
+"n": "Ladydove",
+"t": "sitio",
+"x": 1346,
+"y": 973
+},
+{
+"n": "Slingdyke",
+"t": "castillo",
+"x": 4218,
+"y": 1104
+},
+{
+"n": "Aris",
+"t": "castillo",
+"x": 2119,
+"y": 1188
+},
+{
+"n": "Redspring",
+"t": "aldea",
+"x": 3881,
+"y": 1275
+},
+{
+"n": "Thunderholme",
+"t": "sitio",
+"x": 5683,
+"y": 1452
+},
+{
+"n": "Swampgate",
+"t": "aldea",
+"x": 2271,
+"y": 1622
+},
+{
+"n": "Wyrmhall",
+"t": "aldea",
+"x": 1914,
+"y": 1637
+},
+{
+"n": "Nyka's Rest",
+"t": "aldea",
+"x": 2157,
+"y": 1701
+},
+{
+"n": "Highcastle",
+"t": "vecino",
+"x": 5761,
+"y": 1718,
+"u": "en/geography/neighbors-of-the-realm/highcastle",
+"r": "Highcastle lies beyond Cormyr's borders in 1374 DR. Like the rest of High Dale, it belonged to the Dalelands and became a Cormyrean protectorate only after the war with Sembia (1485–1486 DR). Its place in this wiki owes something to what came later, and…"
+},
+{
+"n": "Hidden Vale",
+"t": "aldea",
+"x": 5576,
+"y": 1744
+},
+{
+"n": "Corm Orp",
+"t": "aldea",
+"x": 686,
+"y": 1780
+},
+{
+"n": "Besert",
+"t": "aldea",
+"x": 5201,
+"y": 1770
+},
+{
+"n": "Threetrees",
+"t": "aldea",
+"x": 2133,
+"y": 1859
+},
+{
+"n": "Swords Hollow",
+"t": "aldea",
+"x": 2168,
+"y": 2007
+},
+{
+"n": "Golden Ruins",
+"t": "ruina",
+"x": 4962,
+"y": 2000
+},
+{
+"n": "Skull Crag",
+"t": "pueblo",
+"x": 2557,
+"y": 2176,
+"u": "en/geography/towns/skull-crag",
+"r": "Skull Crag occupies a flat-topped spur that commands the High Road for miles in both directions. The spur juts out from Old Blind Mage Mountain and makes an ideal site for a military base. The garrison protects all who settle there. To the south on the same…"
+},
+{
+"n": "Ongul's Water",
+"t": "aldea",
+"x": 4357,
+"y": 2241
+},
+{
+"n": "Kallamarn",
+"t": "aldea",
+"x": 4060,
+"y": 2264
+},
+{
+"n": "Maloren's Rest",
+"t": "aldea",
+"x": 2118,
+"y": 2322
+},
+{
+"n": "Azoun's Hold",
+"t": "castillo",
+"x": 5658,
+"y": 2526
+},
+{
+"n": "Kirinwood",
+"t": "aldea",
+"x": 5314,
+"y": 2689
+},
+{
+"n": "Greatgaunt",
+"t": "pueblo",
+"x": 2455,
+"y": 2868,
+"u": "en/geography/towns/greatgaunt",
+"r": ""
+},
+{
+"n": "Nalufaen",
+"t": "aldea",
+"x": 4090,
+"y": 2870
+},
+{
+"n": "Dawngleam",
+"t": "extranjera",
+"x": 5542,
+"y": 2886
+},
+{
+"n": "Telvanlu",
+"t": "aldea",
+"x": 3511,
+"y": 2986
+},
+{
+"n": "Accardi",
+"t": "aldea",
+"x": 5513,
+"y": 3085,
+"dx": -75.0,
+"dy": 19.0
+},
+{
+"n": "Valkur's Roar",
+"t": "aldea",
+"x": 3119,
+"y": 3141
+},
+{
+"n": "Fort Helm",
+"t": "castillo",
+"x": 2102,
+"y": 3183
+},
+{
+"n": "Corsuor",
+"t": "aldea",
+"x": 4875,
+"y": 3221
+},
+{
+"n": "Proskur",
+"t": "vecino",
+"x": 2266,
+"y": 3240
+},
+{
+"n": "Haunted Ilipur",
+"t": "ruina",
+"x": 3509,
+"y": 3498
+},
+{
+"n": "Reddansyr",
+"t": "aldea",
+"x": 5091,
+"y": 3645
+},
+{
+"n": "Smuggler's Bank",
+"t": "aldea",
+"x": 5092,
+"y": 3768,
+"dx": -139.0,
+"dy": 34.0
+},
+{
+"n": "Easting",
+"t": "aldea",
+"x": 1291,
+"y": 3867,
+"dx": -64.0,
+"dy": 18.0
+},
+{
+"n": "Fendarl's Gate",
+"t": "aldea",
+"x": 579,
+"y": 3874
+},
+{
+"n": "Mouth o' Gargoyles",
+"t": "aldea",
+"x": 3787,
+"y": 1958
+},
+{
+"n": "Tower Hlithal",
+"t": "castillo",
+"x": 3771,
+"y": 289
+},
+{
+"n": "Abandoned Keep",
+"t": "castillo",
+"x": 3233,
+"y": 962
+},
+{
+"n": "Forgotten Keep",
+"t": "castillo",
+"x": 3686,
+"y": 1307
+},
+{
+"n": "Tower of Ruin",
+"t": "castillo",
+"x": 4490,
+"y": 758
+},
+{
+"n": "Tower Tranquil",
+"t": "castillo",
+"x": 5576,
+"y": 616
+},
+{
+"n": "Orvaskyte Keep",
+"t": "castillo",
+"x": 5423,
+"y": 2070
+},
+{
+"n": "Mage Keep",
+"t": "castillo",
+"x": 3340,
+"y": 2696
+},
+{
+"n": "Bloodtower",
+"t": "castillo",
+"x": 3096,
+"y": 3444
+},
+{
+"n": "Castle Nacacia",
+"t": "castillo",
+"x": 4611,
+"y": 301
+},
+{
+"n": "Well of Dragons",
+"t": "sitio",
+"x": 1371,
+"y": 842
+},
+{
+"n": "Elfmound",
+"t": "sitio",
+"x": 4808,
+"y": 1022
+},
+{
+"n": "Realm of the Wailing Fog",
+"t": "sitio",
+"x": 5379,
+"y": 1187
+},
+{
+"n": "The Monolith",
+"t": "sitio",
+"x": 3602,
+"y": 3303
+},
+{
+"n": "Tomb of Chonis",
+"t": "sitio",
+"x": 5031,
+"y": 2323
+},
+{
+"n": "Cliffs of Karthaut",
+"t": "sitio",
+"x": 5052,
+"y": 3403
+},
+{
+"n": "Stonewoods",
+"t": "region2",
+"x": 3875,
+"y": 374,
+"rot": -18.0
+},
+{
+"n": "Semberholme",
+"t": "region2",
+"x": 5807,
+"y": 505,
+"rot": 62.0
+},
+{
+"n": "Moander's Footstep",
+"t": "region2",
+"x": 3213,
+"y": 307,
+"rot": -12.0
+},
+{
+"n": "The Quarter of Emptiness",
+"t": "region2",
+"x": 2073,
+"y": 309
+},
+{
+"n": "High Moors",
+"t": "region2",
+"x": 3073,
+"y": 1117,
+"rot": -25.0
+},
+{
+"n": "Tempest Valley",
+"t": "paraje",
+"x": 3251,
+"y": 1257,
+"rot": -12.0
+},
+{
+"n": "Infested Hills",
+"t": "region2",
+"x": 5672,
+"y": 1921,
+"rot": 20.0
+},
+{
+"n": "Sunset Vale",
+"t": "region2",
+"x": 456,
+"y": 2539,
+"rot": -25.0
+},
+{
+"n": "Fens of Tun",
+"t": "paraje",
+"x": 1867,
+"y": 1973,
+"rot": 22.0
+},
+{
+"n": "Hunter's Hills",
+"t": "paraje",
+"x": 4125,
+"y": 254
+},
+{
+"n": "Mount Rausrawna",
+"t": "paraje",
+"x": 4265,
+"y": 371,
+"rot": 18.0
+},
+{
+"n": "Twin Peaks of Urlspur",
+"t": "paraje",
+"x": 5494,
+"y": 458,
+"rot": -55.0
+},
+{
+"n": "Thunder Gap",
+"t": "paraje",
+"x": 5719,
+"y": 947
+},
+{
+"n": "Yellow Snake Pass",
+"t": "paraje",
+"x": 1573,
+"y": 1102
+},
+{
+"n": "The Neck",
+"t": "paraje",
+"x": 5554,
+"y": 2966
+},
+{
+"n": "The Skeleton Shore",
+"t": "paraje",
+"x": 5023,
+"y": 3338,
+"rot": -35.0
+},
+{
+"n": "Castaway Coast",
+"t": "paraje",
+"x": 4094,
+"y": 3574,
+"rot": -10.0
+},
+{
+"n": "Falls of Tumbling Stars",
+"t": "paraje",
+"x": 5182,
+"y": 532
+},
+{
+"n": "The Warm Waterfall",
+"t": "paraje",
+"x": 3082,
+"y": 1368
+},
+{
+"n": "Bridge of Fallen Men",
+"t": "paraje",
+"x": 2392,
+"y": 3095
+},
+{
+"n": "Calantar's Bridge",
+"t": "paraje",
+"x": 3881,
+"y": 2307,
+"u": "en/geography/roads/calantar's-bridge",
+"r": "Several episodes of the ghazneth crisis took place at Calantar's Bridge and in the country around it."
+},
+{
+"n": "Masoner's Bridge",
+"t": "paraje",
+"x": 4515,
+"y": 1377
+},
+{
+"n": "Redwater",
+"t": "extranjera",
+"x": 5678,
+"y": 3650
+}
+]
+}
