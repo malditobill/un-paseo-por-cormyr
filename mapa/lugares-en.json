@@ -122,7 +122,7 @@
 "x": 3300,
 "y": 1411,
 "u": "en/geography/territories-and-ruins/haunted-halls",
-"r": "It lies halfway up the west wall of Eveningstar Gorge, near Eveningstar, a fortress hewn into a cliff face, with several levels underground. Dwarves made it long ago for a human bandit lord named Rivior. It was a stronghold of bandits and adventuring…"
+"r": "The Haunted Halls open halfway up the western wall of the Eveningstar Gorge, north of Eveningstar. The road to the cliff runs up through the gorge. At the foot of the wall grow shrubs and, higher up, vegetation covers the rockfalls between the cracks and…"
 },
 {
 "n": "Knightswood",
@@ -156,7 +156,7 @@
 "dx": -100.0,
 "dy": 26.0,
 "u": "en/geography/towns/gray-oaks",
-"r": "Gray Oaks, once Black Oaks, is a village in Northbank, the halfling farmlands north of the Starwater and south of the King's Forest. It stands at the edge of the forest, near Hilp. It was once the “breadbasket of Northbank” and the largest farmers' market in…"
+"r": "Gray Oaks, formerly Black Oaks, is an unfortified farming village of some twenty buildings near Hilp. It sits in Northbank, among the halfling farms that stretch from the Starwater to the southern edge of the King's Forest."
 },
 {
 "n": "Hilp",
@@ -190,7 +190,7 @@
 "x": 4414,
 "y": 672,
 "u": "en/geography/towns/halfhap",
-"r": "Halfhap is a bleak place that exists to supply others. Its walls, oval as a giant potato, enclose a town with all the air and charm of an armed camp. There is nothing picturesque to see. Everywhere Purple Dragons are marching, drilling, repairing the…"
+"r": "Halfhap has the grim air of an armed camp. Its walls draw an irregular oval beside the Moonsea Ride. Mineral prospectors, merchants and ranchers outfit themselves here before going to work in the high Immerflow or the Stonelands. It grew in importance with…"
 },
 {
 "n": "Castle Crag",
@@ -656,7 +656,7 @@
 "dx": -136.0,
 "dy": -125.0,
 "u": "en/geography/regions/goblin-marches",
-"r": "The Goblin Marches stretch away on the far side of the Stormhorns, the range that separates them from the heart of Cormyr. The realm claims this old stronghold of the goblins and their allies, though few Cormyreans live there and the journey is hard in either…"
+"r": "The Goblin Marches stretch north of the Stormhorns, the mountain range that separates them from the bulk of Cormyr. Getting to this old stronghold of the goblins and their allies is hard, and getting out of it is harder. The realm formally claims the Marches,…"
 },
 {
 "n": "Shaddan Hills",
