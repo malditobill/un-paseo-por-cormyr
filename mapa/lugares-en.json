@@ -42,7 +42,7 @@
 "x": 2390,
 "y": 1499,
 "u": "en/geography/towns/eagle-peak",
-"r": "Eagle Peak is a somber place. Everything in it is made of stone, tile, and slate, so that incendiary missiles cannot set it alight in a siege. The same choice of materials makes it easier to renew the town's many warning wards. It perches on a ledge of the…"
+"r": "Eagle Peak is a fortified trading town in the West Reaches, the mountain country of western Cormyr. Stone, tile, and slate give the town its somber look. In a siege they resist the fires that incendiary missiles can start, and they make it easier to reset the…"
 },
 {
 "n": "High Horn",
@@ -272,7 +272,7 @@
 "x": 5053,
 "y": 1853,
 "u": "en/geography/towns/ghars",
-"r": "Ghars lives in the shadow of a Purple Dragon garrison that patrols north and east of the Vast Swamp, and its lot is to stand just within reach of raids coming out of that mire. Once a village, the garrison made it grow into a market town of 1,200 souls. It is…"
+"r": "Ghars draws the farmers of the surrounding country to its market, just within reach of raids out of the Vast Swamp. Under the protection of the Purple Dragon garrison, the village grew to 1,200 inhabitants. The townsfolk look upon the soldiers as an impartial…"
 },
 {
 "n": "Gladehap",
@@ -388,7 +388,7 @@
 "dx": 48.0,
 "dy": -86.0,
 "u": "en/geography/regions/king's-forest",
-"r": "Beneath the trees of the King's Forest, the light comes down green from far overhead. Oaks, maples and rowans lift a high canopy over sparse undergrowth, with scattered clearings, moss-covered trunks and ravines hidden among the trees. It is an old, deep and…"
+"r": "In the heart of the Forest Kingdom, the King's Forest covers nearly all the central lands of Cormyr. Beneath the high canopy of oaks, maples and rowans, roads tie villages and farms together. There is little undergrowth, but ravines lie hidden among the…"
 },
 {
 "n": "Hullack Forest",
@@ -545,7 +545,7 @@
 "dx": -38.0,
 "dy": 26.0,
 "u": "en/geography/neighbors-of-the-realm/elversult",
-"r": ""
+"r": "Elversult lies south of the Dragonmere, outside Cormyr, at the crossing of the Overmoor Trail and the Trader's Road. The Overmoor Trail leads northwest to Proskur. The Trader's Road runs east toward Teziir and Westgate, and west toward Iriaebor."
 },
 {
 "n": "Priapurl",
@@ -575,7 +575,7 @@
 "dx": -55.0,
 "dy": -29.0,
 "u": "en/geography/cities/berdusk",
-"r": "Berdusk has a name for being welcoming. They call it the Jewel of the Vale, and it is the city in Sunset Vale where people go to make peace, listen to music, and study songs. It stands beside the Chionthar where the river grows difficult. Upstream lie the…"
+"r": "Berdusk stands beside the Chionthar in Sunset Vale, in the Western Heartlands. Following the river upstream past the city brings you to Breaking Steps, where the local dwarves have strung guide cables so boats can bypass the rapids through the side channels.…"
 },
 {
 "n": "Asbravn",
@@ -656,7 +656,7 @@
 "dx": -136.0,
 "dy": -125.0,
 "u": "en/geography/regions/goblin-marches",
-"r": "North of the Stormhorns, on the far side of the mountain wall that shelters the heart of the realm, begins a country that Cormyr calls its own and scarcely ever sets foot in. The Goblin Marches appear on the Crown's maps, but the road in is hard, the road out…"
+"r": "The Goblin Marches stretch away on the far side of the Stormhorns, the range that separates them from the heart of Cormyr. The realm claims this old stronghold of the goblins and their allies, though few Cormyreans live there and the journey is hard in either…"
 },
 {
 "n": "Shaddan Hills",
