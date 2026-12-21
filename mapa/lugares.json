@@ -34,7 +34,7 @@
 "x": 4522,
 "y": 530,
 "u": "geografía/ciudades/tilverton",
-"r": "Donde estaba Tilverton hoy hay un cráter. En Mirtul (mayo) de 1372 DR, en la guerra contra los shadovar de Thultanthar, la ciudad se hundió en una oscuridad mágica que no se ha disipado, y en su lugar quedó una herida en la tierra: el Tilverton Scar. Halfhap,…"
+"r": "Tilverton se alzaba en los Thunder Peaks, donde confluían los caminos de Tilver's Gap y Shadow Gap. La esbelta Council Tower orientaba a los viajeros. Hoy se abre allí el Tilverton Scar, un cráter lleno de oscuridad mágica. El camino de Ashabenford a las…"
 },
 {
 "n": "Eagle Peak",
@@ -42,7 +42,7 @@
 "x": 2390,
 "y": 1499,
 "u": "geografía/pueblos/eagle-peak",
-"r": "Eagle Peak es un lugar sombrío. Todo en él es de piedra, teja y pizarra, para que los proyectiles incendiarios no prendan en un asedio, y esa misma elección facilita reactivar las muchas alarmas mágicas del pueblo. Se encarama en una saliente de los…"
+"r": "Eagle Peak es un pueblo comercial fortificado en las West Reaches, el oeste montañoso de Cormyr. Piedra, teja y pizarra le dan su aspecto sombrío. Esos materiales resisten el fuego de los proyectiles incendiarios durante un asedio y facilitan reactivar las…"
 },
 {
 "n": "High Horn",
@@ -58,7 +58,7 @@
 "x": 2874,
 "y": 1509,
 "u": "geografía/pueblos/tyrluk",
-"r": "Tyrluk no recibe bien a los forasteros. Sus aldeanos son casi hostiles con los forasteros, con una actitud que viene a decir que el mundo es malo y solo trae males, salvo a quien necesita sus bienes. Están en el extremo oeste de la escarpa de piedra caliza,…"
+"r": "En Tyrluk es más fácil conseguir un carro entero que una cama. La aldea ocupa el extremo occidental de la Stonecliff, la escarpa caliza que bordea el High Road hasta cerca de Arabel. Los vecinos, casi hostiles con el forastero, solo esperan males de fuera,…"
 },
 {
 "n": "Collinwood",
@@ -114,7 +114,7 @@
 "x": 3568,
 "y": 1455,
 "u": "geografía/pueblos/eveningstar",
-"r": "Eveningstar es una aldea pintoresca y próspera, llena de árboles y jardines: «un huerto con edificios dentro», dice Elminster. Se alza donde el Starwater Road se cruza con el High Road, que cruza el río Starwater por un ancho puente de piedra, y en la boca…"
+"r": "En Eveningstar hay un muro alrededor del pastizal y ninguno alrededor del pueblo. En el High Pasture comunal pacen ovejas y sharrada, reses resistentes al frío, peludas y de largos cuernos. Entre los árboles y jardines de la aldea se cuentan unos cincuenta…"
 },
 {
 "n": "Haunted Halls",
@@ -122,7 +122,7 @@
 "x": 3300,
 "y": 1411,
 "u": "geografía/territorios-y-ruinas/haunted-halls",
-"r": "Está a media altura de la pared oeste del Eveningstar Gorge, cerca de Eveningstar: una fortaleza excavada en la pared de un risco, un complejo subterráneo de varios niveles. Lo hicieron enanos, hace mucho, para un señor bandido humano llamado Rivior. Fue…"
+"r": "Quien llega al castillo en busca de los Haunted Halls ya ha dejado atrás la entrada. A casi 8 km al norte de Eveningstar, donde se cierra el desfiladero, aún se alza el torreón. De las dos casas de guardia apenas quedan los arcos en las murallas concéntricas.…"
 },
 {
 "n": "Knightswood",
@@ -149,6 +149,14 @@
 "r": "Minroe se esconde en las estribaciones de los Storm Horns, justo al oeste de Waymoot. Fue un centro minero activo hasta que se agotaron las vetas de gemas y llegaron las medusas. Hoy viven allí unas pocas familias, en cabañas malolientes, desconfiadas y…"
 },
 {
+"n": "Tegea",
+"t": "caserio",
+"x": 3107,
+"y": 2376,
+"u": "geografía/pueblos/tegea",
+"r": "Tegea es una aldea diminuta del extremo sur de las Stormhorns. Desde lejos parece un lugar feliz: casas encaladas, callejuelas angostas que se enredan entre ellas, el cencerro de alguna cabra contra un muro de piedra y, más allá del último tejado, el…"
+},
+{
 "n": "Gray Oaks",
 "t": "caserio",
 "x": 3833,
@@ -156,7 +164,7 @@
 "dx": -100.0,
 "dy": 26.0,
 "u": "geografía/pueblos/gray-oaks",
-"r": "Gray Oaks, antes Black Oaks, es una aldea del Northbank, las tierras de cultivo de los halflings al norte del Starwater y al sur del King's Forest, a cuyo borde se asienta, cerca de Hilp. Fue el «granero de Northbank» y el mayor mercado agrícola de Cormyr; hoy…"
+"r": "Gray Oaks, antes Black Oaks, es una aldea agrícola sin fortificar de unos veinte edificios cerca de Hilp. Se asienta en Northbank, entre los cultivos de los halflings que se extienden del Starwater al borde sur del King's Forest."
 },
 {
 "n": "Hilp",
@@ -190,7 +198,7 @@
 "x": 4414,
 "y": 672,
 "u": "geografía/pueblos/halfhap",
-"r": "Halfhap es un lugar sombrío que existe para abastecer. Sus murallas, ovaladas como una papa gigante, encierran un pueblo con el aire, y el encanto, de un campamento armado; no hay nada pintoresco que ver. Por todas partes marchan, entrenan o reparan…"
+"r": "Halfhap tiene el aire sombrío de un campamento armado. Sus murallas dibujan un óvalo irregular junto a la Moonsea Ride. Buscadores de minerales, mercaderes y rancheros se aprovisionan para trabajar en el alto Immerflow o las Stonelands. Ganó importancia con…"
 },
 {
 "n": "Castle Crag",
@@ -272,7 +280,7 @@
 "x": 5053,
 "y": 1853,
 "u": "geografía/pueblos/ghars",
-"r": "Ghars vive a la sombra de una guarnición de Purple Dragons que patrulla al norte y al este del Vast Swamp, y su suerte es estar justo dentro del alcance de las incursiones que salen de esa ciénaga. Fue una aldea, y la guarnición la hizo crecer hasta pueblo de…"
+"r": "Ghars reúne a los granjeros de los alrededores en su mercado, justo dentro del alcance de las incursiones del Vast Swamp. La aldea creció al amparo de la guarnición de los Purple Dragons hasta alcanzar los 1.200 habitantes. Para los vecinos, los soldados…"
 },
 {
 "n": "Gladehap",
@@ -388,7 +396,7 @@
 "dx": 48.0,
 "dy": -86.0,
 "u": "geografía/regiones/king's-forest",
-"r": "Bajo el King's Forest la luz llega verde y desde muy alto. Robles, arces y serbales levantan un dosel lejano, y abajo hay poco sotobosque: claros sueltos, troncos cubiertos de musgo, barrancos escondidos. Es un bosque viejo, profundo y hermoso, de ciervos…"
+"r": "En el corazón del Forest Kingdom, el Bosque del Rey, o King's Forest, cubre casi por completo las tierras centrales de Cormyr. Bajo el dosel alto de robles, arces y serbales, los caminos enlazan pueblos y granjas. Escasea el sotobosque, pero entre los troncos…"
 },
 {
 "n": "Hullack Forest",
@@ -450,7 +458,7 @@
 "dx": 11.0,
 "dy": 7.0,
 "u": "geografía/regiones/wyvernwater",
-"r": ""
+"r": "El Wyvernwater aún está cubierto de niebla cuando los Mist Fishers de Immersea salen a pescar. A primera hora de la mañana tienden los sedales de arrastre y echan las redes de mano en el mayor lago de Cormyr. Bajo la niebla el agua es dulce, azul y clara. En…"
 },
 {
 "n": "Gnoll Pass",
@@ -466,7 +474,7 @@
 "x": 5314,
 "y": 282,
 "u": "geografía/regiones/tilver's-gap",
-"r": ""
+"r": "Tilver's Gap, el Desfiladero de Tilver, es uno de los tres grandes pasos de los Thunder Peaks. Dos cumbres, las Twin Peaks of Urlspur, dominan aquí la Moonsea Ride. En los crudos inviernos del norte de la cordillera, el viento arrastra la nieve de las cumbres…"
 },
 {
 "n": "Hermit's Wood",
@@ -485,7 +493,7 @@
 "dx": 33.0,
 "dy": -29.0,
 "u": "geografía/regiones/sunset-mountains",
-"r": ""
+"r": "Las Sunset Mountains cierran Sunset Vale por el este. Entre el ramal norte y el del sur, donde parece abrirse un paso entre las cumbres, aún quedan por cruzar los Far Hills. Aunque más bajas que los picos de ambos ramales, estas colinas forman con ellos una…"
 },
 {
 "n": "Farsea Marshes",
@@ -547,7 +555,7 @@
 "dx": -38.0,
 "dy": 26.0,
 "u": "geografía/vecinos-del-reino/elversult",
-"r": ""
+"r": "Elversult queda al sur del Dragonmere, fuera de Cormyr, en el cruce del Overmoor Trail y el Trader's Road. El primero lleva a Proskur, al noroeste. Por el Trader's Road se va hacia Teziir y Westgate al este y hacia Iriaebor al oeste."
 },
 {
 "n": "Priapurl",
@@ -567,7 +575,7 @@
 "dx": -95.0,
 "dy": -5.0,
 "u": "geografía/ciudades/iriaebor",
-"r": "Iriaebor se ve antes de llegar. Sobre el brazo norte del River Chionthar se levanta el Tor, una cresta de 91 m de altura media, y encima de la cresta, apretadas hasta no dejar un palmo libre, las torres que le dieron el nombre de City of a Thousand Spires. Al…"
+"r": "Iriaebor se alza sobre el brazo norte del River Chionthar. Desde las barcazas que remontan el río se ven las torres de piedra sobre el Tor, una cresta de 91 m de altura media. A su pie, por el sur, los Docks ocupan la orilla norte del río. Allí se descarga la…"
 },
 {
 "n": "Berdusk",
@@ -577,7 +585,7 @@
 "dx": -55.0,
 "dy": -29.0,
 "u": "geografía/ciudades/berdusk",
-"r": "Berdusk tiene fama de amable. La llaman la Jewel of the Vale, y es la ciudad del Sunset Vale adonde se va a firmar la paz, a escuchar música y a estudiar canciones. Se asienta junto al Chionthar, en un tramo donde el río se pone difícil: aguas arriba están…"
+"r": "Berdusk se asienta junto al Chionthar, en Sunset Vale, en la región de Western Heartlands. Remontar el río más allá de la ciudad lleva a Breaking Steps, donde los enanos de la zona tendieron cables guía para que las embarcaciones salven los rápidos por los…"
 },
 {
 "n": "Asbravn",
@@ -642,7 +650,7 @@
 "x": 3650,
 "y": 3677,
 "u": "geografía/vecinos-del-reino/pros",
-"r": "Pros es un puerto de la Dragon Coast, cerca de la ciudad de Elversult. En 1374 no forma parte de Cormyr."
+"r": "Pros es una ciudad portuaria de la Dragon Coast. Quien desembarca en Pros se encuentra cerca de la ciudad de Elversult y fuera de los dominios de la corona de Cormyr. Desde hace casi siglo y medio, el puerto y la ciudad vecina comparten una misma célula del…"
 },
 {
 "n": "Horse Prairie y Lightning Steppes",
@@ -658,7 +666,7 @@
 "dx": -136.0,
 "dy": -125.0,
 "u": "geografía/regiones/goblin-marches",
-"r": "Al norte de los Stormhorns, del otro lado de la muralla de montañas que protege el corazón del reino, empieza una tierra que Cormyr llama suya y casi nunca pisa. Las Goblin Marches figuran en los mapas de la corona, pero el camino de ida es difícil, el de…"
+"r": "Las Goblin Marches se extienden al norte de los Stormhorns, la cordillera que las separa del grueso de Cormyr. Cuesta llegar a este antiguo bastión de los goblins y sus aliados y cuesta salir de él. El reino reclama formalmente las Marches, donde viven pocos…"
 },
 {
 "n": "Shaddan Hills",
@@ -784,7 +792,7 @@
 "x": 3881,
 "y": 1275,
 "u": "geografía/otros-lugares/redspring",
-"r": ""
+"r": "Redspring debe su nombre al manantial que el hierro del suelo tiñe de rojo óxido. El agua sabe a sangre vieja, pero nutre y nunca falta, ni en lo más crudo del invierno. Pocos manantiales hay tan seguros en los páramos del norte. Aquí nace el Sunset Stream,…"
 },
 {
 "n": "Thunderholme",
@@ -1134,7 +1142,7 @@
 "y": 1117,
 "rot": -25.0,
 "u": "geografía/otros-lugares/high-moors",
-"r": ""
+"r": "Los High Moors son los altos páramos de la frontera de Cormyr. Las nieblas que tan a menudo cubren estas tierras incultas llegan hasta el paso de High Horn y hasta el desfiladero que se abre al norte de Eveningstar."
 },
 {
 "n": "Tempest Valley",
