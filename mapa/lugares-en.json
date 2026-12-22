@@ -50,7 +50,7 @@
 "x": 2641,
 "y": 1539,
 "u": "en/geography/castles/high-horn",
-"r": "High Horn is the name of the highest point in the line of peaks called the Dragonjaw, and of the castle that crowns it. The fortress occupies the whole summit, hewn into a barrier, and guards the pass through the Storm Horns, Cormyr's “western gate.” The main…"
+"r": "High Horn is the name of the highest peak in the Dragonjaw line and of the castle that crowns it, and by now it is hard to say where one stops and the other begins. The whole summit has been sculpted into a barrier of stone. A thousand feet below, the road…"
 },
 {
 "n": "Tyrluk",
@@ -462,7 +462,7 @@
 "x": 4450,
 "y": 2400,
 "u": "en/geography/regions/hermit's-wood",
-"r": ""
+"r": "In Hermit's Wood people cut timber, hunt and gather berries, and at nightfall they all go home. It is the largest forest on the coast of Cormyr, it lies a short way from a crossroads town like Wheloon, it has water, deer and good wood, and no one lives in it.…"
 },
 {
 "n": "Sunset Mountains",
@@ -485,7 +485,7 @@
 "x": 456,
 "y": 1062,
 "u": "en/geography/regions/skull-gorge",
-"r": ""
+"r": "Skull Gorge is a narrow, very steep cut that the River Reaching has opened in the Western Heartlands, far from the borders of Cormyr. Its walls of white stone come down almost to the bank and are full of caverns. Even so, the realm has reasons to know it. The…"
 },
 {
 "n": "Darkhold",
@@ -511,7 +511,7 @@
 "x": 5869,
 "y": 3271,
 "u": "en/geography/neighbors-of-the-realm/westgate",
-"r": ""
+"r": "Westgate is the gateway to the west. Whoever comes across the Sea of Fallen Stars with cargo for the Sword Coast unloads it here and goes on by land. That passage gave the city its name and gives it its living. It stands on the Neck, the strait that joins the…"
 },
 {
 "n": "Teziir",
@@ -519,7 +519,9 @@
 "x": 4732,
 "y": 3639,
 "dx": -35.0,
-"dy": 25.0
+"dy": 25.0,
+"u": "en/geography/neighbors-of-the-realm/teziir",
+"r": "Teziir faces Suzail from the far shore of the Dragonmere. It lies on Tazaiir Bay, the best natural harbor at the western end of the Sea of Fallen Stars, and is reckoned the largest free city on the shores of the lake. It owes obedience neither to Cormyr nor…"
 },
 {
 "n": "Elversult",
@@ -567,7 +569,7 @@
 "x": 952,
 "y": 3027,
 "u": "en/geography/cities/asbravn",
-"r": ""
+"r": "Asbravn feeds half the vale. It lies in a shallow valley in Sunset Vale where the Dusk Road and the Uldoon Trail meet. The farmers of the southern vale bring their goods to its market, and every day buyers come from Berdusk and Iriaebor to load their wagons.…"
 },
 {
 "n": "Hluthvar",
@@ -575,7 +577,7 @@
 "x": 721,
 "y": 2217,
 "u": "en/geography/cities/hluthvar",
-"r": ""
+"r": "Hluthvar stands guard against Darkhold. On clear days, from the highest lookout of its temple, a keen-eyed watcher can make out the black towers of the Zhentarim fortress, more than 60 miles to the east. Between the two lies the pass through the Sunset…"
 },
 {
 "n": "Eastern Stormhorns",
@@ -785,7 +787,7 @@
 "x": 5761,
 "y": 1718,
 "u": "en/geography/neighbors-of-the-realm/highcastle",
-"r": "Highcastle lies beyond Cormyr's borders in 1374 DR. Like the rest of High Dale, it belonged to the Dalelands and became a Cormyrean protectorate only after the war with Sembia (1485–1486 DR). Its place in this wiki owes something to what came later, and…"
+"r": "Highcastle is the town that grew up at the foot of a half-fallen fortress, in a small vale near the head of the pass of High Dale, the southernmost and most isolated of the Dalelands. All around it is rock and height: bare cliffs dropping to the road, miles…"
 },
 {
 "n": "Hidden Vale",
@@ -881,7 +883,9 @@
 "n": "Dawngleam",
 "t": "extranjera",
 "x": 5542,
-"y": 2886
+"y": 2886,
+"u": "en/geography/cities/dawngleam",
+"r": "Dawngleam is the first port in Cormyr to see the sun rise. No other Cormyrean settlement on the water lies so far to the east. For centuries that was nearly all there was to say about it. Today new houses go up every month, foundations lie open for buildings…"
 },
 {
 "n": "Telvanlu",
@@ -919,7 +923,9 @@
 "n": "Proskur",
 "t": "vecino",
 "x": 2266,
-"y": 3240
+"y": 3240,
+"u": "en/geography/neighbors-of-the-realm/proskur",
+"r": "Proskur begins where Cormyr ends. The city lies just beyond the border and the Stormhorns, on the Overmoor Trail, which runs southeast to Elversult. Some count it as a stop for the great caravans between Iriaebor and Arabel. For anyone coming out of the realm…"
 },
 {
 "n": "Haunted Ilipur",
