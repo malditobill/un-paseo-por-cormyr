@@ -274,6 +274,12 @@ html.cronica-ancha .mapa-ref-control { display: block !important; }
 .mapa-viaje .origen{font-size:.88em;color:#5d5574}
 @media(max-width:600px){.mapa-viaje select{font-size:16px}.mapa-viaje .viaje-tabla{max-height:32vh}.mapa-viaje{font-size:14px;padding:.3rem .5rem;max-width:calc(100vw - 6rem)}.mapa-viaje .nota{display:none}.mapa-viaje details .nota{display:block}.mapa-viaje ol{max-height:3.9rem}}
 
+/* uniones entre teselas (2026-12-21): con zoom libre, Leaflet ubica las teselas en fracciones de píxel y el navegador deja
+   líneas finas entre ellas; cada tesela pisa 1 px a la vecina y desaparecen
+   (Leaflet 1.9 mezcla las teselas con plus-lighter, que suma los colores donde se tocan: con el solapamiento haría líneas
+   blancas; con mezcla normal, la vecina tapa la unión) */
+.mapa-lienzo img.leaflet-tile { width: 257px !important; height: 257px !important; mix-blend-mode: normal !important; }
+
 /* viaje.css (medidor, clima, puentes): copiado de fuente/viaje.css */
 /* grilla hexagonal de viaje (viaje.js) */
 .mapa-hex path{fill:none;vector-effect:non-scaling-stroke}
