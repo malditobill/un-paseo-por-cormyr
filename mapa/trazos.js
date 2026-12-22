@@ -82,6 +82,29 @@ window.MAPA_TRAZOS = (function () {
     e.rotulo = { ...c.rotulo, ...(t.rotulo || {}) }
     return e
   }
+  const puntosDe = {}
+  function alisar(camino, tam, letras, r) {
+    let P = puntosDe[camino]
+    if (!P) {
+      const c = document.createElementNS(NS, "path")
+      c.setAttribute("d", camino)
+      const n = Math.max(4, Math.ceil(c.getTotalLength() / 14))
+      P = puntosDe[camino] = { largo: c.getTotalLength(), pts: Array.from({ length: n + 1 }, (_, i) => { const q = c.getPointAtLength((c.getTotalLength() * i) / n); return [q.x, q.y] }) }
+    }
+    const texto = tam * 0.5 * letras, medio = texto / 2 / P.largo
+    if (medio > 0.48) return null
+    let pos = Math.min(1 - medio, Math.max(medio, (r.pos ?? 50) / 100))
+    const n = P.pts.length - 1, s = Math.max(1, (texto * 0.28) / (P.largo / n)), R = Math.ceil(s * 2)
+    let Q = P.pts.map((_, i) => {
+      const k = Math.min(R, i, n - i)
+      let x = 0, y = 0, w = 0
+      for (let j = -k; j <= k; j++) { const g = Math.exp(-(j * j) / (2 * s * s)); x += P.pts[i + j][0] * g; y += P.pts[i + j][1] * g; w += g }
+      return [x / w, y / w]
+    })
+    const a = Q[Math.max(0, Math.floor((pos - medio) * n))], b = Q[Math.min(n, Math.ceil((pos + medio) * n))]
+    if (b[0] < a[0] && !r.invertir) { Q = Q.reverse(); pos = 1 - pos }          // siempre de izquierda a derecha
+    return { d: "M" + Q.map((q) => f(q[0]) + " " + f(q[1])).join("L"), pos: f(pos * 100) }
+  }
   // dibuja todo (menos la capa de herramientas del editor, que se conserva)
   // opts.escala = px de pantalla por px del mapa (para que el texto tenga tamaño fijo en pantalla); opts.zoom = zoom actual
   function dibujar(svg, datos, opts = {}) {
@@ -117,7 +140,9 @@ window.MAPA_TRAZOS = (function () {
         const r = e.rotulo
         if (!zona && r.activo && (r.texto || t.nombre) && t.nodos.length > 1 && (opts.todo || opts.zoom === undefined || opts.zoom >= (+r.zoom || 0))) {
           const k = 1 / (opts.escala || 1), tam = (+r.tam || 15) * k, id = "rp-" + t.id
-          el("path", { id, class: "rotulo-guia", d: tramoTexto(t, r), fill: "none", stroke: "none" }, gt)
+          const guia = alisar(tramoTexto(t, r), tam, (r.texto || t.nombre).length, r)
+          if (!guia) continue
+          el("path", { id, class: "rotulo-guia", d: guia.d, fill: "none", stroke: "none" }, gt)
           const tx = el("text", {
             class: "rotulo", "font-size": tam.toFixed(2), fill: r.color, dy: ((+r.sep || 0) * k).toFixed(2),
             "font-family": `"${r.fuente || "EB Garamond"}", Georgia, serif`, "font-style": r.cursiva === false ? "normal" : "italic",
@@ -125,7 +150,7 @@ window.MAPA_TRAZOS = (function () {
             stroke: "#faf7ee", "stroke-width": (3 * k).toFixed(2), "paint-order": "stroke", "stroke-linejoin": "round",
             style: `fill:${r.color};stroke:#faf7ee`,
           }, gt)
-          const tp = el("textPath", { href: "#" + id, startOffset: (r.pos ?? 50) + "%", "text-anchor": "middle" }, tx)
+          const tp = el("textPath", { href: "#" + id, startOffset: guia.pos + "%", "text-anchor": "middle" }, tx)
           tp.setAttributeNS("http://www.w3.org/1999/xlink", "xlink:href", "#" + id)
           tp.textContent = r.texto || t.nombre
         }

@@ -544,7 +544,7 @@
     el.querySelector(".clc-otro").addEventListener("click", () => pintarCabecera(el, true))
   }
   function montarCabecera() {
-    if (!D._enlaces) return
+    if (!D._enlaces || window.CLIMA_SIN_CABECERA) return // el mapa carga el clima sin la cabecera
     let el = document.getElementById("cl-cabecera")
     if (!el) {
       el = document.createElement("aside")

@@ -358,105 +358,85 @@
 {
 "n": "Stonelands",
 "t": "region2",
-"x": 3798,
-"y": 806,
-"rot": -22.0,
-"dx": -17.0,
-"dy": -15.0,
+"x": 3850,
+"y": 590,
+"rot": -20.0,
 "u": "geografía/regiones/stonelands",
 "r": "A la luz de la luna, las Stonelands parecen un mar que se congeló en plena tormenta: olas de piedra que rompen contra dientes de gigante. De día no mejoran. El suelo es arcilla seca, sembrada de peñascos de todos los tamaños, algunos tan grandes como una…"
 },
 {
 "n": "Helmlands",
 "t": "region2",
-"x": 3798,
-"y": 1129,
-"rot": -29.0,
-"dx": 94.0,
-"dy": -70.0,
+"x": 3680,
+"y": 1130,
+"rot": -22.0,
 "u": "geografía/regiones/helmlands",
 "r": "Los Helmlands son un pedazo de tierra donde las reglas dejaron de valer. Quedan en el borde oriental de los Stormhorn Mountains, cerca del Gnoll Pass y de Castle Crag, y los cormyrenses los rehúyen. Nunca se asentaron allí: una superstición que viene del Time…"
 },
 {
 "n": "Stormhorns",
 "t": "region",
-"x": 2925,
-"y": 2628,
-"rot": 68.0,
-"dx": -42.0,
-"dy": -63.0,
+"x": 3120,
+"y": 2700,
+"rot": 72.0,
 "u": "geografía/regiones/stormhorns",
 "r": "Vistos desde el sur, por encima de los pinares, los Stormhorns son una línea púrpura en el horizonte: montañas que se alzan contra el cielo como colmillos. Son la gran muralla que defiende el flanco occidental de Cormyr y su frontera práctica, más real que…"
 },
 {
 "n": "King's Forest",
 "t": "region",
-"x": 3262,
-"y": 2205,
-"dx": 48.0,
-"dy": -86.0,
+"x": 3230,
+"y": 1700,
 "u": "geografía/regiones/king's-forest",
 "r": "En el corazón del Forest Kingdom, el Bosque del Rey, o King's Forest, cubre casi por completo las tierras centrales de Cormyr. Bajo el dosel alto de robles, arces y serbales, los caminos enlazan pueblos y granjas. Escasea el sotobosque, pero entre los troncos…"
 },
 {
 "n": "Hullack Forest",
 "t": "region",
-"x": 5175,
-"y": 1310,
-"dx": -67.0,
-"dy": -17.0,
+"x": 4970,
+"y": 1300,
 "u": "geografía/regiones/hullack-forest",
 "r": "Desde las lomas del oeste, más allá de la cinta plateada del Immerflow, el Hullack Forest es una línea verde oscura que ocupa todo el horizonte sin interrumpirse. Por dentro es otra cosa. Es oscuro, denso y húmedo; los árboles crecen apretados unos contra…"
 },
 {
 "n": "Thunder Peaks",
 "t": "region",
-"x": 5612,
-"y": 1129,
-"rot": -68.0,
-"dx": 49.0,
-"dy": 35.0,
+"x": 5590,
+"y": 1290,
+"rot": 62.0,
 "u": "geografía/regiones/thunder-peaks",
 "r": "Desde el oeste, la tierra sube despacio: el bosque se abre, la roca desnuda aparece cada vez más seguido, y de pronto, detrás de la bruma, los Thunder Peaks se levantan como una gran muralla. Son altos y oscuros, grises y púrpuras sobre la línea de los…"
 },
 {
 "n": "Vast Swamp",
 "t": "region2",
-"x": 5278,
-"y": 2016,
-"dx": 23.0,
-"dy": 35.0,
+"x": 5390,
+"y": 2150,
 "u": "geografía/regiones/vast-swamp",
 "r": "En el Vast Swamp los árboles parecen muertos, aun los que están vivos. La corteza y las hojas son negras, como si el barro que sube por las raíces los tiñera desde adentro, y el musgo cuelga de las ramas en tiras verdes que recuerdan carne picada colgando de…"
 },
 {
 "n": "The Tunlands",
 "t": "region2",
-"x": 1980,
-"y": 2411,
-"dx": 8.0,
-"dy": 15.0,
+"x": 2060,
+"y": 2500,
 "u": "geografía/regiones/tunlands",
 "r": "Desde lo alto de una loma, el Farsea Marsh se ve como un mar de hierba. Llega hasta el horizonte: pastizal alto, de un verde dorado, cruzado por canales de agua color bronce que serpentean entre bosquecillos sueltos de álamos de pantano y abetos de turbera.…"
 },
 {
 "n": "Dragonmere",
 "t": "region",
-"x": 4397,
-"y": 3052,
-"dx": -24.0,
-"dy": -1.0,
+"x": 4380,
+"y": 3120,
 "u": "geografía/regiones/dragonmere",
 "r": "Al atardecer, en Suzail, la brisa llega del lago y con ella las voces de los pescadores que vuelven con la captura. El Dragonmere, al que también llaman Lake of Dragons, es la frontera sur de Cormyr y su salida al mundo. Por el norte el reino tiene el…"
 },
 {
 "n": "Wyvernwater",
 "t": "region2",
-"x": 4441,
-"y": 1733,
-"rot": -37.0,
-"dx": 11.0,
-"dy": 7.0,
+"x": 4430,
+"y": 1730,
+"rot": -45.0,
 "u": "geografía/regiones/wyvernwater",
 "r": "El Wyvernwater aún está cubierto de niebla cuando los Mist Fishers de Immersea salen a pescar. A primera hora de la mañana tienden los sedales de arrastre y echan las redes de mano en el mayor lago de Cormyr. Bajo la niebla el agua es dulce, azul y clara. En…"
 },
@@ -479,29 +459,25 @@
 {
 "n": "Hermit's Wood",
 "t": "region2",
-"x": 4461,
-"y": 2407,
+"x": 4450,
+"y": 2400,
 "u": "geografía/regiones/hermit's-wood",
 "r": ""
 },
 {
 "n": "Sunset Mountains",
 "t": "region",
-"x": 1262,
-"y": 1326,
+"x": 1330,
+"y": 1330,
 "rot": -34.0,
-"dx": 33.0,
-"dy": -29.0,
 "u": "geografía/regiones/sunset-mountains",
 "r": "Las Sunset Mountains cierran Sunset Vale por el este. Entre el ramal norte y el del sur, donde parece abrirse un paso entre las cumbres, aún quedan por cruzar los Far Hills. Aunque más bajas que los picos de ambos ramales, estas colinas forman con ellos una…"
 },
 {
 "n": "Farsea Marshes",
 "t": "region2",
-"x": 1893,
-"y": 1856,
-"dx": 40.0,
-"dy": -32.0
+"x": 2030,
+"y": 1800
 },
 {
 "n": "Skull Gorge",
@@ -606,11 +582,9 @@
 {
 "n": "Eastern Stormhorns",
 "t": "region",
-"x": 3243,
-"y": 988,
-"rot": -25.0,
-"dx": 96.0,
-"dy": 19.0,
+"x": 3130,
+"y": 1195,
+"rot": -23.0,
 "u": "geografía/regiones/stormhorns",
 "r": "Vistos desde el sur, por encima de los pinares, los Stormhorns son una línea púrpura en el horizonte: montañas que se alzan contra el cielo como colmillos. Son la gran muralla que defiende el flanco occidental de Cormyr y su frontera práctica, más real que…"
 },
@@ -661,10 +635,8 @@
 {
 "n": "Goblin Marches",
 "t": "region",
-"x": 3089,
-"y": 557,
-"dx": -136.0,
-"dy": -125.0,
+"x": 2830,
+"y": 215,
 "u": "geografía/regiones/goblin-marches",
 "r": "Las Goblin Marches se extienden al norte de los Stormhorns, la cordillera que las separa del grueso de Cormyr. Cuesta llegar a este antiguo bastión de los goblins y sus aliados y cuesta salir de él. El reino reclama formalmente las Marches, donde viven pocos…"
 },
@@ -693,19 +665,14 @@
 {
 "n": "The Far Hills",
 "t": "region2",
-"x": 1256,
-"y": 2048,
-"dx": -5.0,
-"dy": -26.0
+"x": 1230,
+"y": 2010
 },
 {
 "n": "Gritstone Moorland",
 "t": "region2",
-"x": 3036,
-"y": 3347,
-"rot": -22.0,
-"dx": -21.0,
-"dy": 11.0
+"x": 2990,
+"y": 3300
 },
 {
 "n": "Lago Redwater",
@@ -716,11 +683,9 @@
 {
 "n": "The Reaching Woods",
 "t": "region2",
-"x": 211,
-"y": 2219,
-"rot": -73.0,
-"dx": -11.0,
-"dy": 55.0
+"x": 200,
+"y": 2250,
+"rot": -80.0
 },
 {
 "n": "Sunset Foothills",
@@ -1138,9 +1103,9 @@
 {
 "n": "High Moors",
 "t": "region2",
-"x": 3073,
-"y": 1117,
-"rot": -25.0,
+"x": 3080,
+"y": 1060,
+"rot": -35.0,
 "u": "geografía/otros-lugares/high-moors",
 "r": "Los High Moors son los altos páramos de la frontera de Cormyr. Las nieblas que tan a menudo cubren estas tierras incultas llegan hasta el paso de High Horn y hasta el desfiladero que se abre al norte de Eveningstar."
 },

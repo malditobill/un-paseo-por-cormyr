@@ -33,6 +33,7 @@
   }
   const tx = (t) => (EN && TR[t]) || t
   const Z = 5
+  // fondo a pluma (mapa_pluma.py)
   // «Mostrar todo»: zoom al que íconos, nombres y líneas tienen su tamaño de estilo. Fuera de ese zoom crecen y
   // achican con el mapa, como en una lámina impresa; 3,6 iguala la proporción de letras y símbolos del mapa de 1479.
   const ZREF = 3.6
@@ -117,6 +118,7 @@
         cargar("script", { src: conV(BASE + "leaflet/leaflet.js") }),
         cargar("script", { src: conV(BASE + "iconos.js") }),
         cargar("script", { src: conV(BASE + "trazos.js") }),
+        cargar("script", { src: conV(BASE + "viaje.js") }), // grilla de viaje y medidor (fuente/viaje.js)
       ])
     }
     return Promise.all([leaflet, reponerEstilos()])
@@ -183,17 +185,21 @@
     map.fitBounds(lim)
     map.setMinZoom(map.getZoom())
     map.setMaxZoom(Z + 1.5)
-    map.setMaxBounds(lim.pad(0.05))
+    map.setMaxBounds(lim.pad(0))
     // vista inicial (pedido del usuario, 2026-12-05): el corazón del reino, de los Stonelands al Dragonmere y de los
     // Stormhorns a los Thunder Peaks (en píxeles del mapa); se puede alejar hasta ver el mapa entero
-    if (!EDITAR) map.fitBounds(L.latLngBounds(map.unproject([2004, 3319], Z), map.unproject([6147, 583], Z)))
+    if (!EDITAR) map.fitBounds(L.latLngBounds(map.unproject([2004, 3319], Z), map.unproject([6096, 583], Z)))
     // si cambia el tamaño del marco (p. ej. «ancho completo»), el zoom mínimo se recalcula; si estaba en la vista
     // completa, se vuelve a encuadrar el mapa entero
+    let usado = false // hasta que se toca el mapa, un cambio de tamaño rehace el encuadre inicial
+    for (const ev of ["pointerdown", "wheel", "keydown"]) el.addEventListener(ev, () => (usado = true), { capture: true, passive: true })
     if (!EDITAR) map.on("resize", () => {
       const enVistaCompleta = map.getZoom() - map.getMinZoom() < 0.05
       map.setMinZoom(0)
       map.setMinZoom(map.getBoundsZoom(lim))
-      if (enVistaCompleta) map.fitBounds(lim)
+      if (!usado) map.fitBounds(L.latLngBounds(map.unproject([2004, 3319], Z), map.unproject([6096, 583], Z)), { animate: false })
+      else if (enVistaCompleta) map.fitBounds(lim)
+      else map.panInsideBounds(lim, { animate: false })
     })
 
     const grupos = {}, porNombre = {}
@@ -227,7 +233,7 @@
       if (!e.contorno) return "none"
       const fs = +e.tamTexto || 16, w = ((+e.contornoAncho || 2) * mult) / fs, c = e.contornoColor || "#faf7ee", out = []
       for (let a = 0; a < 360; a += 30) out.push(`${(Math.cos((a * Math.PI) / 180) * w).toFixed(4)}em ${(Math.sin((a * Math.PI) / 180) * w).toFixed(4)}em 0 ${c}`)
-      out.push(`0 0 ${(w + 2 / fs).toFixed(4)}em ${c}`)
+      for (const q of [1.3, 2.2, 2.2, 3.2]) out.push(`0 0 ${(w * q).toFixed(4)}em ${c}`) // halo difuso: aclara la tinta
       return out.join(",")
     }
     const aplicarCss = () => {
@@ -291,6 +297,13 @@
         (f.u ? `<a href="${RAIZ}${encodeURI(f.u)}" class="internal">${tx("Leer el artículo →")}</a>` : "") +
         (f.u && CON_PLANO.has(f.n) ? `<br><a href="${RAIZ}${encodeURI(f.u)}#${EN ? "city-map" : "plano-de-la-ciudad"}" class="internal">${tx("Ver plano de la ciudad →")}</a>` : "")
       d.querySelector(".mapa-ficha-cerrar").addEventListener("click", cerrarFicha)
+      // clima de hoy en el lugar (lo arma viaje.js con el módulo de clima de la wiki)
+      if (f.x != null && window.MAPA_VIAJE && window.MAPA_VIAJE.climaFicha) {
+        const c = document.createElement("div")
+        c.className = "mapa-ficha-clima"
+        d.insertBefore(c, d.querySelector("a.internal"))
+        window.MAPA_VIAJE.climaFicha(c, f)
+      }
       d.hidden = false
     }
     map.on("click", cerrarFicha)
@@ -309,7 +322,7 @@
       if (EDITAR) {
         m.on("click", () => document.dispatchEvent(new CustomEvent("mapa-lugar-elegido", { detail: l })))
       } else {
-        m.on("click", () => mostrarFicha({ n: l.n, tipo: TIPOS[l.t], r: l.r, u: l.u }, m))
+        m.on("click", () => mostrarFicha({ n: l.n, tipo: TIPOS[l.t], r: l.r, u: l.u, x: l.x, y: l.y }, m))
       }
       m.addTo(grupos[l.t] || grupos.pueblo)
       porNombre[l.n.toLowerCase()] = m
@@ -509,6 +522,7 @@
       const opc = (n) => fetch(conV(BASE + n)).then((r) => (r.ok ? r.json() : null)).catch(() => null)
       const [trazos, estilos] = await Promise.all([opc("trazos.json"), opc("estilos.json")])
       const ctx = armar(el, datos, trazos, estilos)
+      if (!ctx.EDITAR) window.MAPA_VIAJE.iniciar(ctx, EN)
       if (ctx.EDITAR) {
         await cargar("script", { src: BASE + "editor.js?t=" + Date.now() })
         window.MAPA_EDITOR.iniciar(ctx)
