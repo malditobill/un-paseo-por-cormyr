@@ -1,0 +1,368 @@
+/* Mapa interactivo del reino. El papel del mapa es siempre claro: las etiquetas usan colores fijos. */
+#mapa-reino { margin: 1.5rem 0; position: relative; }
+.mapa-barra { display: flex; gap: .6rem; flex-wrap: wrap; margin-bottom: .6rem; }
+.mapa-buscar {
+  flex: 1 1 14rem; min-width: 0; padding: .45rem .7rem; font: inherit;
+  border: 1px solid var(--lightgray); border-radius: 4px; background: var(--light); color: var(--dark);
+}
+.mapa-boton {
+  padding: .45rem .9rem; font: inherit; font-size: .92rem; cursor: pointer;
+  border: 1px solid var(--secondary); border-radius: 4px; background: transparent; color: var(--secondary);
+}
+.mapa-boton:hover, .mapa-boton[aria-pressed="true"] { background: var(--secondary); color: var(--light); }
+.mapa-lienzo {
+  aspect-ratio: 3 / 2; width: 100%; max-height: 78vh; min-height: 260px; background: #faf7ee;
+  border: 1px solid #3d3265; box-shadow: inset 0 0 0 3px #faf7ee, inset 0 0 0 4px #b08d3c;
+  isolation: isolate;   /* las capas de Leaflet (z-index 400–1000) no tapan la vista gráfica ampliada ni otros paneles */
+}
+#mapa-reino.pantalla-completa {
+  position: fixed; inset: 0; z-index: 1000; margin: 0; padding: .8rem; background: var(--light);
+  display: flex; flex-direction: column;
+}
+/* en pantalla completa el lienzo toma todo el alto libre: sin proporción fija ni tope de altura */
+#mapa-reino.pantalla-completa .mapa-lienzo { flex: 1 1 auto; height: auto; aspect-ratio: auto; max-height: none; min-height: 0; }
+
+/* dibujo de fondo: intensidad y sepia, desde los reguladores de la barra */
+/* sepia corrido al ocre: el sepia del navegador tira a amarillo; se gira el tono hacia el rojo, con menos saturación
+   y un poco más oscuro, en proporción al regulador */
+.mapa-lienzo .leaflet-tile-pane { opacity: var(--dibujo-op, 1);
+  filter: sepia(var(--dibujo-sep, 0)) hue-rotate(calc(var(--dibujo-sep, 0) * -14deg))
+          saturate(calc(1 - var(--dibujo-sep, 0) * .2)) brightness(calc(1 - var(--dibujo-sep, 0) * .07)); }
+.mapa-ajustes { display: flex; gap: .9rem; align-items: center; flex-wrap: wrap; color: var(--darkgray); font-size: .85rem; }
+.mapa-ajustes label { display: flex; align-items: center; gap: .35rem; margin: 0; }
+.mapa-ajustes input[type=range] { width: 7rem; margin: 0; accent-color: var(--secondary); }
+.mapa-ajustes output { min-width: 2.4rem; font-variant-numeric: tabular-nums; color: var(--gray); }
+
+/* lugares */
+.lugar { background: none; border: 0; }
+.lugar .pt { position: absolute; inset: 0; }
+.lugar .pt svg { width: 100%; height: 100%; display: block; overflow: visible; }
+.lugar:hover .pt, .lugar:focus .pt { filter: drop-shadow(0 0 3px #b08d3c); }
+.lugar .et {
+  position: absolute; white-space: nowrap; line-height: 1.1; pointer-events: auto;
+}
+/* tipografía, color, contorno, posición del nombre y zoom: por tipo, desde los estilos (mapa.js) */
+.mapa-lienzo .lugar-region.con-zona .et, .mapa-lienzo .lugar-region2.con-zona .et, .mapa-lienzo .lugar-paraje.con-zona .et { cursor: pointer; color: #6b2a3a; }
+
+/* ventanas */
+.mapa-popup b { display: block; font-family: var(--headerFont), Georgia, serif; font-size: 1.43rem; color: #3d3265; }
+.mapa-popup small { display: block; color: #8a6a1f; font-style: italic; margin-bottom: .3rem; }
+.mapa-popup p { margin: .3rem 0 .5rem; font-size: 1.2rem; line-height: 1.4; color: #262040; }
+.mapa-popup a { color: #3d3265; font-weight: 600; }
+.leaflet-container { font-family: var(--bodyFont), Georgia, serif; }
+.leaflet-popup-content-wrapper { background: #fcfaf6; border: 1px solid #b08d3c; border-radius: 4px; }
+.leaflet-popup-tip { background: #fcfaf6; }
+.leaflet-control-layers, .leaflet-bar a { background: #fcfaf6; color: #3d3265; }
+.leaflet-control-layers-expanded { color: #262040; font-size: .95rem; }
+
+/* referencias (barra derecha y control dentro del mapa) */
+.mapa-ref .ref-titulo { margin: 0 0 .4rem; font-size: 1rem; }
+.mapa-ref .ref-grupo { margin: .7rem 0 .25rem; font-family: var(--headerFont), Georgia, serif; font-size: .75rem;
+  letter-spacing: .1em; text-transform: uppercase; color: var(--gray); }
+.mapa-ref ul { list-style: none; margin: 0; padding: 0; }
+.mapa-ref li { margin: 0; padding: 0; }
+.mapa-ref button { display: flex; align-items: center; gap: .55rem; width: 100%; padding: .2rem 0; border: 0;
+  background: none; color: var(--darkgray); font: inherit; font-size: .9rem; line-height: 1.25; text-align: left; cursor: pointer; }
+.mapa-ref button:hover span:last-child { color: var(--secondary); }
+.mapa-ref button[aria-pressed="false"] { opacity: .38; }
+.mapa-ref button[aria-pressed="false"] span:last-child { text-decoration: line-through; }
+.mapa-ref .ref-ic { flex: 0 0 24px; height: 24px; display: flex; align-items: center; justify-content: center;
+  background: #faf7ee; border-radius: 3px; }
+.mapa-ref .ref-ic svg { width: 20px; height: 20px; }
+.mapa-ref .ref-txt { font-family: var(--headerFont), Georgia, serif; font-size: 12px; font-weight: 700; color: #5b2a6e; }
+.mapa-ref .ref-paraje { font-style: italic; color: #4a3f78; font-weight: 600; }
+.mapa-ref-control { background: #fcfaf6; border: 1px solid #b08d3c; border-radius: 4px; padding: .35rem .6rem;
+  max-height: 60vh; overflow-y: auto; color: #262040; --gray: #5d5574; --darkgray: #262040; --secondary: #3d3265; }
+.mapa-ref-control summary { cursor: pointer; font-family: var(--headerFont), Georgia, serif; font-weight: 700; color: #3d3265; }
+@media (min-width: 1200px) { .mapa-ref-control { display: none; } }
+.mapa-lienzo.sin-capital .lugar-capital { display: none !important; }
+.mapa-lienzo.sin-ciudad .lugar-ciudad { display: none !important; }
+.mapa-lienzo.sin-arrasada .lugar-arrasada { display: none !important; }
+.mapa-lienzo.sin-pueblo .lugar-pueblo { display: none !important; }
+.mapa-lienzo.sin-aldea .lugar-aldea { display: none !important; }
+.mapa-lienzo.sin-caserio .lugar-caserio { display: none !important; }
+.mapa-lienzo.sin-castillo .lugar-castillo { display: none !important; }
+.mapa-lienzo.sin-ruina .lugar-ruina { display: none !important; }
+.mapa-lienzo.sin-templo .lugar-templo { display: none !important; }
+.mapa-lienzo.sin-sitio .lugar-sitio { display: none !important; }
+.mapa-lienzo.sin-extranjera .lugar-extranjera { display: none !important; }
+.mapa-lienzo.sin-region .lugar-region { display: none !important; }
+.mapa-lienzo.sin-paraje .lugar-paraje { display: none !important; }
+.mapa-lienzo.sin-region2 .lugar-region2 { display: none !important; }
+
+
+/* mapa visto muy chico: nombres más chicos y sin las ciudades de otros reinos */
+.mapa-lienzo.lejos .lugar-extranjera { display: none; }
+
+/* modo mover (#mover) */
+.mapa-mover { margin-top: .8rem; padding: .8rem 1rem; border: 1px dashed var(--oro, #b08d3c); background: var(--light); }
+.mapa-mover p { margin: 0 0 .5rem; }
+.mapa-mover textarea { width: 100%; box-sizing: border-box; font-family: ui-monospace, Consolas, monospace; font-size: .85rem;
+  background: var(--light); color: var(--dark); border: 1px solid var(--lightgray); padding: .4rem; }
+.mapa-mover-botones { display: flex; gap: .8rem; align-items: center; margin-top: .4rem; flex-wrap: wrap; }
+.mover-copiar { padding: .4rem .9rem; font: inherit; cursor: pointer; border: 1px solid var(--secondary); border-radius: 4px;
+  background: var(--secondary); color: var(--light); }
+.mover-estado { color: var(--gray); font-size: .9rem; }
+.leaflet-marker-draggable { cursor: move; }
+
+/* Las teselas no heredan el estilo de imágenes del sitio (margen y esquinas): corría el dibujo bajo los íconos. */
+.leaflet-container img.leaflet-tile, .leaflet-container img { margin: 0 !important; border-radius: 0 !important;
+  max-width: none !important; box-shadow: none !important; border: 0 !important; }
+
+/* caminos, fronteras y zonas */
+.mapa-trazos { overflow: visible; }
+.mapa-trazos path { vector-effect: non-scaling-stroke; }
+.mapa-trazos .hit { pointer-events: stroke !important; cursor: pointer; }
+.mapa-trazos .trazo-zona { display: none; }
+.mapa-trazos .trazo-zona.activa, .mapa-trazos .trazo-zona.siempre { display: inline; }
+.mapa-trazos .trazo-zona .hit { pointer-events: none !important; }
+.mapa-trazos.editando .trazo-zona { display: inline; }
+.mapa-trazos.editando .trazo-zona .hit { pointer-events: visible !important; }
+.mapa-trazos .trazo:hover .vis { filter: drop-shadow(0 0 2px #faf7ee); }
+
+
+/* ── editor (solo copia local) ── */
+#mapa-reino.editor-activo { display: grid; grid-template-columns: minmax(0, 1fr) 330px; grid-template-rows: auto minmax(0, 1fr); gap: .6rem; }
+#mapa-reino.editor-activo .mapa-barra { grid-column: 1 / -1; margin: 0; }
+#mapa-reino.editor-activo .mapa-lienzo { aspect-ratio: auto; max-height: none; height: 100%; }
+.ed-panel { overflow-y: auto; padding: .2rem .8rem .8rem; border-left: 1px solid var(--lightgray); font-size: .92rem; color: var(--dark); }
+.ed-panel h3 { margin: .2rem 0 .5rem; font-size: 1.1rem; }
+.ed-panel h4 { margin: 1rem 0 .4rem; font-size: .8rem; letter-spacing: .1em; text-transform: uppercase; color: var(--gray); }
+.ed-panel label { display: block; margin: .35rem 0; font-size: .85rem; color: var(--gray); }
+.ed-panel input[type=text], .ed-panel textarea, .ed-panel select, .ed-panel input[type=number] {
+  display: block; width: 100%; box-sizing: border-box; margin-top: .15rem; padding: .3rem .4rem; font: inherit; font-size: .9rem;
+  color: var(--dark); background: var(--light); border: 1px solid var(--lightgray); border-radius: 3px; }
+.ed-panel button { font: inherit; font-size: .85rem; padding: .3rem .55rem; cursor: pointer; border: 1px solid var(--lightgray);
+  border-radius: 3px; background: var(--light); color: var(--dark); }
+.ed-panel button:hover:not(:disabled) { border-color: var(--secondary); }
+.ed-panel button:disabled { opacity: .4; cursor: default; }
+.ed-panel button[aria-pressed="true"], .ed-primario { background: var(--secondary) !important; color: var(--light) !important; border-color: var(--secondary) !important; }
+.ed-peligro { color: #8a2a2a !important; }
+.ed-panel kbd { font-size: .7rem; opacity: .7; }
+.ed-herr { display: flex; gap: .3rem; flex-wrap: wrap; }
+.ed-ayuda { font-size: .8rem; color: var(--gray); line-height: 1.35; margin: .4rem 0; }
+.ed-capas { list-style: none; padding: 0; margin: 0 0 .4rem; }
+.ed-capas li { display: grid; grid-template-columns: auto minmax(0, 1fr) 4.2rem auto auto auto auto; gap: .25rem; align-items: center; padding: .15rem .2rem; border-radius: 3px; }
+.ed-capas li.activa { background: color-mix(in srgb, var(--secondary) 10%, transparent); }
+.ed-capas input[type=text] { margin: 0; padding: .15rem .3rem; }
+.ed-capas button { padding: .1rem .35rem; }
+.ed-fila { display: flex; gap: .5rem; flex-wrap: wrap; align-items: end; }
+.ed-fila label { flex: 1; }
+.ed-panel input[type=color] { display: block; width: 100%; height: 2rem; padding: 0; border: 1px solid var(--lightgray); }
+.ed-guardar { display: flex; gap: .4rem; margin-top: 1.2rem; }
+.ed-estado { font-size: .85rem; margin: .5rem 0 0; color: var(--secondary); }
+#ed-ui * { pointer-events: all !important; vector-effect: non-scaling-stroke; }
+#ed-ui .ed-brazo { stroke: #3d3265; stroke-width: 1; pointer-events: none !important; }
+#ed-ui .ed-manija { fill: #fcfaf6; stroke: #3d3265; stroke-width: 1.5; cursor: grab; }
+#ed-ui .ed-nodo { fill: #fcfaf6; stroke: #b08d3c; stroke-width: 2; cursor: move; }
+#ed-ui .ed-nodo-sel { fill: #b08d3c; stroke: #3d3265; }
+#ed-ui .ed-guia { fill: none; stroke: #3d3265; stroke-width: 1.2; stroke-dasharray: 4 4; pointer-events: none !important; }
+.mapa-trazos .ed-sel .vis { filter: drop-shadow(0 0 3px #b08d3c); }
+.mapa-lienzo[data-herramienta="linea"] .lugar, .mapa-lienzo[data-herramienta="zona"] .lugar { pointer-events: none; }
+.ed-chk { display: flex !important; align-items: center; gap: .3rem; flex: 0 0 auto !important; }
+.ed-lugar { margin: .2rem 0 .4rem; }
+#mapa-reino.editor-activo .lugar .et { cursor: grab; }
+.mapa-lienzo[data-herramienta="lugar"] .lugar { pointer-events: none; }
+.ed-zoom { font-size: .8rem; color: var(--gray); margin: 0 0 .5rem; }
+.ed-pub { font-size: .82rem; margin: .4rem 0 0; padding: .35rem .5rem; border-radius: 3px; background: color-mix(in srgb, var(--secondary) 8%, transparent); }
+.ed-pub-error { color: #8a2a2a; background: #f6e3e3; }
+.ed-favs { display: flex; flex-wrap: wrap; gap: 3px; margin: -.1rem 0 .4rem; }
+.ed-panel .ed-fav { width: 18px; height: 18px; padding: 0; border: 1px solid rgba(38, 32, 64, .35); border-radius: 3px; cursor: pointer; }
+.ed-panel .ed-fav-sel { outline: 2px solid var(--secondary); outline-offset: 1px; }
+.ed-panel .ed-fav-mas { width: 18px; height: 18px; padding: 0; line-height: 1; font-size: .8rem; border-radius: 3px; }
+.mapa-trazos .rotulo { pointer-events: none; }
+.ed-capas select { margin: 0; padding: .1rem; font-size: .78rem; }
+/* el estilo general del sitio corre las casillas 1,4rem a la izquierda (listas de tareas): en el editor, no */
+.ed-panel input[type="checkbox"] { margin-inline-start: 0 !important; margin-inline-end: .35rem; flex: 0 0 auto; }
+/* lo elegido en el editor: recuadro de color */
+#ed-ui .ed-recuadro { fill: none; stroke: #b08d3c; stroke-width: 1.5; stroke-dasharray: 6 4; pointer-events: none !important; }
+.lugar.ed-elegido .pt, .lugar-region.ed-elegido .et, .lugar-region2.ed-elegido .et, .lugar-paraje.ed-elegido .et {
+  outline: 2px dashed #b08d3c; outline-offset: 3px; border-radius: 3px; }
+.lugar.ed-elegido .et { outline: 2px dashed #b08d3c; outline-offset: 2px; border-radius: 3px; }
+
+/* cursor según la herramienta activa del editor */
+#mapa-reino.editor-activo .mapa-lienzo[data-herramienta="seleccionar"] { cursor: default; }
+#mapa-reino.editor-activo .mapa-lienzo[data-herramienta="seleccionar"] .leaflet-grab { cursor: default; }
+#mapa-reino.editor-activo .mapa-lienzo[data-herramienta="seleccionar"] .leaflet-dragging .leaflet-grab { cursor: grabbing; }
+#mapa-reino.editor-activo .mapa-lienzo[data-herramienta="linea"], #mapa-reino.editor-activo .mapa-lienzo[data-herramienta="linea"] * { cursor: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2728%27%20height%3D%2728%27%20viewBox%3D%270%200%2028%2028%27%3E%3Cpath%20d%3D%27M3%2025%20L5%2018%20L19%204%20L24%209%20L10%2023%20Z%27%20fill%3D%27%23fcfaf6%27%20stroke%3D%27%233d3265%27%20stroke-width%3D%271.8%27%20stroke-linejoin%3D%27round%27/%3E%3Cpath%20d%3D%27M16%207%20L21%2012%27%20stroke%3D%27%23b08d3c%27%20stroke-width%3D%272%27/%3E%3Ccircle%20cx%3D%273.5%27%20cy%3D%2724.5%27%20r%3D%271.6%27%20fill%3D%27%233d3265%27/%3E%3C/svg%3E") 3 25, crosshair !important; }
+#mapa-reino.editor-activo .mapa-lienzo[data-herramienta="zona"], #mapa-reino.editor-activo .mapa-lienzo[data-herramienta="zona"] * { cursor: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2728%27%20height%3D%2728%27%20viewBox%3D%270%200%2028%2028%27%3E%3Cpath%20d%3D%27M4%204%20L4%204%27%20stroke%3D%27%233d3265%27/%3E%3Cpath%20d%3D%27M3%203%20L3%209%20M3%203%20L9%203%27%20stroke%3D%27%233d3265%27%20stroke-width%3D%272%27/%3E%3Cpath%20d%3D%27M11%209%20L24%2012%20L21%2024%20L9%2021%20Z%27%20fill%3D%27%23b08d3c%27%20fill-opacity%3D%27.35%27%20stroke%3D%27%233d3265%27%20stroke-width%3D%271.6%27%20stroke-dasharray%3D%273%202%27/%3E%3C/svg%3E") 3 3, crosshair !important; }
+#mapa-reino.editor-activo .mapa-lienzo[data-herramienta="lugar"], #mapa-reino.editor-activo .mapa-lienzo[data-herramienta="lugar"] * { cursor: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2728%27%20height%3D%2728%27%20viewBox%3D%270%200%2028%2028%27%3E%3Cpath%20d%3D%27M14%2026%20C8%2018%205%2014%205%2010%20A9%209%200%200%201%2023%2010%20C23%2014%2020%2018%2014%2026%20Z%27%20fill%3D%27%23fcfaf6%27%20stroke%3D%27%233d3265%27%20stroke-width%3D%271.8%27/%3E%3Cpath%20d%3D%27M14%206%20V14%20M10%2010%20H18%27%20stroke%3D%27%23b08d3c%27%20stroke-width%3D%272.4%27%20stroke-linecap%3D%27round%27/%3E%3C/svg%3E") 14 26, copy !important; }
+#mapa-reino.editor-activo .mapa-lienzo[data-herramienta="unir"], #mapa-reino.editor-activo .mapa-lienzo[data-herramienta="unir"] * { cursor: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2728%27%20height%3D%2728%27%20viewBox%3D%270%200%2028%2028%27%3E%3Ccircle%20cx%3D%275%27%20cy%3D%275%27%20r%3D%273.2%27%20fill%3D%27%233d3265%27/%3E%3Ccircle%20cx%3D%2723%27%20cy%3D%2723%27%20r%3D%273.2%27%20fill%3D%27%233d3265%27/%3E%3Cpath%20d%3D%27M7%207%20C18%204%2010%2024%2021%2021%27%20fill%3D%27none%27%20stroke%3D%27%23b08d3c%27%20stroke-width%3D%272.2%27%20stroke-linecap%3D%27round%27/%3E%3C/svg%3E") 5 5, crosshair !important; }
+#mapa-reino.editor-activo .mapa-lienzo[data-herramienta="unir"] .lugar, #mapa-reino.editor-activo .mapa-lienzo[data-herramienta="unir"] .lugar * { cursor: pointer !important; }
+#mapa-reino.editor-activo .mapa-lienzo.ed-mano, #mapa-reino.editor-activo .mapa-lienzo.ed-mano * { cursor: grab !important; }
+#mapa-reino.editor-activo .leaflet-control, #mapa-reino.editor-activo .leaflet-control * { cursor: pointer !important; }
+/* con «ancho completo» no hay barra derecha: las referencias van dentro del mapa */
+html.cronica-ancha .mapa-ref-control { display: block !important; }
+.mapa-trazos .contorno { pointer-events: none; }
+/* líneas ocultas (ríos): en el sitio solo el texto; en el editor, tenues y punteadas para poder elegirlas */
+.mapa-trazos:not(.editando) .trazo.oculta .vis, .mapa-trazos:not(.editando) .trazo.oculta .contorno { display: none; }
+.mapa-trazos.editando .trazo.oculta .vis { stroke: #2f6fd0 !important; stroke-opacity: .85; stroke-dasharray: 7 4; stroke-width: 2.5px; }
+#ed-ui .ed-mano-guia { fill: none; stroke: #2f6fd0; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; pointer-events: none !important; }
+#mapa-reino.editor-activo .mapa-lienzo[data-herramienta="mano"], #mapa-reino.editor-activo .mapa-lienzo[data-herramienta="mano"] * { cursor: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2728%27%20height%3D%2728%27%20viewBox%3D%270%200%2028%2028%27%3E%3Cpath%20d%3D%27M3%2025%20L4%2019%20L18%205%20L23%2010%20L9%2024%20Z%27%20fill%3D%27%23d9b56c%27%20stroke%3D%27%233d3265%27%20stroke-width%3D%271.6%27%20stroke-linejoin%3D%27round%27/%3E%3Cpath%20d%3D%27M3%2025%20L4%2019%20L9%2024%20Z%27%20fill%3D%27%233d3265%27/%3E%3Cpath%20d%3D%27M14%2026%20C17%2022%2021%2027%2025%2023%27%20fill%3D%27none%27%20stroke%3D%27%232f6fd0%27%20stroke-width%3D%271.6%27%20stroke-linecap%3D%27round%27/%3E%3C/svg%3E") 3 25, crosshair !important; }
+.mapa-lienzo[data-herramienta="mano"] .lugar { pointer-events: none; }
+.ed-aviso { font-size: .82rem; margin: .3rem 0; padding: .35rem .5rem; border-radius: 3px; background: #f6ecd6; color: #6b2a3a; }
+
+/* ficha del lugar: tarjeta fija en la esquina del mapa */
+.mapa-ficha { position: relative; width: 280px; max-width: calc(100vw - 4rem); margin: 0 10px 10px 0 !important;
+  padding: .7rem .9rem .75rem; background: #fcfaf6; border: 1px solid #b08d3c; border-radius: 4px;
+  box-shadow: 0 2px 10px rgba(38, 32, 64, .18); color: #262040; font-family: var(--bodyFont), Georgia, serif; }
+.mapa-ficha b { display: block; padding-right: 1.4rem; font-family: var(--headerFont), Georgia, serif; font-size: 1.15rem; color: #3d3265; line-height: 1.2; }
+.mapa-ficha small { display: block; color: #8a6a1f; font-style: italic; margin: .1rem 0 .35rem; }
+.mapa-ficha p { margin: 0 0 .45rem; font-size: .92rem; line-height: 1.38; color: #262040; /* fondo crema fijo: no hereda el color del tema oscuro */
+  display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.mapa-ficha a { color: #3d3265; font-weight: 600; font-size: .92rem; }
+.mapa-ficha-cerrar { position: absolute; top: .35rem; right: .45rem; width: 1.5rem; height: 1.5rem; padding: 0; border: 0;
+  background: none; color: #5d5574; font-size: 1.2rem; line-height: 1; cursor: pointer; }
+.mapa-ficha-cerrar:hover { color: #3d3265; }
+/* lugar elegido en el mapa */
+.lugar.mapa-elegido .pt { filter: drop-shadow(0 0 4px #b08d3c) drop-shadow(0 0 2px #b08d3c); }
+.lugar.mapa-elegido .et { text-decoration: underline; text-decoration-color: #b08d3c; text-underline-offset: 3px; }
+@media (max-width: 640px) {
+  .leaflet-bottom.leaflet-right { left: 0; }
+  .mapa-ficha { width: auto; max-width: none; margin: 0 6px 6px !important; }
+  .mapa-ficha p { -webkit-line-clamp: 2; }
+}
+
+/* ===== fondo a pluma (mapa_pluma.py, 2026-12-21) ===== */
+/* color por clase de accidente: agua, bosque, pantano, montaña */
+.mapa-lienzo .lugar[title="Dragonmere"] .et,.mapa-lienzo .lugar[title="Wyvernwater"] .et,.mapa-lienzo .lugar[title="Lago Redwater"] .et,.mapa-lienzo .lugar[title="Plungepool"] .et,.mapa-lienzo .lugar[title="The Neck"] .et,.mapa-lienzo .lugar[title="The Warm Waterfall"] .et,.mapa-lienzo .lugar[title="Falls of Tumbling Stars"] .et{color:#22386f !important}
+.mapa-lienzo .lugar[title="King's Forest"] .et,.mapa-lienzo .lugar[title="Hullack Forest"] .et,.mapa-lienzo .lugar[title="Hermit's Wood"] .et,.mapa-lienzo .lugar[title="The Redwoods"] .et,.mapa-lienzo .lugar[title="Orlath Woods"] .et,.mapa-lienzo .lugar[title="Stonewoods"] .et,.mapa-lienzo .lugar[title="The Reaching Woods"] .et,.mapa-lienzo .lugar[title="Semberholme"] .et{color:#34501f !important}
+.mapa-lienzo .lugar[title="Farsea Marshes"] .et,.mapa-lienzo .lugar[title="Vast Swamp"] .et,.mapa-lienzo .lugar[title="Moander's Footstep"] .et,.mapa-lienzo .lugar[title="Fens of Tun"] .et,.mapa-lienzo .lugar[title="Gritstone Moorland"] .et,.mapa-lienzo .lugar[title="High Moors"] .et{color:#2b5650 !important}
+.mapa-lienzo .lugar[title="Mount Rausrawna"] .et,.mapa-lienzo .lugar[title="Twin Peaks of Urlspur"] .et{color:#5f1f28 !important}
+/* celular, mapa entero: letras e íconos menores */
+#mapa-reino .mapa-lienzo.lejos .lugar-region .et{font-size:9.5px !important;letter-spacing:.06em}
+#mapa-reino .mapa-lienzo.lejos .lugar-capital .et,#mapa-reino .mapa-lienzo.lejos .lugar-ciudad .et,#mapa-reino .mapa-lienzo.lejos .lugar-arrasada .et{font-size:11px !important}
+#mapa-reino .mapa-lienzo.lejos .lugar .pt{transform:scale(.55)}
+#mapa-reino .mapa-lienzo.lejos .lugar[title="Marsember"] .et{transform:translate(-4px,-50%) !important}
+#mapa-reino .mapa-lienzo.lejos .lugar[title="Dragonmere"] .et{transform:translate(-30%,60%) !important}
+/* grilla hexagonal de viaje (viaje.js) */
+.mapa-hex path{fill:none;vector-effect:non-scaling-stroke}
+.mapa-hex .hex-halo{stroke:#fcfaf6;stroke-width:2.6;stroke-opacity:.45}
+.mapa-hex .hex-linea{stroke:#3d3265;stroke-width:1;stroke-opacity:.5}
+.mapa-viaje{background:#fcfaf6;color:#262040;border:1px solid #b08d3c;border-radius:4px;padding:.4rem .6rem;font:15px/1.3 "EB Garamond",Georgia,serif;max-width:min(23rem,calc(100vw - 5rem));max-height:62vh;overflow:auto}
+.mapa-viaje summary{cursor:pointer;font-weight:600}
+.mapa-viaje .hex-ic{display:inline-block;width:.8em;height:.92em;margin:0 .4em -.08em 0;background:#3d3265;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+.mapa-viaje p{margin:.3rem 0}
+.mapa-viaje .nota{font-size:.88em;color:#5d5574}
+.mapa-viaje table{border-collapse:collapse;width:100%;margin:.2rem 0;display:table;font-size:.93em}
+.mapa-viaje caption{text-align:left;color:#5d5574;font-style:italic}
+.mapa-viaje th,.mapa-viaje td{padding:.12rem .35rem;border:0;border-bottom:1px solid #e3dccb;text-align:right;font-weight:400;vertical-align:bottom;background:none}
+.mapa-viaje th[scope=row]{text-align:left}
+.mapa-viaje th[scope=col]{color:#5d5574;font-size:.88em;line-height:1.1}
+.mapa-viaje td{white-space:nowrap}
+.mapa-viaje .mapa-boton{margin:.3rem 0 .1rem;padding:.25rem .6rem;font-size:.95em}
+.mapa-boton.mapa-grilla[aria-pressed=true]{background:#3d3265;color:#fcfaf6}
+.mapa-lienzo.midiendo{cursor:crosshair}
+.mapa-lienzo.midiendo .mapa-trazos *,.mapa-lienzo.midiendo .lugar,.mapa-lienzo.midiendo .lugar *{pointer-events:none!important}
+.mapa-lienzo.midiendo .mapa-ficha{display:none}
+.mapa-viaje [hidden]{display:none}
+.mapa-viaje .viaje-medidor .mapa-boton{margin-right:.3rem}
+.mapa-viaje [data-a=terminar]{background:#3d3265;color:#fcfaf6}
+.mapa-viaje ol{list-style:none;counter-reset:p;margin:.4rem 0;padding:0;max-height:8.2rem;overflow:auto}
+.mapa-viaje li{display:flex;justify-content:space-between;gap:1rem;padding:.1rem .2rem;border-bottom:1px solid #e3dccb;counter-increment:p}
+.mapa-viaje li span:first-child::before{content:counter(p) ". ";color:#8a1f2d;font-weight:600}
+.mapa-viaje li span+span{white-space:nowrap}
+.viaje-punto{background:#8a1f2d;color:#fcfaf6;border:2px solid #fcfaf6;border-radius:50%;box-shadow:0 0 0 1px #8a1f2d;font:600 11px/14px "EB Garamond",Georgia,serif;text-align:center;pointer-events:none}
+.viaje-punto.en-lugar{box-shadow:0 0 0 2px #8a1f2d}
+.mapa-lienzo .lugar.viaje-iman{outline:2px solid #8a1f2d;outline-offset:3px;border-radius:50%}
+.mapa-lienzo.midiendo .lugar.viaje-iman .et{color:#8a1f2d!important}
+.mapa-viaje .viaje-tabla{max-height:38vh;overflow:auto}
+.mapa-viaje th.grupo{text-align:left;font-weight:600;color:#8a1f2d;padding-top:.45rem}
+.mapa-viaje .nt td{text-align:left;white-space:normal;font-size:.86em;color:#5d5574;padding-top:0}
+.mapa-viaje tr:has(+ .nt)>*{border-bottom:0}
+.mapa-viaje select{width:100%;font:inherit;color:#262040;background:#fff;border:1px solid #b08d3c;border-radius:4px;padding:.25rem .4rem}
+.mapa-viaje .origen{font-size:.88em;color:#5d5574}
+@media(max-width:600px){.mapa-viaje select{font-size:16px}.mapa-viaje .viaje-tabla{max-height:32vh}.mapa-viaje{font-size:14px;padding:.3rem .5rem;max-width:calc(100vw - 6rem)}.mapa-viaje .nota{display:none}.mapa-viaje details .nota{display:block}.mapa-viaje ol{max-height:3.9rem}}
+
+/* uniones entre teselas (2026-12-21): con zoom libre, Leaflet ubica las teselas en fracciones de píxel y el navegador deja
+   líneas finas entre ellas; cada tesela pisa 1 px a la vecina y desaparecen
+   (Leaflet 1.9 mezcla las teselas con plus-lighter, que suma los colores donde se tocan: con el solapamiento haría líneas
+   blancas; con mezcla normal, la vecina tapa la unión) */
+.mapa-lienzo img.leaflet-tile { width: 257px !important; height: 257px !important; mix-blend-mode: normal !important; }
+
+/* viaje.css (medidor, clima, puentes): copiado de fuente/viaje.css */
+/* grilla hexagonal de viaje (viaje.js) */
+.mapa-hex path{fill:none;vector-effect:non-scaling-stroke}
+.mapa-hex .hex-halo{stroke:#fcfaf6;stroke-width:2.6;stroke-opacity:.45}
+.mapa-hex .hex-linea{stroke:#3d3265;stroke-width:1;stroke-opacity:.5}
+.mapa-viaje{background:#fcfaf6;color:#262040;border:1px solid #b08d3c;border-radius:4px;padding:.4rem .6rem;font:15px/1.3 "EB Garamond",Georgia,serif;max-width:min(23rem,calc(100vw - 5rem));max-height:62vh;overflow:auto}
+.mapa-viaje summary{cursor:pointer;font-weight:600}
+.mapa-viaje .hex-ic{display:inline-block;width:.8em;height:.92em;margin:0 .4em -.08em 0;background:#3d3265;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+.mapa-viaje p{margin:.3rem 0}
+.mapa-viaje .nota{font-size:.88em;color:#5d5574}
+.mapa-viaje table{border-collapse:collapse;width:100%;margin:.2rem 0;display:table;font-size:.93em}
+.mapa-viaje caption{text-align:left;color:#5d5574;font-style:italic}
+.mapa-viaje th,.mapa-viaje td{padding:.12rem .35rem;border:0;border-bottom:1px solid #e3dccb;text-align:right;font-weight:400;vertical-align:bottom;background:none}
+.mapa-viaje th[scope=row]{text-align:left}
+.mapa-viaje th[scope=col]{color:#5d5574;font-size:.88em;line-height:1.1}
+.mapa-viaje td{white-space:nowrap}
+.mapa-viaje .mapa-boton{margin:.3rem 0 .1rem;padding:.25rem .6rem;font-size:.95em}
+.mapa-boton.mapa-grilla[aria-pressed=true]{background:#3d3265;color:#fcfaf6}
+.mapa-lienzo.midiendo{cursor:crosshair}
+.mapa-lienzo.midiendo .mapa-trazos *,.mapa-lienzo.midiendo .lugar,.mapa-lienzo.midiendo .lugar *{pointer-events:none!important}
+.mapa-lienzo.midiendo .mapa-ficha{display:none}
+.mapa-viaje [hidden]{display:none}
+.mapa-viaje .viaje-medidor .mapa-boton{margin-right:.3rem}
+.mapa-viaje [data-a=terminar]{background:#3d3265;color:#fcfaf6}
+.mapa-viaje ol{list-style:none;counter-reset:p;margin:.4rem 0;padding:0;max-height:8.2rem;overflow:auto}
+.mapa-viaje li{display:flex;justify-content:space-between;gap:1rem;padding:.1rem .2rem;border-bottom:1px solid #e3dccb;counter-increment:p}
+.mapa-viaje li span:first-child::before{content:counter(p) ". ";color:#8a1f2d;font-weight:600}
+.mapa-viaje li span+span{white-space:nowrap}
+.viaje-punto{background:#8a1f2d;color:#fcfaf6;border:2px solid #fcfaf6;border-radius:50%;box-shadow:0 0 0 1px #8a1f2d;font:600 11px/14px "EB Garamond",Georgia,serif;text-align:center;pointer-events:none}
+.viaje-punto.en-lugar{box-shadow:0 0 0 2px #8a1f2d}
+.mapa-lienzo .lugar.viaje-iman{outline:2px solid #8a1f2d;outline-offset:3px;border-radius:50%}
+.mapa-lienzo.midiendo .lugar.viaje-iman .et{color:#8a1f2d!important}
+.mapa-viaje .viaje-tabla{max-height:38vh;overflow:auto}
+.mapa-viaje th.grupo{text-align:left;font-weight:600;color:#8a1f2d;padding-top:.45rem}
+.mapa-viaje .nt td{text-align:left;white-space:normal;font-size:.86em;color:#5d5574;padding-top:0}
+.mapa-viaje tr:has(+ .nt)>*{border-bottom:0}
+.mapa-viaje select{width:100%;font:inherit;color:#262040;background:#fff;border:1px solid #b08d3c;border-radius:4px;padding:.25rem .4rem}
+.mapa-viaje .origen{font-size:.88em;color:#5d5574}
+@media(max-width:600px){.mapa-viaje select{font-size:16px}.mapa-viaje .viaje-tabla{max-height:32vh}.mapa-viaje{font-size:14px;padding:.3rem .5rem;max-width:calc(100vw - 6rem)}.mapa-viaje .nota{display:none}.mapa-viaje details .nota{display:block}.mapa-viaje ol{max-height:3.9rem}}
+.mapa-viaje .viaje-campo{display:flex;gap:.4em;align-items:center;margin:.35em 0;font-size:.92em;cursor:pointer}
+.mapa-viaje .viaje-campo input{margin:0;accent-color:#8a1f2d}
+.mapa-viaje .terreno{margin:.2em 0;font-size:.9em}
+.mapa-viaje .terreno.aviso{color:#8a1f2d}
+.mapa-viaje .sin-camino{font-size:.85em;color:#8a1f2d}
+.mapa-viaje .total .recto{font-weight:400;font-size:.88em;color:#5d5574}
+.mapa-viaje .viaje-quitar{border:1px solid #b9ad94;background:#fcfaf6;color:#8a1f2d;border-radius:3px;width:1.35em;height:1.35em;line-height:1;padding:0;margin-right:.35em;font-size:.9em;cursor:pointer;vertical-align:middle}
+.mapa-viaje .viaje-quitar:hover,.mapa-viaje .viaje-quitar:focus-visible{background:#8a1f2d;color:#fcfaf6}
+.mapa-viaje .viaje-forzada{display:flex;gap:.5em;align-items:center;flex-wrap:wrap}
+.mapa-viaje .viaje-forzada select{font:inherit;font-size:.88em;padding:0 .2em}
+.mapa-viaje .viaje-pruebas{margin:.3em 0;padding-left:1.1em;font-size:.86em;line-height:1.35}
+.mapa-viaje .viaje-pruebas li{margin:.2em 0}
+.mapa-viaje td.sep{border-top:1px solid #d9d2c2;padding:0;height:.3em}
+.mapa-viaje .viaje-res .viaje-pruebas li{display:list-item;border:0;padding:0;counter-increment:none}
+.mapa-viaje .viaje-reglas{margin-top:.4em;border-top:1px solid #e3dccb;padding-top:.3em}
+.mapa-viaje .viaje-reglas>summary{cursor:pointer;font-size:.9em;color:#3d3265}
+.mapa-viaje .viaje-reglas .cuantas{color:#8a1f2d}
+.viaje-regla{position:relative;height:2.1em;min-width:9em;margin-bottom:.4em !important;padding:0 .9em 0 .35em;pointer-events:none;font:600 11px/1 "EB Garamond",Georgia,serif;color:#262040}
+.viaje-regla .regla-barra{position:absolute;left:.35em;bottom:.35em;height:5px;display:flex;border:1px solid #262040;background:#fcfaf6;box-shadow:0 0 0 2px rgba(252,250,246,.85)}
+.viaje-regla .regla-barra i{flex:1}
+.viaje-regla .regla-barra i:first-child{background:#262040}
+.viaje-regla span{position:absolute;bottom:1.05em;left:.35em;transform:translateX(-50%);white-space:nowrap;text-shadow:0 0 3px #fcfaf6,0 0 3px #fcfaf6,0 0 2px #fcfaf6}
+.viaje-regla span+span{margin-left:.35em}
+.mapa-viaje .hex-medidas{font-size:.86em;color:#5d5574;margin-top:.2em}
+.mapa-viaje .viaje-forzada input[type=number]{width:3.2em;font:inherit;font-size:.88em;padding:0 .2em}
+.mapa-viaje .viaje-ic{letter-spacing:.08em;color:#3a3358}
+.mapa-viaje .viaje-llega{font-size:.86em;color:#5d5574}
+.mapa-viaje .viaje-dias summary{cursor:pointer;font-size:.9em;color:#3a3358;margin-top:.3em}
+.mapa-viaje .viaje-dias-lista{max-height:11em;overflow:auto;margin:.3em 0;padding-left:0;list-style:none;font-size:.84em}
+.mapa-viaje .viaje-dias-lista li{display:block;padding:.15em 0;border-bottom:1px dotted #d8d2c4;counter-increment:none}
+.mapa-viaje .viaje-dias-lista li::before{content:none}
+.mapa-viaje .viaje-dias-lista .tramo{color:#7a7290}
+.mapa-viaje .viaje-dias-lista .aviso{color:#8a1f2d}
+.mapa-ficha .mapa-ficha-clima{display:block;margin:.1rem 0 .5rem;padding:.3rem .5rem;border-left:2px solid #8a1f2d;background:rgba(138,31,45,.05);font-size:.9rem;line-height:1.35;color:#262040}
+.mapa-ficha .mapa-ficha-clima b{display:inline;padding:0;font:inherit;font-weight:700;color:inherit}
+.mapa-ficha .mapa-ficha-clima>span{display:block}
+.mapa-ficha .mapa-ficha-clima .titulo{font-size:.8rem;color:#5d5574}
+.mapa-ficha .mapa-ficha-clima .efecto{font-size:.82rem;color:#8a1f2d}
+.mapa-ficha .mapa-ficha-clima .viaje-ic{display:inline}
+.mapa-viaje .tramo-ic{display:block;text-align:right;font-size:.86em;letter-spacing:0;white-space:normal}
+.mapa-viaje .tramo-ic sub{font-size:.7em;margin-left:.05em}
+.viaje-cruce{display:flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:#fcfaf6;border:1.5px solid #3d3265;color:#3d3265;font:700 13px/1 Georgia,serif;box-shadow:0 0 0 2px rgba(252,250,246,.8);cursor:pointer}
+.viaje-cruce.vado{border-style:dashed}
+.mapa-lienzo.midiendo .viaje-cruce{pointer-events:none}
+.viaje-cruce-pop b{display:block;font-family:var(--headerFont),Georgia,serif;font-size:1.05rem;color:#3d3265}
+.viaje-cruce-pop small{display:block;color:#8a6a1f;font-style:italic;margin:.1rem 0 .3rem}
+.viaje-cruce-pop p{margin:0;font-size:.9rem;line-height:1.35;color:#262040}
