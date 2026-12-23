@@ -3,7 +3,7 @@
 :root[data-ruta=codice] .vista{background:none!important;box-shadow:none!important;max-width:none!important;margin-top:0!important}
 :root[data-ruta=codice] .pie{display:none}
 .libro{position:relative;width:min(1240px,100% - 96px);flex:none;height:clamp(480px,calc(100svh - 65px - 118px),860px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr);perspective:2400px;filter:drop-shadow(0 26px 40px rgb(20 10 30/.45))}
-.libro::before{content:"";position:absolute;inset:-9px -11px;border-radius:12px;background:linear-gradient(90deg,#3b2466,#57378f 48%,#2a1848 50%,#57378f 52%,#3b2466);border:2px solid #b08d3c;z-index:-1}
+.libro::before{content:"";position:absolute;inset:-9px -11px;border-radius:12px;background:linear-gradient(90deg,var(--tapa2),var(--tapa3) 48%,var(--tapa1) 50%,var(--tapa3) 52%,var(--tapa2));border:2px solid #b08d3c;z-index:-1}
 .pag{position:relative;min-height:0;overflow:hidden;background:radial-gradient(130% 90% at 50% 40%,var(--hoja),var(--hoja2));padding:30px 40px 22px;display:flex;flex-direction:column}
 .pag.izq{border-radius:5px 0 0 5px;box-shadow:inset -46px 0 46px -34px rgb(40 20 10/.42)}
 .pag.der{border-radius:0 5px 5px 0;box-shadow:inset 46px 0 46px -34px rgb(40 20 10/.42)}
@@ -42,11 +42,11 @@
 .btn.p{background:linear-gradient(180deg,light-dark(#3d2a63,#4a3375),light-dark(#2a1c46,#2c1f48));color:#f4e7c6;border-color:var(--oro)}
 /* señaladores: a la derecha lo que falta, a la izquierda lo ya pasado */
 .senal{position:absolute;inset:0;z-index:-2;pointer-events:none}
-.senal button{pointer-events:auto;position:absolute;top:calc(3% + var(--i)*10.6%);height:9.4%;min-height:44px;width:62px;border:1px solid #b08d3c;border-radius:0 9px 9px 0;left:calc(100% + 2px);padding:0 6px 0 14px;background:linear-gradient(90deg,#2a1848,var(--tono));color:#f6e8c4;font:600 19px/1 var(--font-display);cursor:pointer;transition:width .25s,filter .25s}
-.senal button.pas{left:auto;right:calc(100% + 2px);border-radius:9px 0 0 9px;padding:0 14px 0 6px;background:linear-gradient(270deg,#2a1848,var(--tono))}
+.senal button{pointer-events:auto;position:absolute;top:calc(3% + var(--i)*10.6%);height:9.4%;min-height:44px;width:62px;border:1px solid #b08d3c;border-radius:0 9px 9px 0;left:calc(100% + 2px);padding:0 6px 0 14px;background:linear-gradient(90deg,var(--tapa1),var(--tono));color:#f6e8c4;font:600 19px/1 var(--font-display);cursor:pointer;transition:width .25s,filter .25s}
+.senal button.pas{left:auto;right:calc(100% + 2px);border-radius:9px 0 0 9px;padding:0 14px 0 6px;background:linear-gradient(270deg,var(--tapa1),var(--tono))}
 .senal button[aria-current=true]{width:70px;filter:brightness(1.35)}
 .senal button:hover,.senal button:focus-visible{filter:brightness(1.3);z-index:3}
-.senal button span{position:absolute;top:50%;right:calc(100% + 14px);translate:0 -50%;padding:7px 13px;border-radius:8px;background:#2a1848;border:1px solid #b08d3c;font:600 16px "Cormorant SC",serif;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .2s}
+.senal button span{position:absolute;top:50%;right:calc(100% + 14px);translate:0 -50%;padding:7px 13px;border-radius:8px;background:var(--tapa1);border:1px solid #b08d3c;font:600 16px "Cormorant SC",serif;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .2s}
 .senal button.pas span{right:auto;left:calc(100% + 14px)}
 .senal:has(button:hover,button:focus-visible){z-index:4}
 .senal button:hover span,.senal button:focus-visible span{opacity:1}
@@ -72,7 +72,7 @@
  .libro{overflow:visible;clip-path:inset(-70px -8px -8px)}
  .reng button{min-height:42px}
  .senal{inset:-54px 0 auto;height:46px;display:flex;gap:6px;overflow-x:auto;pointer-events:auto;z-index:1;scrollbar-width:none}
- .senal button,.senal button.pas{position:static;flex:none;width:auto;height:44px;padding:0 13px;border-radius:9px 9px 0 0;display:flex;align-items:center;gap:7px;font-size:15px;background:linear-gradient(0deg,#2a1848,var(--tono))}
+ .senal button,.senal button.pas{position:static;flex:none;width:auto;height:44px;padding:0 13px;border-radius:9px 9px 0 0;display:flex;align-items:center;gap:7px;font-size:15px;background:linear-gradient(0deg,var(--tapa1),var(--tono))}
  .senal button[aria-current=true]{width:auto}
  .senal button span,.senal button.pas span{position:static;translate:none;opacity:1;padding:0;border:0;background:none}
  .pag::before{background-size:64px auto,64px auto!important;inset:6px}
