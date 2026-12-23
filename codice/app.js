@@ -115,7 +115,8 @@ const LACRE = `<i class="lacre" aria-hidden="true"></i>`
 // mapa recortado alrededor de un lugar
 function recorte(u, w = 1400, h = 700) {
   const p = C.place(u); if (!p) return ''
-  return C.mapSVG({ cls: 'mini-svg', focus: u }).replace(/viewBox="[^"]+"/, `viewBox="${p.x - w / 2} ${p.y - h / 2} ${w} ${h}"`).replace('preserveAspectRatio="xMidYMid meet"', 'preserveAspectRatio="xMidYMid slice"').replace(/tabindex="0"/g, 'tabindex="-1"')
+  const W = C.D.world, tope = (c, m, max) => Math.max(0, Math.min(c - m / 2, max - m)) // sin pasar del borde del mapa
+  return C.mapSVG({ cls: 'mini-svg', focus: u }).replace(/viewBox="[^"]+"/, `viewBox="${tope(p.x, w, W.w)} ${tope(p.y, h, W.h)} ${w} ${h}"`).replace('preserveAspectRatio="xMidYMid meet"', 'preserveAspectRatio="xMidYMid slice"').replace(/tabindex="0"/g, 'tabindex="-1"')
 }
 const catNombre = (c) => lang === 'en' ? CAT_EN[c.u] : c.t
 const SUB_EN = { ciudades: 'Cities', castillos: 'Castles', pueblos: 'Towns', establecimientos: 'Establishments', 'posadas-y-tabernas': 'Inns and taverns', 'casas-mayores': 'Major houses', regiones: 'Regions', rutas: 'Roads' }
