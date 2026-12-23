@@ -82,20 +82,11 @@ function aplicarTema() {
 }
 aplicarTema()
 setInterval(aplicarTema, 60000)
-// ---------- paletas a prueba
-const PALETAS = [['terracota', 'Marfil y terracota', 'Ivory and terracotta', ['#f5f3ec', '#262522', '#b4532f']], ['purpura', 'Marfil y púrpura', 'Ivory and purple', ['#f6f5f2', '#232126', '#59308a']], ['vino', 'Tinta y vino', 'Ink and wine', ['#f4f2ee', '#1f2f47', '#7d2236']], ['original', 'Pergamino y violeta (la anterior)', 'Parchment and violet (previous)', ['#efe5d1', '#563a8c', '#b08d3c']]]
-{
-  const act = () => document.documentElement.dataset.paleta || 'original', en = () => document.documentElement.lang === 'en'
-  const caja = document.createElement('div'); caja.className = 'sel-pal'; caja.id = 'selPal'; caja.popover = 'auto'; document.body.append(caja)
-  $('#bTema').insertAdjacentHTML('beforebegin', '<button class="btn" id="bPal" popovertarget="selPal"><span aria-hidden="true"></span></button>')
-  const pinta = () => {
-    const b = $('#bPal'); b.title = en() ? 'Colour palette' : 'Paleta de colores'; b.setAttribute('aria-label', b.title)
-    b.firstChild.innerHTML = PALETAS.find((p) => p[0] === act())[3].map((c) => `<i style="background:${c}"></i>`).join('')
-    caja.innerHTML = `<b>${en() ? 'Try a palette' : 'Probá una paleta'}</b>` + PALETAS.map((p) => `<button data-p="${p[0]}" aria-pressed="${p[0] === act()}"><i>${p[3].map((c) => `<span style="background:${c}"></span>`).join('')}</i>${p[en() ? 2 : 1]}</button>`).join('')
-  }
-  caja.addEventListener('beforetoggle', pinta); pinta()
-  caja.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; store.set('paleta', b.dataset.p); circulo(b, () => { if (b.dataset.p === 'original') delete document.documentElement.dataset.paleta; else document.documentElement.dataset.paleta = b.dataset.p; pinta(); aplicarTema() }) })
-}
+// ---------- ancho de la parte central (el botón solo se ve en monitores grandes: ancho.css)
+$('#bTema').insertAdjacentHTML('beforebegin', '<button class="btn mini-btn" id="bAncho"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5v14M21 5v14M7 12h10M9.5 9.5 7 12l2.5 2.5M14.5 9.5 17 12l-2.5 2.5"/></svg></button>')
+function pintarAncho() { const b = $('#bAncho'), si = document.documentElement.dataset.ancho === 'todo'; b.title = document.documentElement.lang === 'en' ? 'Use the full width' : 'Usar todo el ancho'; b.setAttribute('aria-label', b.title); b.setAttribute('aria-pressed', si) }
+pintarAncho()
+$('#bAncho').addEventListener('click', () => { const d = document.documentElement, si = d.dataset.ancho !== 'todo'; if (si) d.dataset.ancho = 'todo'; else delete d.dataset.ancho; store.set('ancho', si ? 'todo' : ''); pintarAncho(); dispatchEvent(new Event('resize')) })
 $('#bTema').addEventListener('click', () => { tema = { auto: 'claro', claro: 'oscuro', oscuro: 'auto' }[tema]; store.set('tema', tema); circulo($('#bTema'), aplicarTema) })
 function circulo(b, fn) { const r = b.getBoundingClientRect(), s = document.documentElement.style; s.setProperty('--cx', r.left + r.width / 2 + 'px'); s.setProperty('--cy', r.top + r.height / 2 + 'px'); C.transition(fn, 'tema') }
 
