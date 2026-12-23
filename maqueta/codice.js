@@ -37,7 +37,7 @@ window.CODICE = (() => {
     const p = pags[k]; let h
     if (p.t === 'tapa') h = `<div class="portadilla"><img src="img/blason/escudo-chico.webp" alt="" width="320" height="373"><h2>${esc(L.tit)}</h2>${O.orla}<p>${esc(L.sub)}</p></div>`
     else if (p.t === 'cap') h = `<div class="portadilla"><div class="rn">${ROM[p.c]}</div><h2>${esc(caps[p.c].t)}</h2>${O.orla}<p>${esc(L.d[p.c])}</p><p>${esc(L.art(caps[p.c].n))}</p></div>`
-    else h = `<ul class="reng">${p.r.map((x, i) => x.h ? `<li><h3>${esc(x.h)}</h3></li>` : `<li><button data-e="${i}" aria-current="${!!sel && sel.a[1] === x.a[1]}">${esc(x.a[0])}<small></small></button></li>`).join('')}</ul>`
+    else h = `<ul class="reng">${p.r.map((x, i) => x.h ? `<li><h2>${esc(x.h)}</h2></li>` : `<li><button data-e="${i}" aria-current="${!!sel && sel.a[1] === x.a[1]}">${esc(x.a[0])}<small></small></button></li>`).join('')}</ul>`
     return (p.t === 'lista' ? cab(k) : '') + h + `<div class="num-pag">${k * 2 + 1}</div>`
   }
   function der(k, s = sel) {
@@ -58,9 +58,10 @@ window.CODICE = (() => {
     $('#hoj').value = n; $('#fol').innerHTML = `<span class="lg">${L.folio} </span>${n * 2 + 1} ${L.de} ${pags.length * 2}`
     $('[data-ant]').disabled = n === 0; $('[data-sig]').disabled = n === pags.length - 1
     try { localStorage.setItem('codice-' + O.lang, n) } catch {}
+    if (document.documentElement.dataset.ruta === 'codice' || /^#codice/.test(location.hash)) C.estado('#codice-' + (n * 2 + 1)) // la página abierta se puede compartir
   }
   function poner() { $('.pag.izq').innerHTML = izq(n); $('.pag.der').innerHTML = der(n) }
-  function ir(k, sinVuelo, sec) {
+  function ir(k, sinVuelo, sec, quieta) {
     k = Math.max(0, Math.min(pags.length - 1, k)); if (k === n) return
     if (vuela) { vuela.cancel(); fin() }
     const ade = k > n, viejaI = $('.pag.izq').innerHTML, viejaD = $('.pag.der').innerHTML
@@ -72,6 +73,7 @@ window.CODICE = (() => {
     $('.libro').append(v)
     vuela = v.animate([{ transform: 'rotateY(0deg)' }, { transform: `rotateY(${ade ? -180 : 180}deg)` }], { duration: 720, easing: 'cubic-bezier(.45,.05,.3,1)', fill: 'forwards' })
     vuela.onfinish = fin
+    if (quieta) { vuela.pause(); vuela.effect.updateTiming({ easing: 'linear' }); return }
     setTimeout(() => { if (v.isConnected) fin() }, 1100) // si la pestaña está oculta la animación no avanza
   }
   function fin() { vuela = null; V.querySelectorAll('.vuelo').forEach((x) => x.remove()); if ($('.libro')) poner() }
@@ -101,9 +103,11 @@ window.CODICE = (() => {
     if (!$('.codice')) return
     armar(D); vuela = null
     let g = 0; try { g = +localStorage.getItem('codice-' + op.lang) || 0 } catch {}
-    n = Math.min(g, pags.length - 1); sel = primero(n)
+    if (/^\d+$/.test(op.pagina)) g = (op.pagina - 1) >> 1
+    else if (op.pagina) { const i = D.findIndex((c) => c.s[0][1][0][1].split('/')[0] === op.pagina); if (i >= 0) g = caps[i].p }
+    n = Math.max(0, Math.min(g, pags.length - 1)); sel = primero(n)
     $('.codice').innerHTML = `<h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)">${esc(L.tit)}</h1>
-      <div class="libro"><nav class="senal" aria-label="${esc(L.caps)}">${caps.map((c) => `<button data-p="${c.p}" style="--i:${c.i};--tono:${TONO[c.i]}" aria-label="${esc(c.t)}">${ROM[c.i]}<span>${esc(c.t)}</span></button>`).join('')}</nav><div class="pag izq"></div><div class="pag der" aria-live="polite"></div></div>
+      <div class="libro"><nav class="senal" aria-label="${esc(L.caps)}">${caps.map((c) => `<button data-p="${c.p}" style="--i:${c.i};--tono:${TONO[c.i]}" aria-label="${esc(c.t)}">${ROM[c.i]}<span>${esc(c.t)}</span></button>`).join('')}</nav><div class="pag izq"></div><div class="pag der" aria-live="polite"></div><div class="asa izq" aria-hidden="true"></div><div class="asa der" aria-hidden="true"></div></div>
       <div class="hojear"><button class="btn" data-ant aria-label="${esc(L.ant)}">←</button><input type="range" id="hoj" min="0" max="${pags.length - 1}" aria-label="${esc(L.hojear)}"><output id="fol"></output><button class="btn" data-sig aria-label="${esc(L.sig)}">→</button><button class="btn" data-azar aria-label="${esc(L.azar)}">✦ <span class="lg">${esc(L.azar)}</span></button><a href="#explorar">${esc(L.lista)}</a></div>`
     poner(); marco(); escuchar()
     const R = $('.codice')
@@ -119,8 +123,25 @@ window.CODICE = (() => {
       }
     })
     $('#hoj').addEventListener('input', (e) => ir(+e.target.value, true))
+    // agarrar la hoja por el borde y darla vuelta con el mouse o el dedo
+    let arr = null
+    const lib = $('.libro')
+    lib.addEventListener('pointerdown', (e) => { const a = e.target.closest('.asa'); if (!a || e.button) return; if (vuela) { vuela.cancel(); fin() }; arr = { x: e.clientX, l: a.classList.contains('der') ? 1 : -1, w: lib.offsetWidth * .85, p: 0 }; a.setPointerCapture(e.pointerId); e.preventDefault() })
+    lib.addEventListener('pointermove', (e) => {
+      if (!arr) return; const d = (arr.x - e.clientX) * arr.l
+      if (!arr.va) { if (d < 6 || C.calm.matches || innerWidth <= 900 || !pags[n + arr.l]) return; arr.va = [n, sel]; ir(n + arr.l, false, undefined, true) }
+      arr.p = Math.max(0, Math.min(.98, d / arr.w)); if (vuela) vuela.currentTime = arr.p * 720
+    })
+    const suelta = (e) => {
+      if (!arr) return; const a = arr; arr = null
+      if (!a.va) { if (e.type === 'pointerup') ir(n + a.l); return }
+      const v = vuela; if (!v) return
+      const fin2 = () => { if (vuela === v) { v.onfinish = null; if (vuelve) { [n, sel] = a.va; marco() } fin() } }, vuelve = a.p < .28 || e.type === 'pointercancel'
+      v.onfinish = fin2; if (vuelve) v.reverse(); else v.play(); setTimeout(fin2, 900)
+    }
+    lib.addEventListener('pointerup', suelta); lib.addEventListener('pointercancel', suelta)
     let x0 = null, y0 = 0
-    $('.libro').addEventListener('touchstart', (e) => { if (e.target.closest('.senal')) return; x0 = e.touches[0].clientX; y0 = e.touches[0].clientY }, { passive: true })
+    $('.libro').addEventListener('touchstart', (e) => { if (e.target.closest('.senal,.asa')) return; x0 = e.touches[0].clientX; y0 = e.touches[0].clientY }, { passive: true })
     $('.libro').addEventListener('touchend', (e) => { if (x0 === null) return; const t = e.changedTouches[0], dx = t.clientX - x0, dy = t.clientY - y0; x0 = null; if (Math.abs(dx) > 60 && Math.abs(dx) > 2 * Math.abs(dy)) { if (R.classList.contains('lee')) { if (dx > 0) R.classList.remove('lee') } else ir(n + (dx < 0 ? 1 : -1)) } }, { passive: true })
   }
   return { pintar }

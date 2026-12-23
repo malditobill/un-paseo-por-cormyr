@@ -8,7 +8,7 @@ window.C = (() => {
   const SEC_ES = { 'geografía': 'Geografía', 'casas-nobles': 'Casas nobles', 'personajes': 'Personajes', 'organizaciones': 'Organizaciones', 'religión': 'Religión', 'historia': 'Historia', 'criaturas-y-objetos': 'Criaturas y objetos', 'el-reino': 'El reino', 'para-el-dm': 'Para el DM' }
   const SEC_EN = { 'geography': 'Geography', 'noble-houses': 'Noble houses', 'characters': 'Characters', 'organizations': 'Organizations', 'religion': 'Religion', 'history': 'History', 'creatures-and-items': 'Creatures and items', 'the-realm': 'The realm', 'how-to-read-this-chronicle': 'About', 'map-of-the-realm': 'About', 'ogl-license': 'About', 'sources': 'About' }
   const SEC = {}, SLUG = {}, SLUG_ES = {}
-  const PK = { es: { nota: 'Nota', falta: 'Este artículo existe en el sitio; la maqueta trae siete completos.', solo: 'En la maqueta solo hay vista previa.' }, en: { nota: 'Note', falta: 'This article exists on the site; the mockup carries seven in full.', solo: 'The mockup only shows a preview.' } }
+  const PK = { es: { nota: 'Nota', falta: 'Se abre en el sitio, en otra pestaña.', solo: 'Se abre en el sitio, en otra pestaña ↗' }, en: { nota: 'Note', falta: 'Opens on the site, in a new tab.', solo: 'Opens on the site, in a new tab ↗' } }
   const W0 = {}
 
   const cache = {}
@@ -35,20 +35,41 @@ window.C = (() => {
   }
 
   // ---- rutas: #suzail, #caladnei … (solo #nombre, como pide el visor)
-  let onRoute = () => {}
-  function route() { onRoute(decodeURIComponent(location.hash.slice(1)) || 'inicio') }
+  let onRoute = () => {}, idx = 0, alto = 0
+  const SITIO = 'https://malditobill.github.io/un-paseo-por-cormyr/'
+  const sitio = (s) => SITIO + (D.lang === 'en' && D.titles.some((x) => x.s === s) ? 'en/' : '') + s.split('/').map(encodeURIComponent).join('/')
+  const estado = (h) => { try { history.replaceState({ i: idx }, '', h) } catch {} } // cambia la dirección sin sumar un paso atrás
+  const alturas = {}
+  function route() { return onRoute(decodeURIComponent(location.hash.slice(1)) || 'inicio') }
   function start(fn) {
     onRoute = fn
-    addEventListener('hashchange', () => transition(route))
+    try { history.scrollRestoration = 'manual' } catch {}
+    idx = history.state?.i ?? 0; estado(location.hash || '#inicio')
+    addEventListener('scroll', () => { alturas[idx] = scrollY }, { passive: true })
+    addEventListener('hashchange', () => {
+      const i = history.state?.i, atras = i != null && i < idx
+      if (i == null) { idx++; estado(location.hash); alto = 0 } else { idx = i; alto = alturas[i] || 0 } // al volver, el lector sigue donde estaba
+      transition(route, atras ? 'atr' : 'ade')
+    })
     route()
   }
-  function transition(fn, type) {
-    if (!document.startViewTransition || calm.matches) { fn(); return }
-    if (type) document.documentElement.dataset.vt = type
-    const vt = document.startViewTransition(fn)
-    vt.finished.finally(() => delete document.documentElement.dataset.vt)
+  let actual = null
+  // elementos compartidos entre vistas: la tarjeta tocada se convierte en el artículo
+  const sinNombres = () => document.querySelectorAll('[data-vtn]').forEach((e) => { e.style.viewTransitionName = ''; e.removeAttribute('data-vtn') })
+  function nombrar(caja) {
+    sinNombres(); if (!caja) return
+    for (const [q, n] of [['h2,h3,b', 'titulo'], ['.lienzo,.mapita', 'lugar']]) { const e = caja.querySelector(q); if (e) { e.style.viewTransitionName = n; e.dataset.vtn = '' } }
   }
-  const go = (id) => { if (location.hash.slice(1) === id) route(); else location.hash = id }
+  function transition(fn, type) {
+    if (!document.startViewTransition || calm.matches || document.hidden) { fn(); return }
+    if (type) document.documentElement.dataset.vt = type
+    let hecho = false; const una = () => { if (!hecho) { hecho = true; return fn() } }
+    const vt = document.startViewTransition(una)
+    setTimeout(() => { if (!hecho) { vt.skipTransition(); una() } }, 400) // si el navegador no llega a animar, la vista cambia igual
+    actual = vt; vt.ready.catch(() => {})
+    vt.finished.catch(() => {}).finally(() => { if (actual === vt) { delete document.documentElement.dataset.vt; sinNombres() } })
+  }
+  const go = (id) => { if (decodeURIComponent(location.hash.slice(1)) === id) { alto = 0; route() } else location.hash = id }
 
   // ---- vista previa flotante (enlaces internos y notas al pie)
   const tip = document.createElement('div')
@@ -86,6 +107,8 @@ window.C = (() => {
     root.addEventListener('focusout', hide)
     root.addEventListener('click', (e) => {
       const el = e.target.closest(sel); if (!el) return
+      // enlace al sitio: con mouse o teclado se abre; con el dedo, el primer toque muestra el resumen y el segundo abre
+      if (el.dataset.peek && el.target === '_blank' && (tipFor === el || e.pointerType !== 'touch')) { hide(); return }
       e.preventDefault()
       if (el.dataset.go && (el.hasAttribute('data-direct') || tipFor === el || matchMedia('(hover:hover)').matches)) { hide(); go(el.dataset.go); return }
       if (tipFor === el) hide(); else show(el, peekHTML(el, getArt()))
@@ -93,7 +116,8 @@ window.C = (() => {
     tab(root)
     addEventListener('scroll', hide, { passive: true, capture: true })
   }
-  const tab = (root) => root.querySelectorAll('[data-peek],[data-go],.fnr').forEach((el) => { if (!el.hasAttribute('tabindex') && !/^(A|BUTTON)$/.test(el.tagName) || (el.tagName === 'A' && !el.hasAttribute('href'))) el.tabIndex = 0 })
+  const tab = (root) => { root.querySelectorAll('a[data-peek]').forEach((a) => { if (/^(old-axe|helmlands)$/.test(a.dataset.peek)) return /* sin página en el sitio */; if (!a.getAttribute('href') || a.getAttribute('href')[0] === '#') { a.href = sitio(a.dataset.peek); a.target = '_blank'; a.rel = 'noopener' } }); return tab0(root) }
+  const tab0 = (root) => root.querySelectorAll('[data-peek],[data-go],.fnr').forEach((el) => { if (!el.hasAttribute('tabindex') && !/^(A|BUTTON)$/.test(el.tagName) || (el.tagName === 'A' && !el.hasAttribute('href'))) el.tabIndex = 0 })
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') hide(); if (e.key === 'Enter' && e.target.matches?.('[data-peek],[data-go],.fnr') && e.target.tagName !== 'BUTTON' && !e.target.hasAttribute('href')) e.target.click() })
   document.addEventListener('pointerdown', (e) => { if (!tip.hidden && !tip.contains(e.target) && !e.target.closest('[data-peek],[data-go],.fnr')) hide() })
 
@@ -127,5 +151,5 @@ window.C = (() => {
   }
   const place = (u) => D.world.places.find((p) => p.u === u)
 
-  return { D, tab, hide, show, load, start, go, transition, bindPeeks, search, mapSVG, place, esc, strip, norm, SLUG, SLUG_ES, SEC, SEC_ES, calm }
+  return { get alto() { return alto }, sitio, estado, nombrar, D, tab, hide, show, load, start, go, transition, bindPeeks, search, mapSVG, place, esc, strip, norm, SLUG, SLUG_ES, SEC, SEC_ES, calm }
 })()

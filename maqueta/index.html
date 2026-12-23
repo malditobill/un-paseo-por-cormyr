@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex">
+<meta name="theme-color" content="#f5f3ec">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Cormyr · Maqueta D: códice unificado</title>
 <meta name="claude:search" content="Maqueta unificada de rediseño de un sitio sobre el reino de Cormyr: lectura de códice iluminado con un dragón púrpura que se dibuja en la portada, atlas del reino como navegación alternativa, búsqueda y filtros por capítulo, mapita de ubicación en cada lugar, módulos de clima y encuentros por artículo, precios de los locales, tema claro y oscuro automático, castellano e inglés.">
@@ -166,7 +167,7 @@ sup{line-height:0}
 .indicem a{display:block;padding:5px 0;text-decoration:none;color:var(--mute);border-left:2px solid transparent;padding-left:10px;transition:.25s}
 .indicem a.on{color:var(--ink);border-color:var(--oro)}
 .pie-folio{grid-column:1/-1;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:24px}
-.pie-folio button{border:0;background:none;cursor:pointer;text-align:left;padding:8px 0;min-height:44px}
+.pie-folio a{color:inherit;text-decoration:none;border:0;background:none;cursor:pointer;text-align:left;padding:8px 0;min-height:44px}
 .pie-folio small{display:block;color:var(--mute);font-size:14px}
 .pie-folio b{font:700 26px "Cormorant SC",serif}
 /* índice lateral y búsqueda */
@@ -418,7 +419,7 @@ body>#cl-cabecera{display:none!important}
 .chips.sub button{min-height:36px;font-size:14px}
 .chips.sub button[aria-pressed=true]{background:var(--oro);border-color:var(--oro)}
 .lista{columns:3 260px;column-gap:28px;margin-top:18px}
-.lista h3{break-after:avoid;font-size:28px;color:var(--oro);margin:14px 0 4px}
+.lista h2{break-after:avoid;font-size:28px;color:var(--oro);margin:14px 0 4px}
 .lista a{display:flex;justify-content:space-between;gap:10px;break-inside:avoid;padding:8px 6px;min-height:40px;align-items:center;border-bottom:1px solid var(--line);text-decoration:none;font-size:17px}
 .lista a small{color:var(--mute);font-size:13px;text-align:right}
 .lista a.full{color:var(--vio);font-weight:600}
@@ -454,8 +455,10 @@ body>#cl-cabecera{display:none!important}
 <link rel="stylesheet" href="codice.css">
 <link rel="stylesheet" href="relieve.css">
 <link rel="stylesheet" href="paleta.css">
+<link rel="stylesheet" href="moderno.css">
 </head>
 <body>
+<a class="saltar" href="#vista" data-t="saltar">Saltar al contenido</a>
 <div class="fondo" aria-hidden="true">
 <svg viewBox="0 0 400 400" fill="none" stroke="currentColor" stroke-width=".6"><g><path d="M200 200c40-60 120-60 120 0s-60 80-90 50 10-60 30-40"/><path d="M200 200c-40-60-120-60-120 0s60 80 90 50-10-60-30-40"/><path d="M200 200c60 40 60 120 0 120s-80-60-50-90 60 10 40 30"/><path d="M200 200c-60-40-60-120 0-120s80 60 50 90-60-10-40-30"/></g><circle cx="200" cy="200" r="150"/><circle cx="200" cy="200" r="190" stroke-dasharray="2 6"/></svg>
 </div>
@@ -470,7 +473,7 @@ body>#cl-cabecera{display:none!important}
 <button class="btn mini-btn" id="bLang">EN</button>
 <button class="btn mini-btn" id="bTema"></button>
 </header>
-<main id="vista" class="vista"><p style="text-align:center;padding:30vh 0;font-style:italic">Abriendo el códice…</p></main>
+<main id="vista" class="vista" tabindex="-1"><p style="text-align:center;padding:30vh 0;font-style:italic">Abriendo el códice…</p></main>
 <footer class="pie"></footer>
 <nav class="tabbar" aria-label="Secciones">
 <a href="#inicio" data-nav="inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg><span data-t="inicio">Inicio</span></a>
@@ -480,7 +483,7 @@ body>#cl-cabecera{display:none!important}
 <button data-abre="buscar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span data-t="buscar">Buscar</span></button>
 </nav>
 <dialog class="indice" id="dIndice" aria-labelledby="indTit"><div class="ind-cab"><h2 id="indTit" data-t="indiceTit">Índice del códice</h2><button type="button" id="indX" aria-label="Cerrar el índice">×</button></div><div class="ind-filtro"><input id="indQ" type="search" autocomplete="off"></div><p class="ind-nota" id="indNota"></p><nav class="ind-arbol" id="indArbol" aria-labelledby="indTit"></nav></dialog>
-<dialog class="buscar" id="dBuscar"><input id="q" type="search" autocomplete="off"><ul id="res" role="listbox"></ul><div class="nota" id="buscarNota"></div></dialog>
+<dialog class="buscar" id="dBuscar"><input id="q" type="search" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="true" aria-controls="res" aria-autocomplete="list"><ul id="res" role="listbox"></ul><div class="nota" id="buscarNota"></div></dialog>
 <script src="nucleo.js"></script>
 <script src="clima/clima.js"></script>
 <script src="encuentros/encuentros.js"></script>
@@ -497,8 +500,8 @@ const store = { get: (k) => { try { return localStorage.getItem(k) } catch { ret
 // ---------- textos de la interfaz
 const T = {
   es: {
-    indice: 'Índice', indiceTit: 'Índice del códice', indiceAbrir: 'Abrir el índice', indiceCerrar: 'Cerrar el índice', indiceFiltro: 'Filtrar el índice…', indiceNota: 'Todos los artículos del sitio. El punto violeta marca los que se abren completos en la maqueta.', indiceSolo: 'Página del sitio: en la maqueta solo está este resumen.', indiceVacio: 'Ningún artículo con ese nombre.', articuloDe: 'El artículo',
-    sub2: 'un paseo por el reino', buscar: 'Buscar', explorar: 'Explorar', codice: 'Códice', atlas: 'Atlas', inicio: 'Inicio', idioma: 'English', idiomaCorto: 'EN', idiomaAria: 'Read in English',
+    indice: 'Índice', indiceTit: 'Índice del códice', indiceAbrir: 'Abrir el índice', indiceCerrar: 'Cerrar el índice', indiceFiltro: 'Filtrar el índice…', indiceNota: 'Todos los artículos del sitio. El punto violeta marca los que se abren completos en la maqueta.', indiceSolo: 'Se abre en el sitio, en otra pestaña.', indiceViejo: 'Página del sitio: en la maqueta solo está este resumen.', indiceVacio: 'Ningún artículo con ese nombre.', articuloDe: 'El artículo',
+    sub2: 'un paseo por el reino', buscar: 'Buscar', explorar: 'Explorar', codice: 'Códice', saltar: 'Saltar al contenido', leerSitio: 'Leer en el sitio', filtros: 'Filtrar por capítulo', atlas: 'Atlas', inicio: 'Inicio', idioma: 'English', idiomaCorto: 'EN', idiomaAria: 'Read in English',
     tema: { auto: 'Tema automático: claro de día, oscuro desde las 20 h', claro: 'Tema claro', oscuro: 'Tema oscuro' },
     sub: 'Códice del Reino del Dragón Púrpura, tal como era a fines de 1374 DR.',
     provisorio: '',
@@ -524,8 +527,8 @@ const T = {
     tipos: { capital: 'Capital', ciudad: 'Ciudad', pueblo: 'Pueblo', aldea: 'Aldea', caserio: 'Caserío', castillo: 'Castillo', ruina: 'Ruina', sitio: 'Sitio', arrasada: 'Ciudad arrasada', extranjera: 'Ciudad extranjera', region: 'Región', region2: 'Comarca', vecino: 'Vecino del reino', paraje: 'Paraje' },
   },
   en: {
-    indice: 'Index', indiceTit: 'Index of the codex', indiceAbrir: 'Open the index', indiceCerrar: 'Close the index', indiceFiltro: 'Filter the index…', indiceNota: 'Every article on the site. The violet dot marks those that open in full in the mockup.', indiceSolo: 'Page on the live site: the mockup only has this summary.', indiceVacio: 'No article by that name.', articuloDe: 'The article',
-    sub2: 'a walk through the realm', buscar: 'Search', explorar: 'Explore', codice: 'Codex', atlas: 'Atlas', inicio: 'Home', idioma: 'Español', idiomaCorto: 'ES', idiomaAria: 'Leer en castellano',
+    indice: 'Index', indiceTit: 'Index of the codex', indiceAbrir: 'Open the index', indiceCerrar: 'Close the index', indiceFiltro: 'Filter the index…', indiceNota: 'Every article on the site. The violet dot marks those that open in full in the mockup.', indiceSolo: 'Opens on the site, in a new tab.', indiceViejo: 'Page on the live site: the mockup only has this summary.', indiceVacio: 'No article by that name.', articuloDe: 'The article',
+    sub2: 'a walk through the realm', buscar: 'Search', explorar: 'Explore', codice: 'Codex', saltar: 'Skip to content', leerSitio: 'Read on the site', filtros: 'Filter by chapter', atlas: 'Atlas', inicio: 'Home', idioma: 'Español', idiomaCorto: 'ES', idiomaAria: 'Leer en castellano',
     tema: { auto: 'Automatic theme: light by day, dark from 8 pm', claro: 'Light theme', oscuro: 'Dark theme' },
     sub: 'Codex of the Realm of the Purple Dragon, as it stood at the close of 1374 DR.',
     provisorio: '',
@@ -565,6 +568,7 @@ const deNoche = () => { const h = new Date().getHours(); return h >= 20 || h < 7
 function aplicarTema() {
   const oscuro = tema === 'oscuro' || (tema === 'auto' && deNoche())
   document.documentElement.dataset.theme = oscuro ? 'dark' : 'light'
+  $('meta[name=theme-color]').content = getComputedStyle(document.documentElement).backgroundColor
   const b = $('#bTema'); if (!b) return
   b.setAttribute('aria-label', t().tema[tema]); b.title = t().tema[tema]
   b.innerHTML = tema === 'auto' ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 0 0 16z" fill="currentColor"/></svg>'
@@ -585,9 +589,10 @@ const PALETAS = [['terracota', 'Marfil y terracota', 'Ivory and terracotta', ['#
     caja.innerHTML = `<b>${en() ? 'Try a palette' : 'Probá una paleta'}</b>` + PALETAS.map((p) => `<button data-p="${p[0]}" aria-pressed="${p[0] === act()}"><i>${p[3].map((c) => `<span style="background:${c}"></span>`).join('')}</i>${p[en() ? 2 : 1]}</button>`).join('')
   }
   caja.addEventListener('beforetoggle', pinta); pinta()
-  caja.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.p === 'original') delete document.documentElement.dataset.paleta; else document.documentElement.dataset.paleta = b.dataset.p; store.set('paleta', b.dataset.p); pinta() })
+  caja.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; store.set('paleta', b.dataset.p); circulo(b, () => { if (b.dataset.p === 'original') delete document.documentElement.dataset.paleta; else document.documentElement.dataset.paleta = b.dataset.p; pinta(); aplicarTema() }) })
 }
-$('#bTema').addEventListener('click', () => { tema = { auto: 'claro', claro: 'oscuro', oscuro: 'auto' }[tema]; store.set('tema', tema); C.transition(aplicarTema) })
+$('#bTema').addEventListener('click', () => { tema = { auto: 'claro', claro: 'oscuro', oscuro: 'auto' }[tema]; store.set('tema', tema); circulo($('#bTema'), aplicarTema) })
+function circulo(b, fn) { const r = b.getBoundingClientRect(), s = document.documentElement.style; s.setProperty('--cx', r.left + r.width / 2 + 'px'); s.setProperty('--cy', r.top + r.height / 2 + 'px'); C.transition(fn, 'tema') }
 
 // ---------- idioma
 function textosFijos() {
@@ -630,7 +635,7 @@ const bonito = (s) => { if (lang === 'en' && SUB_EN[s]) return SUB_EN[s]; s = de
 function portada() {
   const D = C.D, W = D.world
   document.title = lang === 'en' ? 'Cormyr · Mockup D: unified codex' : 'Cormyr · Maqueta D: códice unificado'
-  const card = (id) => { const a = D.articles[id]; return `<button class="dcard" data-go="${id}" data-direct><div class="lienzo" aria-hidden="true">${recorte(LOC[id], 1700, 760)}</div><div class="cuerpo"><span class="k">${esc(a.kind)}</span><h3>${esc(a.title)}</h3><p>${esc(C.strip(a.lead).slice(0, 190))}…</p><div class="tags">${a.modulos?.encuentros ? `<span>${lang === 'en' ? 'Encounters' : 'Encuentros'}</span>` : ''}${a.modulos?.clima ? `<span>${lang === 'en' ? 'Weather' : 'Clima'}</span>` : ''}${a.catalogo ? `<span>${lang === 'en' ? 'Fees' : 'Tasas'}</span>` : ''}${a.secretos ? `<span>${lang === 'en' ? 'Secrets' : 'Secretos'}</span>` : ''}</div></div></button>` }
+  const card = (id) => { const a = D.articles[id]; return `<a class="dcard" href="#${id}"><div class="lienzo" aria-hidden="true">${recorte(LOC[id], 1700, 760)}</div><div class="cuerpo"><span class="k">${esc(a.kind)}</span><h3>${esc(a.title)}</h3><p>${esc(C.strip(a.lead).slice(0, 190))}…</p><div class="tags">${a.modulos?.encuentros ? `<span>${lang === 'en' ? 'Encounters' : 'Encuentros'}</span>` : ''}${a.modulos?.clima ? `<span>${lang === 'en' ? 'Weather' : 'Clima'}</span>` : ''}${a.catalogo ? `<span>${lang === 'en' ? 'Fees' : 'Tasas'}</span>` : ''}${a.secretos ? `<span>${lang === 'en' ? 'Secrets' : 'Secretos'}</span>` : ''}</div></div></a>` }
   const otros = D.order.filter((id) => !DEST.includes(id) && id !== 'caladnei')
   V.innerHTML = `
   <section class="portada">
@@ -648,10 +653,14 @@ function portada() {
     <div class="intro">${t().prologoTxt.map((p) => `<p>${esc(p)}</p>`).join('')}<p class="aviso">${esc(t().prologoAviso)}</p></div>
   </section>
   <section class="envoltura bloque">
+    <h2 class="rotulo">${esc(t().capitulos)}</h2>
+    <div class="caps">${W.cats.map((c, i) => `<a class="cap" href="#codice-${esc(c.u)}"><i>${ROM[i]}</i><b>${esc(catNombre(c))}</b><span>${c.n} ${esc(t().articulosSitio)}</span></a>`).join('')}</div>
+  </section>
+  <section class="envoltura bloque">
     <h2 class="rotulo">${esc(t().destacados)}</h2>
     <div class="dest">${DEST.map(card).join('')}</div>
     <h3 class="sc" style="margin:40px 0 16px;font-size:24px;color:var(--mute);text-align:center">${esc(t().tambien)}</h3>
-    <div class="folios chicos">${otros.map((id) => { const a = D.articles[id]; return `<button class="folio-card" data-go="${id}" data-direct><span class="ini">${esc(a.title[0])}</span><span class="k">${esc(a.kind)}</span><h3>${esc(a.title)}</h3><p>${esc(C.strip(a.lead).slice(0, 150))}…</p></button>` }).join('')}</div>
+    <div class="folios chicos">${otros.map((id) => { const a = D.articles[id]; return `<a class="folio-card" href="#${id}"><span class="ini">${esc(a.title[0])}</span><span class="k">${esc(a.kind)}</span><h3>${esc(a.title)}</h3><p>${esc(C.strip(a.lead).slice(0, 150))}…</p></a>` }).join('')}</div>
   </section>
   <section class="envoltura bloque">
     <h2 class="rotulo">${esc(t().atlasTit)}</h2>
@@ -664,15 +673,16 @@ function portada() {
     <div id="hoySlot"></div>
   </section>
   <section class="envoltura bloque">
-    <h2 class="rotulo">${esc(t().capitulos)}</h2>
-    <div class="caps">${W.cats.map((c, i) => `<a class="cap" href="#explorar" data-cap="${esc(c.u)}"><i>${ROM[i]}</i><b>${esc(catNombre(c))}</b><span>${c.n} ${esc(t().articulosSitio)}</span></a>`).join('')}</div>
-  </section>
-  <section class="envoltura bloque">
     <h2 class="rotulo">${esc(t().gente)}</h2>
-    <ul class="gente">${W.pj.map((p) => { const full = p.id === 'caladnei'; return `<li><a class="${full ? 'full' : ''}" href="#${full ? 'caladnei' : 'inicio'}" ${full ? '' : `data-peek="personajes/${p.id}"`}><img src="img/${p.id}.webp" alt="" loading="lazy"><span><b>${esc(p.t)}</b><small>${esc(p.s.split(/[.;:]/)[0])}</small></span></a></li>` }).join('')}</ul>
+    <ul class="gente">${W.pj.map((p) => { const full = p.id === 'caladnei'; return `<li><a class="${full ? 'full' : ''}" href="#${full ? 'caladnei' : 'inicio'}" ${full ? '' : `data-peek="personajes/${p.id}"`}><img src="img/${p.id}.webp" alt="" width="40" height="40" loading="lazy"><span><b>${esc(p.t)}</b><small>${esc(p.s.split(/[.;:]/)[0])}</small></span></a></li>` }).join('')}</ul>
   </section></div>`
-  for (const m of $$('.cap', V)) m.addEventListener('click', () => { filtro = { cap: m.dataset.cap, sub: '', sub2: '', q: '', n: 60 } })
   motas()
+  const b = $('.blason', V), P = $('.portada', V)
+  try { if (sessionStorage.getItem('visto')) P.classList.add('visto'); sessionStorage.setItem('visto', 1) } catch {}
+  if (!C.calm.matches && matchMedia('(hover:hover) and (pointer:fine)').matches) {
+    P.addEventListener('pointermove', (e) => { b.style.setProperty('--ry', (e.clientX / innerWidth - .5) * 16 + 'deg'); b.style.setProperty('--rx', (.5 - e.clientY / innerHeight) * 12 + 'deg') })
+    P.addEventListener('pointerleave', () => { b.style.setProperty('--rx', '0deg'); b.style.setProperty('--ry', '0deg') })
+  }
 }
 
 // ---------- artículo
@@ -690,7 +700,7 @@ function folio(id) {
     <header class="cabeza"><nav class="miga" aria-label="Ubicación en el códice">${miga}</nav><div class="k">${esc(a.kind)}</div><h1>${esc(a.title)}</h1>${ORLA}</header>
     <div class="texto">
       ${a.fallback ? `<p class="aviso-idioma">${esc(L.falta)}</p>` : ''}
-      ${a.retrato ? `<figure class="retrato"><img src="img/${a.retrato}.webp" alt="${esc(a.title)}"></figure>` : ''}
+      ${a.retrato ? `<figure class="retrato"><img src="img/${a.retrato}.webp" alt="${esc(a.title)}" width="520" height="690"></figure>` : ''}
       ${loc ? `<figure class="loc"><div class="lienzo">${recorte(LOC[id])}</div><figcaption><span><b>${esc(L.dondeQueda)}</b>${esc(L.loc[id] || loc.n)}</span><a href="#atlas" data-foco="${esc(LOC[id])}">${esc(L.verEnAtlas)} →</a></figcaption></figure>` : ''}
       <aside class="cartela"><dl>${a.ficha.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${v}</dd>`).join('')}</dl></aside>
       <div class="lead">${a.lead}</div>
@@ -710,7 +720,7 @@ function folio(id) {
       <h3 style="margin-top:26px">${esc(L.notas)}</h3>
       <ol>${Object.entries(a.notes).map(([n, tx]) => `<li data-n="${n}"><b>${n}</b>${tx}</li>`).join('')}</ol>
     </aside>
-    <nav class="pie-folio"><button data-go="${prev}" data-direct><small>${esc(L.anterior)}</small><b>${esc(D.articles[prev].title)}</b></button><button data-go="${next}" data-direct style="text-align:right"><small>${esc(L.siguiente)}</small><b>${esc(D.articles[next].title)}</b></button></nav>
+    <nav class="pie-folio"><a href="#${prev}"><small>${esc(L.anterior)}</small><b>${esc(D.articles[prev].title)}</b></a><a href="#${next}" style="text-align:right"><small>${esc(L.siguiente)}</small><b>${esc(D.articles[next].title)}</b></a></nav>
   </article></div>`
   const sel = $('.sellado', V)
   if (sel) sel.firstElementChild.addEventListener('click', () => { const o = sel.classList.toggle('abierto'); sel.firstElementChild.setAttribute('aria-expanded', o) })
@@ -733,7 +743,7 @@ function explorar() {
   const cats = D.world.cats.map((c) => ({ u: c.u, k: capU(c.u), t: catNombre(c), n: D.titles.filter((x) => x.s.split('/')[0] === capU(c.u)).length })).filter((c) => c.n)
   V.innerHTML = `<div class="envoltura explorar"><h1>${esc(L.explorarTit)}</h1><p class="bajada">${esc(L.explorarBaj)}</p>
     <div class="filtro"><input id="fq" type="search" placeholder="${esc(L.filtrar)}" aria-label="${esc(L.filtrar)}" value="${esc(filtro.q)}" autocomplete="off">
-    <div class="chips" id="fc" role="toolbar"><button data-c="" aria-pressed="${!filtro.cap}">${esc(L.todo)}<small>${D.titles.length}</small></button>${cats.map((c) => `<button data-c="${esc(c.u)}" aria-pressed="${filtro.cap === c.u}">${esc(c.t)}<small>${c.n}</small></button>`).join('')}</div>
+    <div class="chips" id="fc" role="group" aria-label="${esc(L.filtros)}"><button data-c="" aria-pressed="${!filtro.cap}">${esc(L.todo)}<small>${D.titles.length}</small></button>${cats.map((c) => `<button data-c="${esc(c.u)}" aria-pressed="${filtro.cap === c.u}">${esc(c.t)}<small>${c.n}</small></button>`).join('')}</div>
     <div class="chips sub" id="fs"></div><div class="chips sub" id="fs2"></div></div>
     <p class="cuenta" id="fn"></p><div class="lista" id="fl"></div><div class="mas"><button class="btn" id="fm">${esc(L.mas)}</button></div></div>`
   const lista = () => {
@@ -752,7 +762,7 @@ function explorar() {
     $('#fn').textContent = L.resultados(xs.length)
     let letra = '', html = ''
     for (const x of xs.slice(0, filtro.n)) {
-      const l = C.norm(x.t[0]).toUpperCase(); if (l !== letra) { letra = l; html += `<h3>${esc(l)}</h3>` }
+      const l = C.norm(x.t[0]).toUpperCase(); if (l !== letra) { letra = l; html += `<h2>${esc(l)}</h2>` }
       const id = C.SLUG[x.s]
       html += `<a href="#${id || 'explorar'}" class="${id ? 'full' : ''}" ${id ? 'data-direct' : `data-peek="${esc(x.s)}"`}><span>${esc(x.t)}</span><small>${esc(x.s.split('/').length > 2 ? bonito(x.s.split('/')[x.s.split('/').length - 2]) : x.sec)}</small></a>`
     }
@@ -760,7 +770,7 @@ function explorar() {
     $('#fm').hidden = xs.length <= filtro.n
     C.tab($('#fl'))
   }
-  $('#fc').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; filtro.cap = b.dataset.c; filtro.sub = filtro.sub2 = ''; filtro.n = 60; $$('#fc button').forEach((x) => x.setAttribute('aria-pressed', x === b)); lista() })
+  $('#fc').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; filtro.cap = b.dataset.c; C.estado('#explorar' + (filtro.cap ? '-' + filtro.cap : '')); filtro.sub = filtro.sub2 = ''; filtro.n = 60; $$('#fc button').forEach((x) => x.setAttribute('aria-pressed', x === b)); lista() })
   $('#fs').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; filtro.sub = b.dataset.s; filtro.sub2 = ''; filtro.n = 60; lista() })
   $('#fs2').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; filtro.sub2 = b.dataset.s2; filtro.n = 60; lista() })
   $('#fq').addEventListener('input', (e) => { filtro.q = e.target.value; filtro.n = 60; lista() })
@@ -769,9 +779,9 @@ function explorar() {
 }
 
 // ---------- códice (el libro: codice.js)
-function codice() {
+function codice(pagina) {
   document.title = t().codice + ' · Cormyr'
-  CODICE.pintar(V, { lang, recorte, orla: ORLA, atlas: (u) => { foco = u; C.go('atlas') } })
+  return CODICE.pintar(V, { lang, pagina: pagina && lang === 'en' ? CAT_ES_EN[pagina] || pagina : pagina, recorte, orla: ORLA, atlas: (u) => { foco = u; C.go('atlas') } })
 }
 
 // ---------- atlas (navegación alternativa por el mapa)
@@ -779,7 +789,7 @@ let foco = ''
 function atlas() {
   const D = C.D, L = t(), W = D.world
   document.title = L.atlas + ' · Cormyr'
-  V.innerHTML = `<section class="atlas-v"><div class="atlas-tit"><b>${esc(L.atlasTit)}</b><span>${esc(L.atlasAyuda)}</span></div><div id="mapa-reino" class="mapa-reino"></div></section>`
+  V.innerHTML = `<section class="atlas-v"><div class="atlas-tit"><b>${esc(L.atlasTit)}</b><span>${esc(L.atlasAyuda)}</span></div><h1 class="oculto">${esc(L.atlasTit)}</h1><div id="mapa-reino" class="mapa-reino"></div></section>`
   const p = foco && C.place(foco); foco = ''
   window.MAPA_FOCO = p ? p.n : ''
   if (window.MAPA_INICIAR) return window.MAPA_INICIAR()
@@ -794,9 +804,11 @@ function motas() {
 // ---------- búsqueda (paleta, Ctrl K)
 const q = $('#q'), res = $('#res'); let sel = 0, hits = []
 function abrirBusqueda() { $('#dBuscar').showModal(); q.value = ''; pintaBusqueda() }
+const activa = () => { const a = $('[aria-selected=true]', res); if (a) q.setAttribute('aria-activedescendant', a.id); else q.removeAttribute('aria-activedescendant') }
 function pintaBusqueda() {
   hits = C.search(q.value, 9); sel = 0
-  res.innerHTML = hits.length ? hits.map((h, i) => `<li><a href="#${h.id || ruta}" role="option" aria-selected="${i === 0}" ${h.id ? '' : `data-peek="${esc(h.s)}"`}><span>${esc(h.t)} ${h.id ? `<span class="full">${esc(t().completo)}</span>` : ''}</span><small>${esc(h.sec)}</small></a></li>`).join('') : `<li style="padding:12px 14px;color:var(--mute)">${esc(q.value ? t().nada : t().proba)}</li>`
+  res.innerHTML = hits.length ? hits.map((h, i) => `<li role="presentation"><a id="op${i}" href="${h.id ? '#' + h.id : C.sitio(h.s)}" ${h.id ? '' : 'target="_blank" rel="noopener"'} role="option" aria-selected="${i === 0}" ${h.id ? '' : `data-peek="${esc(h.s)}"`}><span>${esc(h.t)} ${h.id ? `<span class="full">${esc(t().completo)}</span>` : ''}</span><small>${esc(h.sec)}</small></a></li>`).join('') : `<li role="presentation" style="padding:12px 14px;color:var(--mute)">${esc(q.value ? t().nada : t().proba)}</li>`
+  activa()
 }
 q.addEventListener('input', pintaBusqueda)
 q.addEventListener('keydown', (e) => {
@@ -804,7 +816,8 @@ q.addEventListener('keydown', (e) => {
   if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); sel = (sel + (e.key === 'ArrowDown' ? 1 : -1) + as.length) % as.length; as.forEach((a, i) => a.setAttribute('aria-selected', i === sel)); as[sel].scrollIntoView({ block: 'nearest' }) }
   if (e.key === 'Enter') { e.preventDefault(); const h = hits[sel]; if (h.id) { $('#dBuscar').close(); C.go(h.id) } else as[sel].focus() }
 })
-res.addEventListener('click', (e) => { const a = e.target.closest('a'); if (a && !a.dataset.peek) $('#dBuscar').close() })
+new MutationObserver(activa).observe(res, { subtree: true, attributeFilter: ['aria-selected'] })
+res.addEventListener('click', (e) => { const a = e.target.closest('a'); if (a) $('#dBuscar').close() })
 $('#dBuscar').addEventListener('click', (e) => { if (e.target.id === 'dBuscar') e.target.close() })
 $$('[data-abre=buscar]').forEach((b) => b.addEventListener('click', abrirBusqueda))
 document.addEventListener('keydown', (e) => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); abrirBusqueda() } })
@@ -893,7 +906,7 @@ const indice = (() => {
     const sig = b.nextElementSibling
     if (abierto) { sig && sig.remove(); return }
     const p = C.D.peek[b.dataset.s]
-    b.insertAdjacentHTML('afterend', `<p class="res">${esc(p?.s || '')}<em>${esc(t().indiceSolo)}</em></p>`)
+    b.insertAdjacentHTML('afterend', `<p class="res">${esc(p?.s || '')}<a href="${C.sitio(b.dataset.s)}" target="_blank" rel="noopener">${esc(t().leerSitio)} ↗</a></p>`)
   })
   $$('[data-abre=indice]').forEach((b) => b.addEventListener('click', abrir))
   const api = { listo: false, marcar, abrir, reset: () => { hecho = '' } }
@@ -901,19 +914,27 @@ const indice = (() => {
 })()
 
 // ---------- rutas
+let primera = true
 function pintar(r) {
+  const m = /^(codice|explorar)-(.+)$/.exec(r), arg = m ? m[2] : '', antes = cur; if (m) r = m[1]
   ruta = r; C.hide()
   cur = C.D.articles[r] ? r : null
-  if (cur) folio(cur); else if (r === 'explorar') explorar(); else if (r === 'atlas') atlas(); else if (r === 'codice') codice(); else { ruta = 'inicio'; portada() }
+  if (arg && r === 'explorar' && filtro.cap !== arg) filtro = { cap: arg, sub: '', sub2: '', q: '', n: 60 }
+  let hecho
+  if (cur) folio(cur); else if (r === 'explorar') explorar(); else if (r === 'atlas') atlas(); else if (r === 'codice') hecho = codice(arg); else { ruta = 'inicio'; portada() }
   document.documentElement.dataset.ruta = ruta; if (indice.listo) indice.marcar()
   $$('[data-nav]').forEach((a) => a.dataset.nav === ruta ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'))
   C.tab(V)
-  scrollTo({ top: 0, behavior: 'instant' })
+  scrollTo({ top: C.alto, behavior: 'instant' })
+  if (!primera && !document.querySelector('dialog[open]')) V.focus({ preventScroll: true }); primera = false
   // los módulos del sitio escuchan este evento, como en Quartz
   document.dispatchEvent(new Event('nav'))
   requestAnimationFrame(() => { const c = document.getElementById('cl-cabecera'), s = $('#hoySlot'); if (c && s && c.parentNode !== s) s.append(c) })
   setTimeout(() => { const c = document.getElementById('cl-cabecera'), s = $('#hoySlot'); if (c && s && c.parentNode !== s) s.append(c) }, 900)
+  // al volver de un artículo, su tarjeta recibe el título y el mapa
+  return Promise.resolve(hecho).then(() => { if (antes && !cur) C.nombrar($(`.dcard[href="#${antes}"],.folio-card[href="#${antes}"]`, V) || $(`.entrada .btn[href="#${antes}"]`, V)?.closest('.entrada')) })
 }
+document.addEventListener('click', (e) => { const a = e.target.closest('a[href^="#"]'); if (a) C.nombrar($('.cabeza', V) || !C.D.articles[a.hash.slice(1)] ? null : a.closest('.dcard,.folio-card,.entrada')) }, true)
 
 C.load(lang).then(() => {
   textosFijos()

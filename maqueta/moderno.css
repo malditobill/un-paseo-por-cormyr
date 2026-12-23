@@ -1,0 +1,66 @@
+/* Correcciones de la revisión de diseño y movimiento (2026-12-23) */
+.oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.saltar{position:fixed;left:12px;top:-80px;z-index:99;padding:12px 18px;border-radius:12px;background:var(--rel);color:var(--ink);border:2px solid var(--vio);transition:top .15s}.saltar:focus{top:10px}
+.vista:focus,.vista:focus-visible{outline:none}
+button,a,summary,input,select{touch-action:manipulation}a,button{-webkit-tap-highlight-color:color-mix(in srgb,var(--vio) 18%,transparent)}
+h1,h2,h3{text-wrap:balance}.texto p,.intro p,.entrada p{text-wrap:pretty}
+.ind-arbol,.buscar ul,.reng,.entrada{overscroll-behavior:contain}
+#fol,.chips small,.ind-arbol summary{font-variant-numeric:tabular-nums}
+select{background-color:var(--rel2);color:var(--ink)}
+/* se leen y se tocan mejor */
+.chips button small{opacity:1;font-size:13px}
+.marca{min-height:44px}.miga a{display:inline-flex;align-items:center;min-height:32px;padding:0 4px}
+.fnr{position:relative}.fnr::after{content:"";position:absolute;inset:-7px -5px}
+.lista a{scroll-margin-top:170px}.lista h2{line-height:1.2}
+.mapa-ref summary{min-height:28px;display:flex;align-items:center}
+/* el relieve solo no alcanza: borde visible en botones y campos */
+.btn:not(.p),.barra .ir a,.btn-ind.esc,.zoom button,.chips button,.cerrar-hoja,.sel-pal button,#mapa-reino .mapa-boton{border-color:color-mix(in srgb,var(--oro) 90%,transparent)}
+.ind-filtro input,.filtro input,#mapa-reino .mapa-buscar,.buscar input{border:1px solid color-mix(in srgb,var(--mute) 85%,transparent)}
+:focus-visible{outline:3px solid var(--vio2);outline-offset:3px}
+@media(prefers-contrast:more){:root{--line:currentColor}.btn,.chips button,.barra .ir a,.dcard,.folio-card,.cap{border:2px solid currentColor!important;box-shadow:none!important}}
+@media(forced-colors:active){.btn,.chips button,.barra .ir a,.reng button[aria-current=true],[aria-pressed=true]{border:2px solid ButtonText!important}}
+.dcard,.folio-card{color:inherit;text-decoration:none}.folio-card{display:block}
+.ind-arbol .res a{display:inline-flex;align-items:center;min-height:32px;margin-top:4px;color:var(--vio);font-weight:600}
+/* portada: los botones aparecen enseguida; en la segunda visita, ya está armada */
+.portada .titulo{animation-delay:.5s!important}.portada .sub{animation-delay:.8s!important}.portada .cta{animation-delay:1s!important}
+.portada .cta,.portada .sub,.portada .titulo{animation-duration:.7s!important}
+.portada.visto :is(.pz,.es,.co,.ru,.dr-img,.titulo,.sub,.cta){animation:none;opacity:1;transform:none}.portada.visto :is(.hl,.sil){display:none}
+.mota{animation-iteration-count:2}.abajo,.portada .abajo *{animation-iteration-count:3!important}.mini-svg .mk{animation-iteration-count:3!important}
+/* el escudo sigue al cursor */
+.blason{transform:perspective(1100px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+/* aparecer al bajar, atado al desplazamiento */
+@media(prefers-reduced-motion:no-preference){@supports(animation-timeline:view()){
+ .dcard,.folio-card,.cap,.rotulo,.atlas-t{animation:llega linear both;animation-timeline:view();animation-range:entry 0 entry 220px}
+ @keyframes llega{from{opacity:0;translate:0 36px}}
+ .portada>div{animation:aleja linear both;animation-timeline:scroll();animation-range:0 85vh}
+ @keyframes aleja{to{opacity:0;translate:0 -70px;scale:.94}}
+}}
+/* ventanas que se abren desde su lugar */
+.sel-pal{opacity:0;scale:.92;transform-origin:100% 0;transition:opacity .16s,scale .16s,overlay .16s allow-discrete,display .16s allow-discrete}
+.sel-pal:popover-open{opacity:1;scale:1;transition-duration:.24s;transition-timing-function:cubic-bezier(.2,1.2,.3,1)}
+@starting-style{.sel-pal:popover-open{opacity:0;scale:.92}}
+/* ---- cambio de vista */
+.barra{view-transition-name:barra}.tabbar{view-transition-name:tabbar}.loc .lienzo{view-transition-name:lugar}
+::view-transition-group(barra),::view-transition-group(tabbar){z-index:9}
+::view-transition-group(titulo),::view-transition-group(lugar){z-index:5;animation-duration:.52s;animation-timing-function:cubic-bezier(.3,.8,.2,1)}
+::view-transition-old(lugar),::view-transition-new(lugar){width:100%;height:100%;object-fit:cover;overflow:clip}
+::view-transition-old(folio){animation:va-sale .26s cubic-bezier(.4,0,1,1) both}
+::view-transition-new(folio){animation:va-entra .46s cubic-bezier(.2,.8,.2,1) .08s both}
+@keyframes va-sale{to{opacity:0;transform:translateX(-5%)}}@keyframes va-entra{from{opacity:0;transform:translateX(7%)}}
+:root[data-vt=atr]::view-transition-old(folio){animation-name:vb-sale}:root[data-vt=atr]::view-transition-new(folio){animation-name:vb-entra}
+@keyframes vb-sale{to{opacity:0;transform:translateX(7%)}}@keyframes vb-entra{from{opacity:0;transform:translateX(-5%)}}
+/* color nuevo que se abre en círculo desde el botón */
+:root[data-vt=tema] :is(.vista,.cabeza h1,.loc .lienzo,.retrato img,.barra,.tabbar){view-transition-name:none!important}
+:root[data-vt=tema]::view-transition-old(root){animation:none}
+:root[data-vt=tema]::view-transition-new(root){animation:circulo .62s cubic-bezier(.4,0,.2,1) both}
+@keyframes circulo{from{clip-path:circle(0 at var(--cx,50%) var(--cy,0))}to{clip-path:circle(150vmax at var(--cx,50%) var(--cy,0))}}
+/* hoja que se agarra por el borde */
+.asa{position:absolute;top:0;bottom:0;width:34px;z-index:2;cursor:grab;touch-action:none}.asa:active{cursor:grabbing}.asa.izq{left:0}.asa.der{right:0}
+.asa::after{content:"";position:absolute;bottom:0;width:0;height:0;transition:width .25s,height .25s;filter:drop-shadow(0 -2px 4px rgb(0 0 0/.3))}
+.asa.der::after{right:0;background:linear-gradient(135deg,var(--rel2) 50%,var(--tapa3) 50%)}.asa.izq::after{left:0;background:linear-gradient(225deg,var(--rel2) 50%,var(--tapa3) 50%)}
+.asa:hover::after,.asa:active::after{width:34px;height:34px}
+.vuelo .pag::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgb(0 0 0/.2),transparent 35% 80%,rgb(255 255 255/.12))}
+.vuelo .rev::after{transform:scaleX(-1)}
+@media(max-width:900px){.asa{display:none}}
+.cap i{opacity:1!important;color:color-mix(in srgb,var(--oro) 82%,var(--ink))!important}
+.clc-icono{color:var(--ink)}
