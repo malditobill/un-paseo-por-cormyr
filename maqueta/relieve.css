@@ -1,0 +1,56 @@
+/* Relieve suave: todo lo que se toca sale de la página; al apretarlo (o si está activo) se hunde hacia adentro */
+:root{
+ --rel:light-dark(#efe5d1,#241c31);--rel2:light-dark(#e7dbc2,#1b1526);
+ --r-osc:light-dark(rgb(122 92 44/.46),rgb(0 0 0/.72));--r-luz:light-dark(#fffdf6,rgb(150 122 214/.24));
+ --alto:4px 4px 9px var(--r-osc),-4px -4px 9px var(--r-luz);
+ --alto-g:8px 8px 18px var(--r-osc),-8px -8px 18px var(--r-luz);
+ --hondo:inset 4px 4px 8px var(--r-osc),inset -4px -4px 8px var(--r-luz);
+ --alto-v:4px 4px 9px var(--r-osc),-4px -4px 9px var(--r-luz),inset 1px 1px 1px rgb(226 206 255/.42),inset -1px -2px 3px rgb(10 3 28/.5);
+ --hondo-v:inset 5px 5px 10px rgb(8 2 24/.78),inset -3px -3px 8px rgb(186 156 246/.34);
+}
+/* sueltos */
+.btn:not(.p),.barra .ir a,.btn-ind.esc,.ind-cab button,.zoom button,.chips button,.cerrar-hoja{background:var(--rel);border:1px solid color-mix(in srgb,var(--oro) 34%,transparent);box-shadow:var(--alto)}
+.btn,.barra .ir a,.btn-ind.esc,.ind-cab button,.zoom button,.chips button,.cerrar-hoja,.tabbar a,.tabbar button,.senal button,.reng button{transition:box-shadow .16s,background .16s,color .2s,scale .16s,width .25s,filter .25s}
+.btn:not(.p):hover,.barra .ir a:hover,.btn-ind.esc:hover,.ind-cab button:hover,.zoom button:hover,.chips button:hover,.cerrar-hoja:hover{background:color-mix(in srgb,var(--rel) 92%,var(--vio));color:var(--ink)}
+.barra .ir{gap:10px}.btn-ind.esc{margin-right:4px;border-radius:14px}
+/* violetas */
+.btn.p{box-shadow:var(--alto-v)}
+.btn.p:active{background:linear-gradient(180deg,light-dark(#241740,#291b45),light-dark(#38265c,#402c66));box-shadow:var(--hondo-v);scale:.98}
+/* apretados o activos */
+.btn:not(.p):active,.barra .ir a:active,.barra .ir a[aria-current=page],.btn-ind.esc:active,:root:has(#dIndice[open]) .btn-ind.esc,.ind-cab button:active,.zoom button:active,.chips button:active,.chips button[aria-pressed=true],.chips button[aria-selected=true],.chips button.on,.cerrar-hoja:active,.tabbar a:active,.tabbar button:active,.tabbar [aria-current=page]{background:var(--rel2);box-shadow:var(--hondo);color:var(--vio)}
+.btn:not(.p):active,.btn-ind.esc:active,.ind-cab button:active,.zoom button:active,.chips button:active,.cerrar-hoja:active{scale:.98}
+.tabbar [aria-current=page],.tabbar a,.tabbar button{border-radius:14px}
+.btn:disabled{box-shadow:none;opacity:.5;scale:none}
+/* renglones: el elegido queda hundido */
+.reng button[aria-current=true],.reng button:active,.ind-arbol .hoja:active,.ind-arbol a.hoja[aria-current=page],.ind-arbol summary:active{background:color-mix(in srgb,var(--vio) 9%,transparent);box-shadow:inset 3px 3px 6px var(--r-osc),inset -3px -3px 6px var(--r-luz)}
+/* señaladores del libro */
+.senal button{box-shadow:inset 1px 1px 1px rgb(255 240 210/.45),inset -2px -2px 4px rgb(10 3 28/.45),3px 4px 8px rgb(20 10 30/.4)}
+.senal button:active,.senal button[aria-current=true]{box-shadow:inset 4px 4px 9px rgb(8 2 24/.7),inset -2px -2px 6px rgb(255 236 200/.28)}
+/* campos: siempre hundidos */
+.ind-filtro input,.filtro input,.buscar input{background:var(--rel2);box-shadow:var(--hondo)}
+.ind-filtro input:focus-visible,.filtro input:focus-visible{box-shadow:var(--hondo),0 0 0 2px var(--vio2)}
+/* tarjetas y paneles */
+.cap,.dcard,.folio-card,.cartela,.rumor,.mesa,.hoja:not(.ind-arbol .hoja),.loc,.hojear{box-shadow:var(--alto-g)}
+.hojear{background:var(--rel);border-color:color-mix(in srgb,var(--oro) 34%,transparent)}
+.cap:active,.dcard:active,.folio-card:active{box-shadow:inset 6px 6px 14px var(--r-osc),inset -6px -6px 14px var(--r-luz)}
+/* sobre el mapa hace falta una base lisa */
+.portada .cta{width:fit-content;max-width:100%;margin-inline:auto;padding:14px 18px;border-radius:40px;background:var(--rel);border:1px solid color-mix(in srgb,var(--oro) 40%,transparent);box-shadow:0 10px 30px rgb(30 16 50/.3)}
+.portada .cta .btn:not(.p){background:var(--rel)}.portada .cta .btn:not(.p):active{background:var(--rel2)}
+.chips{padding:10px}.chips:empty{display:none}
+.zoom button{--r-luz:light-dark(rgb(255 253 246/.7),rgb(150 122 214/.18))}
+/* herramientas (mapa, clima, encuentros): conservan su color */
+.leaflet-bar a,.mapa-viaje button,.mapa-ajustes button,.cl-nav button,.cl-fila button,.enc-fila button{box-shadow:2px 2px 5px rgb(40 24 10/.4),-1px -1px 3px rgb(255 250 235/.35),inset 1px 1px 1px rgb(255 255 255/.3);transition:box-shadow .16s}
+.leaflet-bar a:active,.mapa-viaje button:active,.mapa-ajustes button:active,.cl-nav button:active,.cl-fila button:active,.enc-fila button:active,.mapa-viaje button[aria-pressed=true],.mapa-ajustes button[aria-pressed=true]{box-shadow:inset 3px 3px 6px rgb(10 3 28/.55),inset -2px -2px 4px rgb(255 250 235/.35)}
+@media(max-width:900px){:root{--alto:3px 3px 7px var(--r-osc),-3px -3px 7px var(--r-luz);--alto-g:5px 5px 12px var(--r-osc),-5px -5px 12px var(--r-luz)}.cerrar-hoja{margin:4px 0 0 4px}}
+@media(prefers-reduced-motion:reduce){.btn,.zoom button,.chips button{scale:none!important}}
+/* atlas: botones de la barra y del mapa */
+#mapa-reino .mapa-boton{border-radius:999px;padding-inline:16px;min-height:42px;background:var(--rel);color:var(--ink);border:1px solid color-mix(in srgb,var(--oro) 34%,transparent);box-shadow:var(--alto);transition:box-shadow .16s,background .16s,scale .16s}
+#mapa-reino .mapa-boton:hover{background:color-mix(in srgb,var(--rel) 92%,var(--vio));color:var(--ink)}
+#mapa-reino .mapa-boton:active,#mapa-reino .mapa-boton[aria-pressed=true]{background:var(--rel2);color:var(--vio);box-shadow:var(--hondo)}
+#mapa-reino .mapa-viaje .mapa-boton{min-height:34px;padding:4px 13px;box-shadow:3px 3px 6px var(--r-osc),-2px -2px 5px var(--r-luz)}#mapa-reino .mapa-viaje .mapa-boton:active,#mapa-reino .mapa-viaje .mapa-boton[aria-pressed=true]{box-shadow:var(--hondo)}
+#mapa-reino .mapa-buscar{border-radius:999px;padding-inline:18px;background:var(--rel2);box-shadow:var(--hondo)}
+#mapa-reino .leaflet-bar{border:0;box-shadow:none}
+#mapa-reino .leaflet-bar a,#mapa-reino .leaflet-control-layers-toggle{background-color:var(--rel);color:var(--ink);border:1px solid color-mix(in srgb,var(--oro) 40%,transparent);box-shadow:3px 3px 7px rgb(20 10 5/.45),inset 1px 1px 2px var(--r-luz)}
+#mapa-reino .leaflet-bar a:active,#mapa-reino .leaflet-control-layers-toggle:active{background-color:var(--rel2);box-shadow:var(--hondo)}
+.cl-celda:active,.cl-celda.cl-sel{box-shadow:inset 3px 3px 6px var(--r-osc),inset -2px -2px 5px var(--r-luz)}
+@media(max-width:900px){.vista .envoltura{padding-inline:16px;box-sizing:border-box;width:100%}.folios>*{min-width:0}}

@@ -452,6 +452,7 @@ body>#cl-cabecera{display:none!important}
 .btn-ind.esc svg{width:13px;height:13px;color:var(--oro)}
 </style>
 <link rel="stylesheet" href="codice.css">
+<link rel="stylesheet" href="relieve.css">
 </head>
 <body>
 <div class="fondo" aria-hidden="true">
@@ -483,6 +484,7 @@ body>#cl-cabecera{display:none!important}
 <script src="clima/clima.js"></script>
 <script src="encuentros/encuentros.js"></script>
 <script src="codice.js"></script>
+<script>document.addEventListener('touchstart', () => {}, { passive: true }) // para que :active funcione en iPhone</script>
 <script>
 {
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)]
