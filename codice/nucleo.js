@@ -78,7 +78,29 @@ window.C = (() => {
     tip.dataset.side = below ? 'b' : 't'
   }
   const hide = () => { tip.hidden = true; tipFor = null }
+  // qué mide cada valoración (resumen de «Cómo se valoran los locales»)
+  const VAL = {
+    es: { calidad: ['Lo que el local da por lo que es, sin mirar cuánto cuesta.', 'pulgas, caldo aguado o una hoja que se quiebra al primer golpe', 'lo mejor del reino, digno de la mesa de un noble'],
+      fama: ['Cuánto se conoce el lugar y quién lo frecuenta.', 'lo conocen apenas los vecinos de la calle', 'su nombre corre de Suzail a Arabel y hay que reservar con días de anticipación'],
+      discrecion: ['Qué tan bien guarda los secretos de quien entra.', 'lo que se dice en la mesa se repite en el mercado a la mañana siguiente', 'lo que pasa adentro no sale nunca'],
+      precio: ['Cuánto cuesta.', 'precios de barrio pobre, pagados en cobre', 'tarifas para nobles y mercaderes ricos, en oro y sin regatear'],
+      peligro: ['Qué tan probable es salir robado, estafado, golpeado o emboscado.', 'un lugar seguro, donde la guardia pasa seguido', 'un lugar mortal, que conviene evitar'],
+      de: 'de', est: 'Medida de oídas: se juzga por lo que se cuenta del local.' },
+    en: { calidad: ['What the place gives for what it is, whatever the cost.', 'fleas, watery broth, or a blade that snaps at the first blow', "the best in the realm, worthy of a noble's table"],
+      fama: ['How well known the place is and who frequents it.', 'only the neighbors on the street know it', 'its name runs from Suzail to Arabel, and one must ask days ahead to get a place'],
+      discrecion: ['How well the place keeps the secrets of those who enter.', 'whatever is said at the table is repeated in the market the next morning', 'what happens inside never leaves'],
+      precio: ['What it costs.', 'poor-quarter prices, paid in copper', 'rates for nobles and rich merchants, in gold and without haggling'],
+      peligro: ['How likely one is to be robbed, cheated, beaten, or ambushed.', 'a safe place, where the watch passes often', 'a deadly place, best avoided'],
+      de: 'of', est: 'A measure by hearsay: judged by what is told of the place.' }
+  }
+  function valHTML(el) {
+    const V = VAL[document.documentElement.lang] || VAL.es, ic = [...el.querySelectorAll('.vi')], k = ic.length && [...ic[0].classList].find((c) => c.startsWith('vi-')).slice(3), v = V[k]
+    if (!v) return ''
+    const n = ic.filter((i) => !i.classList.contains('off')).length, i1 = `<i class="vi vi-${k}"></i>`
+    return `<b class="peek-t">${esc(el.querySelector('.val-n').textContent)} · ${n} ${V.de} 5</b><div class="peek-ic">${ic.map((i) => i.outerHTML).join('')}</div><p>${v[0]}</p><p class="peek-v"><span>1 ${i1}</span><span>${v[1]}</span><span>5 ${i1}</span><span>${v[2]}</span></p>${el.querySelector('.val-est') ? `<p class="peek-x">◦ ${V.est}</p>` : ''}`
+  }
   function peekHTML(el, art) {
+    if (el.matches('.val')) return valHTML(el)
     const L = PK[document.documentElement.lang] || PK.es
     if (el.matches('.fnr')) {
       const li = document.querySelector(`.marg li[data-n="${el.dataset.fn}"]`), n = li ? li.querySelector('div').innerHTML : ''
@@ -90,7 +112,8 @@ window.C = (() => {
   const strip = (h) => String(h || '').replace(/<sup>.*?<\/sup>/g, '').replace(/<span class="tt-caja">.*?<\/span><\/span>/g, '').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim()
   function bindPeeks(root) {
     if (!tip.isConnected) document.body.append(tip)
-    const sel = '[data-peek],.texto a[data-slug],.marg a[data-slug],.fnr'
+    const sel = '[data-peek],.texto a[data-slug],.marg a[data-slug],.fnr,.val'
+    root.querySelectorAll('.val').forEach((v) => { v.setAttribute('aria-label', v.title); v.removeAttribute('title'); v.tabIndex = 0; v.setAttribute('role', 'img') })
     root.addEventListener('pointerover', (e) => { const el = e.target.closest(sel); if (el && !el.hasAttribute('data-direct') && e.pointerType === 'mouse' && el !== tipFor) show(el, peekHTML(el)) })
     root.addEventListener('pointerout', (e) => { const el = e.target.closest(sel); if (el && e.pointerType === 'mouse' && !el.contains(e.relatedTarget)) hide() })
     root.addEventListener('focusin', (e) => { const el = e.target.closest(sel); if (el && !el.hasAttribute('data-direct')) show(el, peekHTML(el)) })
@@ -98,6 +121,7 @@ window.C = (() => {
     root.addEventListener('click', (e) => {
       const el = e.target.closest(sel); if (!el) return
       // con mouse o teclado el enlace se sigue; con el dedo, dentro del texto, el primer toque muestra el resumen y el segundo abre
+      if (el.matches('.val')) { if (e.pointerType === 'touch') show(el, peekHTML(el)); return }
       if (!el.matches('.fnr') && (e.pointerType !== 'touch' || tipFor === el || !el.closest('.texto p,.texto li') || !peekHTML(el))) { hide(); return }
       e.preventDefault()
       if (tipFor === el) hide(); else show(el, peekHTML(el))
@@ -107,7 +131,7 @@ window.C = (() => {
   }
   const tab = () => {}
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') hide(); })
-  document.addEventListener('pointerdown', (e) => { if (!tip.hidden && !tip.contains(e.target) && !e.target.closest('[data-peek],[data-slug],.fnr')) hide() })
+  document.addEventListener('pointerdown', (e) => { if (!tip.hidden && !tip.contains(e.target) && !e.target.closest('[data-peek],[data-slug],.fnr,.val')) hide() })
 
   // ---- búsqueda en los títulos reales del sitio (790 en castellano, 786 en inglés)
   function search(q, n = 8) {

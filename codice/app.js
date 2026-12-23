@@ -110,7 +110,7 @@ function blason(cls = 'blason') {
 const ESCUDITO = `<svg viewBox="40 24 320 410" aria-hidden="true"><path d="${ESCUDO}" fill="var(--campo-a)" stroke="currentColor" stroke-width="14"/><image href="${C.BASE}img/dragon-cormyr.svg" x="74" y="70" width="249.6" height="273"/></svg>`
 
 const ORLA = `<svg class="orla" viewBox="0 0 420 30" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M10 15h150M260 15h150"/><path d="M160 15c12-14 30-14 40 0 10 14 28 14 40 0"/><path d="M160 15c12 14 30 14 40 0 10-14 28-14 40 0"/><circle cx="210" cy="15" r="4" fill="currentColor"/><circle cx="10" cy="15" r="2" fill="currentColor"/><circle cx="410" cy="15" r="2" fill="currentColor"/></svg>`
-const LACRE = `<svg class="lacre" viewBox="0 0 64 64" aria-hidden="true"><path fill="#8e1f30" d="M32 3c5 4 9 2 13 6s3 8 7 12 1 9 4 13-2 8-4 12-1 9-6 11-8 1-13 4-8 0-12-2-9-2-11-7-6-7-5-12-3-8-1-13 1-9 5-12 7-2 11-6 7-1 12-1z"/><circle cx="32" cy="32" r="17" fill="none" stroke="#c94a5c" stroke-width="2"/><path fill="none" stroke="#e7a3ad" stroke-width="3" stroke-linecap="round" d="M26 40c2-8 6-14 6-20M38 40c-2-8-6-14-6-20M24 26c4 2 6 4 8 8 2-4 4-6 8-8"/></svg>`
+const LACRE = `<i class="lacre" aria-hidden="true"></i>`
 
 // mapa recortado alrededor de un lugar
 function recorte(u, w = 1400, h = 700) {

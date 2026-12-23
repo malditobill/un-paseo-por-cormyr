@@ -115,13 +115,16 @@ sup{line-height:0}
 /* sello */
 .sellado{margin:40px 0 20px;border-radius:14px;border:1px solid var(--line);background:linear-gradient(135deg,light-dark(rgba(123,31,46,.07),rgba(217,103,122,.08)),transparent);overflow:hidden}
 .sellado>button{display:flex;align-items:center;gap:16px;width:100%;padding:18px 22px;border:0;background:none;cursor:pointer;text-align:left}
-.lacre{width:58px;height:58px;flex:none;filter:drop-shadow(0 4px 8px rgba(0,0,0,.35));transition:transform .5s cubic-bezier(.4,1.6,.5,1)}
+.lacre{position:relative;width:92px;height:92px;margin:-6px 0;flex:none;filter:drop-shadow(0 4px 8px rgba(0,0,0,.35));transition:transform .5s cubic-bezier(.4,1.6,.5,1)}
 .sellado>button:hover .lacre{transform:rotate(-12deg) scale(1.06)}
 .sellado b{display:block;font:700 24px "Cormorant SC",serif;color:var(--sangre)}
 .sellado span{color:var(--mute);font-size:15.5px}
 .secretos{display:grid;grid-template-rows:0fr;transition:grid-template-rows .7s cubic-bezier(.2,.7,.2,1)}
 .sellado.abierto .secretos{grid-template-rows:1fr}
-.sellado.abierto .lacre{transform:scale(.8) rotate(25deg);opacity:.5}
+.lacre::before,.lacre::after{content:"";position:absolute;inset:0;background:url(img/lacre.webp) center/contain no-repeat;transition:opacity .18s}
+.lacre::after{background-image:url(img/lacre-roto.webp);opacity:0}
+.sellado.abierto .lacre::before{opacity:0}.sellado.abierto .lacre::after{opacity:1}.sellado.abierto .lacre{transform:scale(.94)}
+@media(max-width:640px){.lacre{width:72px;height:72px}}
 .secretos>div{overflow:hidden}
 .secretos ul{margin:0;padding:4px 26px 22px 48px}
 .secretos li{margin:0 0 .7em}
@@ -305,7 +308,6 @@ dialog.indice::backdrop{background:rgb(12 8 16/.45);backdrop-filter:blur(2px)}
 .val{display:inline-flex;align-items:center;gap:3px;white-space:nowrap}
 .val-n{font-size:14px;color:var(--mute);margin-right:4px}
 .vi{width:9px;height:9px;border-radius:50%;background:var(--oro)}
-.vi.off{background:none;box-shadow:inset 0 0 0 1px var(--oro)}
 .val-est{color:var(--mute);font-size:12px;margin-left:2px}
 .tabla>div>p{color:var(--mute);font-size:15px;font-style:italic}
 .tabla h3{font-size:24px;margin:22px 0 6px;color:var(--vio)}
@@ -688,10 +690,14 @@ select{background-color:var(--rel2);color:var(--ink)}
 .cat-tabla td:nth-child(2){white-space:nowrap;font-variant-numeric:tabular-nums}
 @media(max-width:640px){.cat-tabla :is(th,td):nth-child(4){display:none}.cat-tabla td:nth-child(2){white-space:normal}.hoja{padding:16px}.hoja th{white-space:normal}}
 /* íconos de valoración */
-.vi{width:1.3em;height:1.3em;border-radius:0;background:center/contain no-repeat;display:inline-block}.vi.off{box-shadow:none;opacity:.22;filter:grayscale(1)}
+.vi{width:1.3em;height:1.3em;border-radius:0;background:center/contain no-repeat;display:inline-block}.vi.off{box-shadow:none;opacity:.3;filter:grayscale(1)}
 .vi-calidad{background-image:url(../static/valoracion/calidad.webp)}.vi-fama{background-image:url(../static/valoracion/fama.webp)}.vi-discrecion{background-image:url(../static/valoracion/discrecion.webp)}.vi-precio{background-image:url(../static/valoracion/precio.webp)}.vi-peligro{background-image:url(../static/valoracion/peligro.webp)}
 .vi.vi-grande{display:block;width:4.5rem;height:4.5rem;margin:18px 0 4px}
-.cartela .val{flex-wrap:wrap}
+.vals{flex-direction:column;align-items:flex-start;gap:2px}
+.cartela .val{display:grid;grid-template-columns:6.4em repeat(5,1.3em) auto;align-items:center;gap:4px;min-height:32px;padding:0 8px 0 0;border-radius:8px;cursor:help}
+.val:hover,.val:focus-visible{background:color-mix(in srgb,var(--vio) 9%,transparent)}.val .val-n{font-size:16px}
+.peek-ic{display:flex;gap:8px;margin:10px 0 8px}.peek-ic .vi{width:52px;height:52px}.peek-v .vi{width:34px;height:34px}
+.peek-v{display:grid;grid-template-columns:auto 1fr;gap:8px 12px;align-items:center}.peek-v>span:nth-child(odd){display:flex;align-items:center;gap:4px;font-weight:600;color:var(--vio)}
 /* hojas de juego */
 .hoja .sb-sec{font:700 18px "Cormorant SC",serif;color:var(--oro);border-bottom:1px solid var(--line);margin:18px 0 6px}.hoja .sb-p{margin:0 0 8px}.hoja .table-container{overflow:visible;margin:0}
 .hoja .tt{position:static}.hoja td,.hoja .sb-p,.hoja .sb-line{position:relative}.hoja .tt-caja{top:auto!important;bottom:calc(100% + 4px);width:min(380px,100%)!important}
