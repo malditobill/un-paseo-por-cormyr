@@ -97,7 +97,7 @@ window.C = (() => {
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') hide(); if (e.key === 'Enter' && e.target.matches?.('[data-peek],[data-go],.fnr') && e.target.tagName !== 'BUTTON' && !e.target.hasAttribute('href')) e.target.click() })
   document.addEventListener('pointerdown', (e) => { if (!tip.hidden && !tip.contains(e.target) && !e.target.closest('[data-peek],[data-go],.fnr')) hide() })
 
-  // ---- búsqueda en los títulos reales del sitio (1.108 en castellano, 591 en inglés)
+  // ---- búsqueda en los títulos reales del sitio (790 en castellano, 786 en inglés)
   function search(q, n = 8) {
     q = norm(q.trim()); if (!q) return []
     const out = []
@@ -123,7 +123,7 @@ window.C = (() => {
         (area ? '' : p.t === 'capital' ? `<path class="mk" d="M0 ${-s}L${s * .3} ${-s * .3} ${s} 0 ${s * .3} ${s * .3} 0 ${s} ${-s * .3} ${s * .3} ${-s} 0 ${-s * .3} ${-s * .3}Z"/>` : p.t === 'castillo' ? `<rect class="mk" x="${-s / 2}" y="${-s / 2}" width="${s}" height="${s}" transform="rotate(45)"/>` : `<circle class="mk" r="${s / 2}"/>`) +
         (labels ? `<text class="lb" y="${area ? 0 : s / 2 + L * .95}" font-size="${L}">${esc(p.n)}</text>` : '') + '</g>'
     }).join('')
-    return `<svg class="${cls}" ${id ? `id="${id}"` : ''} viewBox="0 0 ${W.w} ${W.h}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Mapa del reino de Cormyr"><image class="fondo-pluma c" href="img/mapa-claro.webp" width="${W.w}" height="${W.h}"/><image class="fondo-pluma o" href="img/mapa-oscuro.webp" width="${W.w}" height="${W.h}"/><g class="trazos">${paths}</g><g class="lugares">${pts}</g></svg>`
+    return `<svg class="${cls}" ${id ? `id="${id}"` : ''} viewBox="0 0 ${W.w} ${W.h}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Mapa del reino de Cormyr"><image class="fondo-pluma c" href="img/mapa-claro.webp" width="${W.w}" height="${W.h}"/><g class="trazos">${paths}</g><g class="lugares">${pts}</g></svg>`
   }
   const place = (u) => D.world.places.find((p) => p.u === u)
 
