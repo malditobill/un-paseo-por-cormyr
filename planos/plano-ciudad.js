@@ -12,26 +12,28 @@
   if (!yo) return
   const RAIZ = yo.replace(/planos\/plano-ciudad\.js.*$/, "")
   const V = (yo.match(/[?&]v=([^&]+)/) || [])[1] || ""
+  // en las páginas en inglés: rótulos en inglés, medidas en pies y los locales de locales-en.json (scripts/web/planos.py ingles)
+  const EN = document.documentElement.lang === "en", _ = (es, en) => (EN ? en : es)
   const conV = (u) => u + (V ? (u.includes("?") ? "&" : "?") + "v=" + V : "")
 
   const P = { perg: "#FCFAF6", tinta: "#262040", viol: "#3D3265", oro: "#B08D3C", oroO: "#8A6A1F",
     oroC: "#D9B56C", marfil: "#F3EAD9", gran: "#6B2A3A" }
   // mismas categorías y colores que el visor de Codex (Arabel - copia/lector.js)
   const CATS = {
-    gobierno: ["Gobierno y guarnición", P.gran, P.tinta, P.perg],
-    puerta: ["Puertas", P.tinta, P.tinta, P.perg],
-    templo: ["Templos y santuarios", P.viol, P.tinta, P.perg],
-    casa: ["Casas nobles y mercantes", P.oro, P.tinta, P.tinta],
-    posada: ["Posadas", P.oroC, P.tinta, P.tinta],
-    pension: ["Pensiones", P.marfil, P.oroO, P.tinta],
-    taberna: ["Tabernas", P.perg, P.gran, P.gran],
-    comida: ["Comedores", P.marfil, P.gran, P.gran],
-    festhall: ["Casas de placer", P.perg, P.viol, P.viol],
-    tienda: ["Tiendas y oficios", P.perg, P.tinta, P.tinta],
-    servicio: ["Servicios", P.marfil, P.viol, P.viol],
-    mercado: ["Mercados", P.oro, P.oroO, P.perg],
-    almacen: ["Almacenes y corrales", P.oroO, P.tinta, P.perg],
-    otro: ["Otros", P.perg, P.oroO, P.oroO],
+    gobierno: [_("Gobierno y guarnición", "Government and garrison"), P.gran, P.tinta, P.perg],
+    puerta: [_("Puertas", "Gates"), P.tinta, P.tinta, P.perg],
+    templo: [_("Templos y santuarios", "Temples and shrines"), P.viol, P.tinta, P.perg],
+    casa: [_("Casas nobles y mercantes", "Noble and merchant houses"), P.oro, P.tinta, P.tinta],
+    posada: [_("Posadas", "Inns"), P.oroC, P.tinta, P.tinta],
+    pension: [_("Pensiones", "Boarding houses"), P.marfil, P.oroO, P.tinta],
+    taberna: [_("Tabernas", "Taverns"), P.perg, P.gran, P.gran],
+    comida: [_("Comedores", "Eateries"), P.marfil, P.gran, P.gran],
+    festhall: [_("Casas de placer", "Festhalls"), P.perg, P.viol, P.viol],
+    tienda: [_("Tiendas y oficios", "Shops and trades"), P.perg, P.tinta, P.tinta],
+    servicio: [_("Servicios", "Services"), P.marfil, P.viol, P.viol],
+    mercado: [_("Mercados", "Markets"), P.oro, P.oroO, P.perg],
+    almacen: [_("Almacenes y corrales", "Warehouses and yards"), P.oroO, P.tinta, P.perg],
+    otro: [_("Otros", "Other"), P.perg, P.oroO, P.oroO],
   }
   const esc = (s) => String(s || "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c])
 
@@ -63,10 +65,10 @@
   function cargarCiudad(c) {
     datos[c] = datos[c] || Promise.all([
       fetch(conV(RAIZ + `planos/${c}/plano.json`)).then((r) => r.json()),
-      fetch(conV(RAIZ + `planos/${c}/locales.json`)).then((r) => r.json()),
+      fetch(conV(RAIZ + `planos/${c}/${_("locales", "locales-en")}.json`)).then((r) => r.json()),
       // inmediaciones (scripts/web/plano_fondo.py): opcional
       fetch(conV(RAIZ + `planos/${c}/fondo/fondo.json`)).then((r) => (r.ok ? r.json() : null)).catch(() => null),
-    ]).then(([p, l, f]) => { p._fondo = f; return [p, l] })
+    ]).then(([p, l, f]) => { p._fondo = f; if (EN) { p.articulo = l.articulo; l = l.locales } return [p, l] })
     return datos[c]
   }
   // ruta de la página actual, igual que la columna «art» de locales.json
@@ -93,17 +95,17 @@
     // barra como la del mapa del reino (buscar, reguladores del dibujo, pantalla completa); el plano chico de un
     // local se queda con el botón ⛶
     const barra = grande ? `<div class="pc-herr">
-        <input type="search" class="pc-buscar" placeholder="Buscar un local…" aria-label="Buscar un local" list="pc-lista-${esc(plano.ciudad)}">
+        <input type="search" class="pc-buscar" placeholder="${_("Buscar un local…", "Find a place…")}" aria-label="${_("Buscar un local", "Find a place")}" list="pc-lista-${esc(plano.ciudad)}">
         <datalist id="pc-lista-${esc(plano.ciudad)}">${locales.filter((l) => l.x != null).map((l) => `<option value="${esc(l.n + " · " + l.nombre)}">`).join("")}</datalist>
         <div class="pc-ajustes">
-          <label>Dibujo <input type="range" min="20" max="100" step="5" data-k="op" aria-label="Intensidad del dibujo"><output></output></label>
-          <label>Sepia <input type="range" min="0" max="100" step="5" data-k="sep" aria-label="Tono sepia del dibujo"><output></output></label>
+          <label>${_("Dibujo", "Drawing")} <input type="range" min="20" max="100" step="5" data-k="op" aria-label="${_("Intensidad del dibujo", "Drawing intensity")}"><output></output></label>
+          <label>Sepia <input type="range" min="0" max="100" step="5" data-k="sep" aria-label="${_("Tono sepia del dibujo", "Sepia tone of the drawing")}"><output></output></label>
         </div>
-        <button type="button" class="pc-boton pc-completa" aria-pressed="false">Pantalla completa</button>
+        <button type="button" class="pc-boton pc-completa" aria-pressed="false">${_("Pantalla completa", "Full screen")}</button>
       </div>` : ""
     // referencias en la barra izquierda: solo en el plano grande y solo en pantalla completa (pedido del usuario,
     // 2026-12-05); por categoría, como la leyenda de abajo del plano
-    const refs = grande ? `<aside class="pc-refs" aria-label="Referencias del plano"><h3>Referencias</h3>` +
+    const refs = grande ? `<aside class="pc-refs" aria-label="${_("Referencias del plano", "Key to the plan")}"><h3>${_("Referencias", "Key")}</h3>` +
       Object.keys(CATS).filter((c) => locales.some((l) => (CATS[l.cat] ? l.cat : "otro") === c)).map((c) => {
         const [et, f, b] = CATS[c]
         const ls = locales.filter((l) => (CATS[l.cat] ? l.cat : "otro") === c)
@@ -112,8 +114,8 @@
           "</ol></div>"
       }).join("") + "</aside>" : ""
     el.innerHTML = barra + `<div class="pc-cuerpo">${refs}<div class="pc-marco"><div class="pc-lienzo"></div>
-      <div class="pc-velo" role="button" tabindex="0">Tocá el plano para explorarlo</div>
-      ${grande ? "" : '<button class="pc-pantalla" type="button" title="Pantalla completa" aria-label="Pantalla completa">⛶</button>'}</div></div>`
+      <div class="pc-velo" role="button" tabindex="0">${_("Toca el plano para explorarlo", "Tap the plan to explore it")}</div>
+      ${grande ? "" : `<button class="pc-pantalla" type="button" title="${_("Pantalla completa", "Full screen")}" aria-label="${_("Pantalla completa", "Full screen")}">⛶</button>`}</div></div>`
     const lienzo = el.querySelector(".pc-lienzo")
     const W = plano.ancho, H = plano.alto, lim = [[-H, 0], [0, W]]
     const F = plano._fondo
@@ -200,11 +202,11 @@
       el.classList.toggle("pc-full", si)
       document.documentElement.classList.toggle("pc-sin-scroll", si)
       if (grande) {
-        bPant.textContent = si ? "Salir de pantalla completa" : "Pantalla completa"
+        bPant.textContent = si ? _("Salir de pantalla completa", "Exit full screen") : _("Pantalla completa", "Full screen")
         bPant.setAttribute("aria-pressed", si)
       } else {
         bPant.textContent = si ? "✕" : "⛶"
-        bPant.title = si ? "Salir de pantalla completa" : "Pantalla completa"
+        bPant.title = si ? _("Salir de pantalla completa", "Exit full screen") : _("Pantalla completa", "Full screen")
       }
       activo(si)
       setTimeout(() => mapa.invalidateSize(), 50)
@@ -244,13 +246,18 @@
       new Esc().addTo(mapa)
       const upd = () => {
         const pxPorM = Math.pow(2, mapa.getZoom()) / (plano.pies_por_px * 0.3048)
+        if (EN) {
+          const pxPorPie = pxPorM * 0.3048, p = [50, 100, 200, 300, 500, 1000, 2000, 3000].find((x) => x * pxPorPie >= 60) || 3000
+          d.innerHTML = `<div class="pc-barra" style="width:${(p * pxPorPie).toFixed(0)}px"></div>${p.toLocaleString("en-US")} ft.`
+          return
+        }
         const m = [25, 50, 100, 200, 250, 500, 1000].find((x) => x * pxPorM >= 60) || 1000
         d.innerHTML = `<div class="pc-barra" style="width:${(m * pxPorM).toFixed(0)}px"></div>${m} m`
       }
       mapa.on("zoomend", upd); upd()
     }
     const Rosa = L.Control.extend({ options: { position: "topleft" }, onAdd() {
-      const d = L.DomUtil.create("div", "pc-rosa"); d.innerHTML = "▲<br>N"; d.title = "Norte"; return d } })
+      const d = L.DomUtil.create("div", "pc-rosa"); d.innerHTML = "▲<br>N"; d.title = _("Norte", "North"); return d } })
     new Rosa().addTo(mapa)
 
     // marcas
@@ -263,10 +270,10 @@
       m.bindPopup(() => {
         const [et] = CATS[l.cat] || CATS.otro
         const enlace = l.art && l.art !== aqui
-          ? `<a class="pc-ir internal" href="${RAIZ + l.art.split("/").map(encodeURIComponent).join("/")}">Leer el artículo →</a>` : ""
+          ? `<a class="pc-ir internal" href="${RAIZ + l.art.split("/").map(encodeURIComponent).join("/")}">${_("Leer el artículo →", "Read the article →")}</a>` : ""
         // página propia del lugar, fuera del códice (p. ej. la Ciudadela por dentro): sin la navegación interna de Quartz
         const pagina = l.pag
-          ? `<a class="pc-ir pc-pag" data-router-ignore href="${RAIZ + l.pag}">${esc(l.pag_t || "Ver el plano")} →</a>` : ""
+          ? `<a class="pc-ir pc-pag" data-router-ignore href="${RAIZ + l.pag}">${esc(l.pag_t || _("Ver el plano", "See the plan"))} →</a>` : ""
         return `<div class="pc-pop-n">${esc(l.n)} · ${esc(et)}</div><div class="pc-pop-t">${esc(l.nombre)}</div>` +
           `<div class="pc-pop-r">${esc(l.rubro)}</div>${pagina}${enlace}`
       }, { maxWidth: 260 })
@@ -335,7 +342,7 @@
       const a = document.createElement("a")
       a.className = "pc-ciudad internal"
       a.href = RAIZ + plano.articulo.split("/").map(encodeURIComponent).join("/") + "#plano-de-la-ciudad"
-      a.textContent = `Plano completo de ${plano.nombre} →`
+      a.textContent = _(`Plano completo de ${plano.nombre} →`, `Full plan of ${plano.nombre} →`)
       el.appendChild(a)
     }
     el._mapa = mapa
@@ -361,7 +368,7 @@
       const usadas = Object.keys(CATS).filter((c) => locales.some((l) => (CATS[l.cat] ? l.cat : "otro") === c))
       const ley = document.createElement("details")
       ley.className = "pc-leyenda"
-      ley.innerHTML = `<summary>Referencias del plano (${locales.length})</summary>` + usadas.map((c) => {
+      ley.innerHTML = `<summary>${_("Referencias del plano", "Key to the plan")} (${locales.length})</summary>` + usadas.map((c) => {
         const [et, f, b] = CATS[c]
         const ls = locales.filter((l) => (CATS[l.cat] ? l.cat : "otro") === c)
         return `<div class="pc-grupo"><div class="pc-cat"><span class="pc-punto" style="background:${f};border-color:${b}"></span>${et}</div><ol>` +
@@ -384,7 +391,7 @@
         try { ruta = decodeURIComponent(new URL(a.href).pathname).slice(decodeURIComponent(new URL(RAIZ).pathname).length).replace(/\.html$/, "") } catch (e) { continue }
         const ns = porArt[ruta]; if (!ns) continue
         const b = document.createElement("button")
-        b.type = "button"; b.className = "pc-ver"; b.title = "Ver en el plano"; b.setAttribute("aria-label", "Ver en el plano")
+        b.type = "button"; b.className = "pc-ver"; b.title = _("Ver en el plano", "See on the plan"); b.setAttribute("aria-label", b.title)
         b.textContent = "⌖"
         b.addEventListener("click", () => irA(el, ns[0]))
         a.after(b)
@@ -413,7 +420,7 @@
         obs.unobserve(el)
         if (el.dataset.listo) continue
         el.dataset.listo = "1"
-        arma(el).catch(() => { el.textContent = "No se pudo cargar el plano."; delete el.dataset.listo })
+        arma(el).catch(() => { el.textContent = _("No se pudo cargar el plano.", "The plan could not be loaded."); delete el.dataset.listo })
       }
     }, { rootMargin: "300px" })
     for (const el of els) obs.observe(el)

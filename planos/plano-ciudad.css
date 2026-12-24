@@ -63,6 +63,8 @@
 .plano-ciudad:hover .pc-velo, .plano-ciudad .pc-velo:focus-visible { opacity: 1; }
 @media (hover: none) { .plano-ciudad .pc-velo { opacity: 1; } }
 .plano-ciudad.pc-activo .pc-velo { display: none; }
+/* en pantallas angostas el aviso va por encima de la escala, que si no lo tapa */
+@media (max-width: 600px) { .plano-ciudad .pc-velo { padding-bottom: 2.9rem; } }
 
 .plano-ciudad .pc-pantalla {
   position: absolute; top: 8px; right: 8px; z-index: 1000; width: 32px; height: 32px; padding: 0;

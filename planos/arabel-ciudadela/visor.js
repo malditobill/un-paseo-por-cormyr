@@ -14,7 +14,6 @@ if (MARCO) addEventListener('click', e => { const a = e.target.closest?.('a[href
 const URLS = {};
 // inglés (W.en): textos propios del visor y medidas en pies
 const EN = !!W.en, _ = (es, en) => EN ? en : es, PIE = .3048;
-const SOLO = EN && MARCO === 'articulo';   // el artículo inglés no tiene mapa al que salir: ni guía hacia afuera ni salida al alejarse
 const altura = n => EN ? `${String(Math.round(n / PIE)).replace('-', '−')} ft.` : `${String(n).replace('.', ',').replace('-', '−')} m`;
 const area = n => EN ? `${Number((n / PIE / PIE).toPrecision(2)).toLocaleString('en-US')} sq. ft.` : `${n} m²`;
 // los rótulos dibujados se cambian al cargar el plano: hay un solo juego de planos para los dos idiomas
@@ -182,7 +181,7 @@ function hoja() {
 }
 const ficha = (L, n, s) => { const f = L.e.salas[s]; return f && f.nivel === n ? f : null; };
 function migas() {
-  const p = SOLO ? [] : [[W.reino.n, MARCO ? '#salir-reino' : '#/']]; if (L.ciudad && !SOLO) p.push([W.ciudades[L.ciudad].n, MARCO ? '#salir' : `#/${L.ciudad}`]); if (L.fort) p.push([L.f.nombre, base(L)]);
+  const p = [[W.reino.n, MARCO ? '#salir-reino' : '#/']]; if (L.ciudad) p.push([W.ciudades[L.ciudad].n, MARCO ? '#salir' : `#/${L.ciudad}`]); if (L.fort) p.push([L.f.nombre, base(L)]);
   if (L.tema) p.push([L.f.temas[L.tema].nombre]); if (L.ed) p.push([L.e.n, dir(L, L.ed)]); if (L.sala) p.push([L.e.salas[L.sala].n]);
   $('.miga ol').innerHTML = p.map(([t, h], i) => `<li>${i < p.length - 1 ? `<a href="${h}">${esc(t)}</a>` : `<span aria-current="page">${esc(t)}</span>`}</li>`).join('');
   const m = $('.miga'); m.scrollLeft = m.scrollWidth; document.title = p.at(-1)[0] + _(' · Un paseo por Cormyr', ' · A Walk Through Cormyr');
@@ -219,7 +218,7 @@ const corta = () => { if (actual) { viva++; dejaSolo(actual); cam.a = 0; } };
 let freno = 0, tapa = 0;
 function sale(z) {
   const E = actual, todo = encuadre(E, E.caja, 0).z, dentro = L.sala || (E.t === 'f' && L.ed);
-  if (z > (dentro ? Math.min(todo * .95, meta().z * .85) : todo * .72) || E.t === 'r' || (SOLO && E.t === 'f' && !dentro)) return false;
+  if (z > (dentro ? Math.min(todo * .95, meta().z * .85) : todo * .72) || E.t === 'r') return false;
   const a = L.sala ? dir(L, L.ed, L.piso) : L.ed ? (tema ? dir(L, 'tema', tema) : base(L)) : L.fort ? (MARCO ? '#salir' : `#/${L.ciudad}`) : '#/';
   freno = performance.now() + 900; tapa = freno + 900; ve(a); return true;
 }

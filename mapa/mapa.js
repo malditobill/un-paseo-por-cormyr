@@ -165,7 +165,7 @@
       panel.querySelector(".mover-copiar").addEventListener("click", () => {
         const ta = panel.querySelector("textarea"), est = panel.querySelector(".mover-estado")
         const ok = () => (est.textContent = `Copiado: ${movidos.size} lugar(es).`)
-        const mal = () => { ta.select(); est.textContent = "Seleccioné el texto: copialo con Ctrl+C." }
+        const mal = () => { ta.select(); est.textContent = "Seleccioné el texto: cópialo con Ctrl+C." }
         try { navigator.clipboard.writeText(ta.value).then(ok, mal) } catch (e) { mal() }
       })
     }
@@ -286,7 +286,7 @@
       elegida = null
       delete el.dataset.elegido
     }
-    // las ciudades con plano salen de web/planos.tsv (planos/niveles.js, solo en castellano: en inglés no hay planos)
+    // las ciudades con plano salen de web/planos.tsv (planos/niveles.js)
     const conPlano = (n) => !!(window.NIVELES && window.NIVELES.ciudadDe(n))
     function mostrarFicha(f, marca) {
       const d = fichaCtl.getContainer()
@@ -529,7 +529,7 @@
       el._ctx = ctx
       el.dispatchEvent(new Event("mapa-listo"))
       // continuidad con los planos de ciudad (planos/niveles.js); si no están, el mapa queda solo
-      if (!ctx.EDITAR && !EN) {
+      if (!ctx.EDITAR) {
         if (window.NIVELES) window.NIVELES.iniciar()
         else cargar("script", { src: conV(RAIZ + "planos/niveles.js") }).catch(() => {})
       }

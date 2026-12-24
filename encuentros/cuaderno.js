@@ -227,7 +227,7 @@
     const nuevo = (() => { try { const x = JSON.parse(localStorage.getItem(NUEVO)); localStorage.removeItem(NUEVO); return x } catch { return null } })()
     const guardar = () => {
       S.abierto = v ? v.id : null
-      try { localStorage.setItem(GUARDADOS, JSON.stringify(S)) } catch { aviso = "No entra más en la memoria del navegador: guardá este viaje como archivo y borrá alguno de la lista." }
+      try { localStorage.setItem(GUARDADOS, JSON.stringify(S)) } catch { aviso = "No entra más en la memoria del navegador: guarda este viaje como archivo y borra alguno de la lista." }
     }
     const abrirViaje = (x) => { v = x || null; deshacer = null; dias = v ? recorrer(v) : [] }
     const sumar = (x) => { S.viajes.unshift(x); abrirViaje(x); guardar() }
@@ -262,7 +262,7 @@
         <div class="enc-fila">
           <button type="button" data-a="tirar">${est.tirado ? "Volver a tirar el día" : "Tirar este día"}</button>
           <button type="button" class="enc-sec" data-a="agregar">Agregar un encuentro</button>
-          ${est.quieto ? `<button type="button" class="enc-sec" data-a="seguir">Quitar esta parada</button>` : `<label>Demora <select data-dia="demora">${op(dem, est.demora || 0)}</select></label><button type="button" class="enc-sec" data-a="parar">Parar un día acá</button>`}
+          ${est.quieto ? `<button type="button" class="enc-sec" data-a="seguir">Quitar esta parada</button>` : `<label>Demora <select data-dia="demora">${op(dem, est.demora || 0)}</select></label><button type="button" class="enc-sec" data-a="parar">Parar un día aquí</button>`}
           ${D.llega ? "" : `<label>Noche <select data-dia="noche">${op({ "": "como el resto del viaje", vista: NOCHES.vista, escondidos: NOCHES.escondidos, posada: NOCHES.posada }, est.noche || "")}</select></label>`}
         </div>
         <div class="cua-encs">${est.enc.map((e, i) => `<div class="cua-enc${e.fijo ? " fijo" : ""}" data-i="${i}">${limpio(E.tarjeta(e.res, esc(deEnc(e)) + (e.region ? "" : ", fuera del reino")).replace('class="enc-tiradas" open', 'class="enc-tiradas"'))}<div class="cua-acc"><button type="button" data-a="fijar" aria-pressed="${!!e.fijo}">${e.fijo ? "Fijado" : "Fijar"}</button><button type="button" data-a="otro">Cambiar por otro</button><button type="button" data-a="quitar">Quitar</button></div></div>`).join("")}</div>
@@ -288,7 +288,7 @@
         <p class="cua-resumen">${esc(cabecera(v, dias))}</p>
         <div class="enc-fila"><button type="button" data-a="todo">${dias.some((D) => estado(v, D.d).tirado) ? "Volver a tirar todo el viaje" : "Tirar todo el viaje"}</button>
           <button type="button" class="enc-sec" data-a="archivo">Guardar como archivo</button><button type="button" class="enc-sec" data-a="copiar">Copiar como texto</button><button type="button" class="enc-sec" data-a="imprimir">Imprimir o PDF</button><button type="button" class="enc-sec" data-a="borrar">Borrar este viaje</button></div>` :
-          `<p>Todavía no hay ningún viaje. En el Atlas, usá «Medir distancia», marcá la ruta y apretá «Llevar al cuaderno de viaje».</p>`}
+          `<p>Todavía no hay ningún viaje. En el Atlas, usa «Medir distancia», marca la ruta y pulsa «Llevar al cuaderno de viaje».</p>`}
         <p class="cua-aviso" role="status">${esc(aviso)}${deshacer ? ` <button type="button" data-a="deshacer">Deshacer</button>` : ""}</p>
         ${E.REGLA.replace("</details>", `<p><b>En el cuaderno</b> la zona sale del mapa, y esa clasificación es de esta wiki. Un camino principal es muy transitado. Es civilizado lo que queda a menos de 29 km de una ciudad grande o de 10 km de una población (<i>Forgotten Realms Campaign Set</i>, 1987, <i>DM's Sourcebook</i>, p. 14). Los Stonelands, los pantanos y el Anauroch son desolados. El resto es frontera.</p>
           <p>El grupo sale a las 8. El clima de cada día es el del almanaque, y el avance es el del Atlas. Lo que aparece sale de la región por donde pasa a esa hora; fuera del reino se usa la tabla general del terreno. Quien viaja volando usa las mismas tablas, que están pensadas para tierra.</p></details>`)}
@@ -377,7 +377,7 @@
       const [z] = await Promise.all([fetch(E.BASE + "zonas.json" + (E.V ? "?v=" + E.V : "")).then((r) => r.json()), E.cargar(), cargarClima()])
       Z = z; G = { region: abrir(z.rle), trato: abrir(z.trato), principal: abrir(z.principal) }
       divs.forEach(montar)
-    } catch (e) { console.error(e); divs.forEach((x) => (x.innerHTML = "<p>El cuaderno no se pudo cargar. Probá recargar la página.</p>")) }
+    } catch (e) { console.error(e); divs.forEach((x) => (x.innerHTML = "<p>El cuaderno no se pudo cargar. Prueba a recargar la página.</p>")) }
   }
   // para probar desde la consola
   window.CormyrCuaderno = { recorrer, tirarDia, valido, zona }

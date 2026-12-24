@@ -4,7 +4,7 @@
    Cada nivel es el mapa que ya existía (mapa.js, plano-ciudad.js, plano-fortaleza.js); este archivo los apila y pasa de uno
    a otro. Los datos salen de planos/niveles.json (web/planos.tsv) y planos/fortalezas.json: aquí no hay nombres de lugares.
    También se enganchan el plano chico del artículo de un local y el recuadro «Dónde queda» (una imagen fija que, al tocarla,
-   se vuelve el mapa del reino). En inglés solo anda ese recuadro: todavía no hay planos de ciudad.
+   se vuelve el mapa del reino, con el lugar del artículo señalado). Vale igual en español y en inglés.
    Cómo se conecta un plano nuevo: docs/sesiones/mapa.md, «Conectar un plano nuevo». */
 (function () {
   "use strict"
@@ -21,7 +21,7 @@
   let CIUDADES = null, EDIFICIOS = null
   let pedido = null
   // los datos se piden recién cuando hacen falta: «Dónde queda» está en muchos artículos y casi nunca se toca
-  const datos = () => pedido || (pedido = (EN ? Promise.resolve([{ ciudades: {} }, {}]) : Promise.all([lee("planos/niveles.json"), lee("planos/fortalezas.json").catch(() => ({}))]))
+  const datos = () => pedido || (pedido = Promise.all([lee("planos/niveles.json"), lee("planos/fortalezas.json").catch(() => ({}))])
     .then(([n, f]) => { CIUDADES = n.ciudades; EDIFICIOS = f }).catch((e) => { pedido = null; throw e }))
   const estilos = () => { if (!document.getElementById("niveles-css")) pon("link", { id: "niveles-css", rel: "stylesheet", href: RAIZ + "planos/niveles.css" + v }).catch(() => {}) }
 
@@ -40,7 +40,10 @@
       desde(c) { const l = lugar(c); if (!l) return; el.dispatchEvent(new Event("mapa-ubicado")); m.setView(m.unproject([l.x, l.y], ctx.Z), m.getMaxZoom() - 1.75, { animate: false }) },
       // el mismo encuadre que tenía la imagen fija
       ubica(u) { const l = ctx.lugares.find((l) => l.u === u || l.u === "en/" + u); if (!l) return; el.dispatchEvent(new Event("mapa-ubicado"))
-        const q = (x, y) => m.unproject([x, y], ctx.Z); m.fitBounds([q(l.x - 700, l.y - 350), q(l.x + 700, l.y + 350)], { animate: false }) },
+        const q = (x, y) => m.unproject([x, y], ctx.Z); m.fitBounds([q(l.x - 700, l.y - 350), q(l.x + 700, l.y + 350)], { animate: false }); this.senala(l.n) },
+      // el lugar del artículo queda señalado, aunque de lejos su nombre no se muestre
+      senala(n) { for (const x of el.querySelectorAll(".nv-aqui")) x.classList.remove("nv-aqui")
+        const k = n && ctx.porNombre[n.toLowerCase()], e = k && k.getElement(); if (e) e.classList.add("nv-aqui") },
       // la ciudad a la que se está apuntando: la que está bajo el puntero o la que se tocó, si sigue a la vista
       destino(p) {
         if (marco.classList.contains("midiendo")) return
@@ -101,6 +104,7 @@
       const P = D.propio; P.el.style.visibility = ""; P.el.inert = false
       D.actual = P; recorrido(D, P); guias(D); puerta(D)
     }
+    N.senala()
     N.el.style.visibility = "hidden"; N.el.inert = true
     H.caja.append(N.el); N.H = H; H.niveles.reino = N; N.activa(false)
     return N
@@ -180,7 +184,7 @@
   const sube = (H, hasta) => { const N = H.actual; if (N && ORDEN[N.tipo]) pasa(H, hasta || padre(H, N)) }
 
   /* ---------- la guía: Cormyr › Arabel › La Ciudadela ---------- */
-  const nombre = (c) => c === "reino" ? "Cormyr" : CIUDADES[c] ? CIUDADES[c].nombre : EDIFICIOS[c].nombre
+  const nombre = (c) => c === "reino" ? "Cormyr" : CIUDADES[c] ? CIUDADES[c].nombre : (EN && EDIFICIOS[c].en || EDIFICIOS[c]).nombre
   function recorrido(H, N) {
     const r = !ORDEN[N.tipo] ? ["reino"] : N.tipo === "ciudad" ? ["reino", N.clave] : ["reino", EDIFICIOS[N.clave].ciudad.plano, N.clave]
     // lo ya visitado más abajo queda a mano para volver
@@ -212,7 +216,7 @@
     let b = H.puerta
     if (!b) {
       b = H.puerta = document.createElement("button"); b.type = "button"; b.className = "nv-puerta"
-      b.innerHTML = `<span>${_("Tocá el mapa para explorarlo", "Tap the map to explore it")}</span>`
+      b.innerHTML = `<span>${_("Toca el mapa para explorarlo", "Tap the map to explore it")}</span>`
       b.addEventListener("click", () => pasa(H, "reino")); H.caja.append(b)
     }
     b.hidden = H.actual.tipo !== "recorte"
@@ -326,7 +330,6 @@
   }
   function iniciar() {
     for (const el of document.querySelectorAll(".loc .lienzo[data-recorte]")) engancha(el, "recorte", null, recorte)
-    if (EN) return
     for (const el of document.querySelectorAll(".plano-ciudad[data-ciudad]")) if (!el.closest(".popover")) engancha(el, "ciudad", () => el._mapa, ciudad)
     for (const el of document.querySelectorAll(".plano-fortaleza[data-id]")) engancha(el, "edificio", () => el._volver, edificio)
     const r = document.getElementById("mapa-reino")

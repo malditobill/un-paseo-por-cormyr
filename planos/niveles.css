@@ -42,3 +42,9 @@
 .nv-guia span{color:var(--ink,#262040)}
 @media print{.nv>.nv-capa,.nv-guia,.nv-puerta{display:none!important}}
 .nv-chica>.nv-capa:not(.pc-full,.pantalla-completa) .mapa-ref-control{display:none}
+/* «Dónde queda»: el lugar del artículo, señalado en el mapa del reino */
+#mapa-reino .lugar.nv-aqui{display:block!important;z-index:9000!important}
+#mapa-reino .lugar.nv-aqui .et{font-size:max(17px,calc(var(--fs)*var(--k,1)))!important;font-weight:700}
+#mapa-reino .lugar.nv-aqui:has(.pt) .et{background:#4b2a86;color:#fff!important;text-shadow:none!important;padding:1px 9px 2px;margin-left:8px;border-radius:999px;box-shadow:0 0 0 2px #fcfaf6}
+#mapa-reino .lugar.nv-aqui:has(.pt)::before{content:"";position:absolute;inset:-7px;border:3px solid #4b2a86;border-radius:50%;box-shadow:0 0 0 2px #fcfaf6,inset 0 0 0 1.5px #fcfaf6;pointer-events:none}
+#mapa-reino .lugar.nv-aqui:not(:has(.pt)) .et{text-decoration:underline;text-decoration-color:#4b2a86;text-decoration-thickness:3px;text-underline-offset:5px}

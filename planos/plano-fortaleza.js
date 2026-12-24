@@ -20,8 +20,9 @@
     document.head.appendChild(l)
   }
 
-  // en las páginas en inglés: los datos de «en» y la página en.html del visor; el plano de la ciudad todavía no está en inglés
+  // en las páginas en inglés: los datos de «en» y la página en.html del visor
   const EN = document.documentElement.lang === "en" || /\/en\/$/.test(RAIZ), _ = (es, en) => (EN ? en : es)
+  const propio = (F) => EN && F.en ? { ...F, ...F.en, ciudad: { ...F.ciudad, ...F.en.ciudad } } : F
   // el visor, en un marco: sigue el tema del sitio
   const marcos = new Set()
   const oscuro = () => document.documentElement.dataset.theme === "dark"
@@ -43,7 +44,7 @@
   /* ---------- en el artículo del edificio ---------- */
   function articulo(el, F) {
     const id = el.dataset.id, C = F.ciudad, enlace = location.hash.startsWith("#/") ? decodeURIComponent(location.hash) : ""
-    el.innerHTML = `<div class="pf-barra"><a class="pf-ciudad" href="${RAIZ + (EN ? "en/" : "") + slug(C.articulo)}${_("#plano-de-la-ciudad", "")}">${_("Ver en el plano de ", "Read the article on ")}${C.nombre}</a><button type="button" class="pf-boton">${_("Pantalla completa", "Full screen")}</button></div>
+    el.innerHTML = `<div class="pf-barra"><a class="pf-ciudad" href="${RAIZ + (EN ? "en/" : "") + slug(C.articulo)}#plano-de-la-ciudad">${_("Ver en el plano de ", "See on the plan of ")}${C.nombre}</a><button type="button" class="pf-boton">${_("Pantalla completa", "Full screen")}</button></div>
       <div class="pf-marco"><button type="button" class="pf-velo"><span>${_("Recorrer el plano", "Explore the plan")}</span></button></div><p class="pf-nota">${F.nota}</p>`
     const marco = el.querySelector(".pf-marco"), velo = el.querySelector(".pf-velo"), boton = el.querySelector(".pf-boton")
     let f = null
@@ -94,7 +95,7 @@
       if (el._entrar && el._entrar(id)) return      // en el artículo del edificio, su propio plano ya está puesto
       // en un recuadro bajo (plano chico de un local, «Dónde queda») el visor no entra: se abre a pantalla completa
       if (lienzo.clientHeight < 380 && !el.classList.contains("pc-full") && !matchMedia("(max-width:700px)").matches) { amplio = true; el._completa(true) }
-      capa = hace(`<div class="pf-capa"><button type="button" class="pf-volver">Volver a ${C.nombre}</button></div>`)
+      capa = hace(`<div class="pf-capa"><button type="button" class="pf-volver">${_("Volver a ", "Back to ")}${C.nombre}</button></div>`)
       const f = visor(id, F, "plano"), c = capa; c.prepend(f); marco.append(c)
       if (matchMedia("(max-width:700px)").matches) document.documentElement.classList.add("pf-sin-scroll")
       f.addEventListener("salir", (e) => { cierra(); if (e.detail === "reino" && el._subir) el._subir() }); c.querySelector("button").addEventListener("click", cierra)
@@ -119,13 +120,13 @@
   }
 
   function iniciar() {
-    const arts = [...document.querySelectorAll(".plano-fortaleza[data-id]:not([data-listo])")], pls = [...document.querySelectorAll(".plano-ciudad[data-ciudad]")].filter((el) => !EN && !el.closest(".popover"))
+    const arts = [...document.querySelectorAll(".plano-fortaleza[data-id]:not([data-listo])")], pls = [...document.querySelectorAll(".plano-ciudad[data-ciudad]")].filter((el) => !el.closest(".popover"))
     if (!arts.length && !pls.length) return
     lee().then((T) => {
-      for (const el of arts) if (T[el.dataset.id] && !el.dataset.listo) { el.dataset.listo = "1"; estilos(); const F = T[el.dataset.id]; articulo(el, EN ? { ...F, ...F.en, ciudad: { ...F.ciudad, ...F.en.ciudad } } : F) }
+      for (const el of arts) if (T[el.dataset.id] && !el.dataset.listo) { el.dataset.listo = "1"; estilos(); articulo(el, propio(T[el.dataset.id])) }
       for (const el of pls) for (const [id, F] of Object.entries(T)) if (F.ciudad.plano === el.dataset.ciudad && !(el.dataset.fort || "").split(" ").includes(id)) {
         el.dataset.fort = `${el.dataset.fort || ""} ${id}`.trim(); estilos()
-        const va = () => { if (el._mapa) { ciudad(el, id, F); return true } }
+        const va = () => { if (el._mapa) { ciudad(el, id, propio(F)); return true } }
         if (!va()) { const o = new MutationObserver(() => setTimeout(() => { if (va()) o.disconnect() })); o.observe(el, { childList: true, subtree: true }) }
       }
     }).catch(() => arts.forEach((el) => { el.textContent = _("No se pudo cargar el plano.", "The plan could not be loaded.") }))

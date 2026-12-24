@@ -429,7 +429,7 @@ window.MAPA_VIAJE = {
       ver("medir", !midiendo); ver("terminar", midiendo); ver("atras", puntos.length); ver("borrar", puntos.length)
       const res = p.querySelector(".viaje-res")
       if (!puntos.length) {
-        res.innerHTML = midiendo ? `<p>${t("Hacé clic en el mapa: cada clic agrega un punto y suma un tramo. Cerca de un lugar, el punto se pega a él.", "Click the map: each click adds a point and a leg. Near a place, the point snaps to it.")}</p>` : ""
+        res.innerHTML = midiendo ? `<p>${t("Haz clic en el mapa: cada clic agrega un punto y suma un tramo. Cerca de un lugar, el punto se pega a él.", "Click the map: each click adds a point and a leg. Near a place, the point snaps to it.")}</p>` : ""
         return
       }
       const mi = TR.reduce((s, x) => s + x.mi, 0), recto = TR.reduce((s, x) => s + x.recto, 0)
@@ -516,7 +516,7 @@ window.MAPA_VIAJE = {
       let o = -1
       const lista = GRUPOS.map(([g, l]) => { const op = l.map((x) => `<option value="${++o}"${o === modo ? " selected" : ""}>${x.n}</option>`).join(""); return g ? `<optgroup label="${g}">${op}</optgroup>` : op }).join("")
       const hayCamino = TR.some((x) => x.camino)
-      const tiempo = sinCamino ? (campo ? t("Este medio va sólo por camino: destildá «A campo traviesa».", "This means of travel only goes by road: untick “Cross-country”.") : t("Este medio va sólo por camino, y algún tramo no tiene.", "This means of travel only goes by road, and some leg has none."))
+      const tiempo = sinCamino ? (campo ? t("Este medio va sólo por camino: desmarca «A campo traviesa».", "This means of travel only goes by road: untick “Cross-country”.") : t("Este medio va sólo por camino, y algún tramo no tiene.", "This means of travel only goes by road, and some leg has none."))
         : `${m.va === "aire" ? t("En vuelo, en línea recta", "Flying, in a straight line") : m.va === "suelto" ? t("En marcha (la fuente no da el terreno)", "On the march (the source gives no terrain)") : t("Tiempo", "Time")}: <b>${CV ? dhCV(CV) : dia()} ${ds}</b>` +
           (CV ? `<br><span class="viaje-llega">${t("con el clima; sin clima", "with the weather; without it")}, ${dia()}. ${t("Llega el", "Arrives on")} ${fechaTxt(CV.fin)}.</span>` : "")
       const vuela = m.va === "aire"
@@ -540,7 +540,7 @@ window.MAPA_VIAJE = {
         (conClima ? (() => { const f = salida || (CL ? CL.hoy() : null), mes = f ? (f.festivo ? (salida ? salida.mes : 0) : f.mes) : 0, dd = f && f.dia ? f.dia : 1
           return `<input type="number" data-c="dia" min="1" max="30" value="${dd}" aria-label="${t("Día", "Day")}"><select data-c="mes" aria-label="${t("Mes", "Month")}">${MESES_H.map(([h, es, en], i) => `<option value="${i}"${i === mes ? " selected" : ""}>${h} (${t(es, en)})</option>`).join("")}</select>` })() : "") + "</div>" +
         (conClima && CL === false ? `<p class="nota">${t("No se pudo cargar el clima.", "The weather could not be loaded.")}</p>` : "") +
-        (puntos.length < 2 ? `<p>${t("Marcá el próximo punto.", "Mark the next point.")}</p>` :
+        (puntos.length < 2 ? `<p>${t("Marca el próximo punto.", "Mark the next point.")}</p>` :
         `<p class="total"><b>Total: ${dist(vuela ? recto : mi)}</b>${hayCamino && !vuela ? ` <span class="recto">(${t("en línea recta", "straight line")}: ${dist(recto)})</span>` : ""}</p>` + terr +
         `<select class="viaje-modo" aria-label="${t("Medio de viaje", "Means of travel")}">${lista}</select>` +
         `<p>${tiempo}</p>` +
