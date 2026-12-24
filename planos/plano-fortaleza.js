@@ -1,0 +1,120 @@
+/* Planos de edificios por dentro (2026-12-24, pedido del usuario: la Ciudadela tiene que ser parte del mapa y de su artículo,
+   no una web aparte). Los edificios están en planos/fortalezas.json; cada uno es un visor (planos/<id>/) que entra en un marco:
+   - en su artículo: <div class="plano-fortaleza" data-id="arabel-ciudadela">, lo pone scripts/web/planos.py. Los títulos del
+     artículo que figuran en «rutas» llevan un botón que mueve el plano hasta esa sala;
+   - en el plano de la ciudad: se abre encima, en el mismo marco, con el enlace de la marca o al seguir acercándose, y
+     al alejarse se vuelve a la ciudad.
+   No modifica plano-ciudad.js: usa el mapa que ese archivo deja en el elemento (_mapa). */
+(function () {
+  "use strict"
+  const yo = document.currentScript && document.currentScript.src
+  if (!yo) return
+  const RAIZ = yo.replace(/planos\/plano-fortaleza\.js.*$/, ""), V = (yo.match(/[?&]v=([^&]+)/) || [])[1] || "", v = V ? "?v=" + V : ""
+  const slug = (r) => r.toLowerCase().replace(/&/g, "-and-").replace(/ /g, "-").split("/").map(encodeURIComponent).join("/")
+  let datos = null
+  const lee = () => (datos = datos || fetch(RAIZ + "planos/fortalezas.json" + v).then((r) => r.json()))
+  const hace = (html) => { const t = document.createElement("template"); t.innerHTML = html.trim(); return t.content.firstChild }
+  function estilos() {
+    if (document.getElementById("plano-fortaleza-css")) return
+    const l = document.createElement("link"); l.id = "plano-fortaleza-css"; l.rel = "stylesheet"; l.href = RAIZ + "planos/plano-fortaleza.css" + v
+    document.head.appendChild(l)
+  }
+
+  // el visor, en un marco: sigue el tema del sitio
+  const marcos = new Set()
+  const oscuro = () => document.documentElement.dataset.theme === "dark"
+  const tine = (f) => { try { f.contentDocument.documentElement.dataset.theme = oscuro() ? "dark" : "light" } catch (e) {} }
+  new MutationObserver(() => marcos.forEach(tine)).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] })
+  function visor(id, F, modo, hash) {
+    const f = document.createElement("iframe")
+    f.title = "Plano de " + F.nombre.replace(/^La /, "la "); f.src = `${RAIZ}planos/${id}/index.html?marco=${modo}${V ? "&v=" + V : ""}${hash || F.inicio}`
+    f.addEventListener("load", () => tine(f)); marcos.add(f)
+    return f
+  }
+  addEventListener("message", (e) => {
+    if (e.origin !== location.origin || !e.data || !e.data.fortaleza) return
+    for (const f of marcos) if (f.contentWindow === e.source) f.dispatchEvent(new CustomEvent(e.data.fortaleza, { detail: e.data.hash }))
+  })
+  // la rueda y el dedo mueven la página hasta que se toca el plano
+  const pantalla = (el, si) => { el.classList.toggle("pf-full", si); document.documentElement.classList.toggle("pf-sin-scroll", si) }
+
+  /* ---------- en el artículo del edificio ---------- */
+  function articulo(el, F) {
+    const id = el.dataset.id, C = F.ciudad, enlace = location.hash.startsWith("#/") ? decodeURIComponent(location.hash) : ""
+    el.innerHTML = `<div class="pf-barra"><a class="pf-ciudad" href="${RAIZ + slug(C.articulo)}#plano-de-la-ciudad">Ver en el plano de ${C.nombre}</a><button type="button" class="pf-boton">Pantalla completa</button></div>
+      <div class="pf-marco"><button type="button" class="pf-velo"><span>Recorrer el plano</span></button></div><p class="pf-nota">${F.nota}</p>`
+    const marco = el.querySelector(".pf-marco"), velo = el.querySelector(".pf-velo"), boton = el.querySelector(".pf-boton")
+    let f = null
+    const abre = (hash) => {
+      if (f) { if (hash) f.contentWindow.location.replace(f.src.split("#")[0] + hash); return }
+      f = visor(id, F, "articulo", hash); marco.prepend(f)
+      f.addEventListener("ruta", (e) => history.replaceState(history.state, "", e.detail === F.inicio ? location.pathname + location.search : e.detail))
+      f.addEventListener("salir", () => completa(false))
+    }
+    const activa = (si) => { el.classList.toggle("pf-activo", si); if (si) { abre(); f.focus() } }
+    const completa = (si) => { pantalla(el, si); boton.textContent = si ? "Salir de pantalla completa" : "Pantalla completa"; boton.setAttribute("aria-pressed", si); activa(si || el.matches(":hover")) }
+    velo.addEventListener("click", () => matchMedia("(max-width:700px)").matches ? completa(true) : activa(true))
+    boton.addEventListener("click", () => completa(!el.classList.contains("pf-full")))
+    marco.addEventListener("mouseleave", () => { if (!el.classList.contains("pf-full")) activa(false) })
+    addEventListener("keydown", (e) => { if (e.key === "Escape" && el.classList.contains("pf-full")) completa(false) })
+    const lleva = (hash, ya) => { abre(hash); el.scrollIntoView({ behavior: ya || matchMedia("(prefers-reduced-motion:reduce)").matches ? "instant" : "smooth", block: "center" }) }
+    new IntersectionObserver((x, o) => { if (x.some((y) => y.isIntersecting)) { o.disconnect(); abre(enlace) } }, { rootMargin: "400px" }).observe(el)
+    if (enlace) { abre(enlace); const va = () => setTimeout(() => lleva("", true), 60); document.readyState === "complete" ? va() : addEventListener("load", va, { once: true }) }
+    // un botón debajo de cada título que tiene su lugar en el plano
+    for (const h of (el.closest("article") || document).querySelectorAll("h2")) {
+      const r = F.rutas[h.textContent.replace(/#$/, "").trim()]; if (!r) continue
+      const b = hace(`<button type="button" class="pf-ver">Ver ${r[1]} en el plano</button>`)
+      b.addEventListener("click", () => lleva(F.inicio + "/" + r[0])); h.after(b)
+    }
+  }
+
+  /* ---------- en el plano de la ciudad ---------- */
+  function ciudad(el, id, F) {
+    const mapa = el._mapa, marco = el.querySelector(".pc-marco"), lienzo = el.querySelector(".pc-lienzo"), C = F.ciudad
+    const [mx, my] = C.marca, punto = [-my, mx], pxm = 3                       // el plano de la ciudad va a 3 px por metro (pies_por_px)
+    const ancho = () => C.metros * pxm * 2 ** mapa.getZoom(), limite = () => Math.min(2, Math.log2(lienzo.clientWidth * .85 / (C.metros * pxm)))
+    let capa = null, tapa = 0
+    const cierra = () => {
+      if (!capa) return
+      document.documentElement.classList.remove("pf-sin-scroll"); const c = capa; capa = null; tapa = performance.now() + 900; marcos.delete(c.querySelector("iframe"))
+      mapa.setView(punto, Math.max(mapa.getMinZoom(), limite() - .7), { animate: false }); mapa.closePopup()
+      c.classList.remove("ver"); setTimeout(() => c.remove(), 320); lienzo.focus({ preventScroll: true })
+    }
+    const abre = () => {
+      if (capa) return
+      mapa.closePopup()
+      capa = hace(`<div class="pf-capa"><button type="button" class="pf-volver">Volver a ${C.nombre}</button></div>`)
+      const f = visor(id, F, "plano"), c = capa; c.prepend(f); marco.append(c)
+      if (matchMedia("(max-width:700px)").matches) document.documentElement.classList.add("pf-sin-scroll")
+      f.addEventListener("salir", cierra); c.querySelector("button").addEventListener("click", cierra)
+      f.addEventListener("load", () => { c.classList.add("ver"); f.focus({ preventScroll: true }) })
+    }
+    // el enlace de la marca abre el edificio aquí mismo
+    el.addEventListener("click", (e) => { const a = e.target.closest(`a.pc-pag[href*="planos/${id}/"]`); if (a && !e.ctrlKey && !e.metaKey && !e.shiftKey) { e.preventDefault(); e.stopPropagation(); abre() } }, true)
+    // seguir acercándose cuando ya llena el marco es entrar
+    const cerca = (p) => { const m = mapa.latLngToContainerPoint(punto); return Math.hypot(p[0] - m.x, p[1] - m.y) < ancho() * .45 }
+    const entra = (p) => { if (performance.now() > tapa && ancho() >= lienzo.clientWidth * .85 - 1 && cerca(p)) { abre(); return true } }
+    marco.addEventListener("wheel", (e) => { if (capa || performance.now() < tapa) { e.preventDefault(); e.stopPropagation(); return }
+      if (e.deltaY >= 0 || !mapa.scrollWheelZoom.enabled()) return
+      const r = lienzo.getBoundingClientRect(); if (entra([e.clientX - r.left, e.clientY - r.top])) { e.preventDefault(); e.stopPropagation() } }, { capture: true, passive: false })
+    let dedos = false
+    lienzo.addEventListener("touchstart", (e) => { if (e.touches.length > 1) dedos = mapa.getZoom() }, { passive: true })
+    mapa.on("zoomend", () => { if (dedos !== false) { const mas = mapa.getZoom() > dedos; dedos = false; if (mas) entra([lienzo.clientWidth / 2, lienzo.clientHeight / 2]) } })
+    el._fortaleza = { abre, cierra }
+  }
+
+  function iniciar() {
+    const arts = [...document.querySelectorAll(".plano-fortaleza[data-id]:not([data-listo])")], pls = [...document.querySelectorAll(".plano-ciudad[data-ciudad]:not([data-foco]):not([data-fort])")]
+    if (!arts.length && !pls.length) return
+    lee().then((T) => {
+      for (const el of arts) if (T[el.dataset.id] && !el.dataset.listo) { el.dataset.listo = "1"; estilos(); articulo(el, T[el.dataset.id]) }
+      for (const el of pls) for (const [id, F] of Object.entries(T)) if (F.ciudad.plano === el.dataset.ciudad && !el.dataset.fort) {
+        el.dataset.fort = id; estilos()
+        const va = () => { if (el._mapa) { ciudad(el, id, F); return true } }
+        if (!va()) { const o = new MutationObserver(() => setTimeout(() => { if (va()) o.disconnect() })); o.observe(el, { childList: true, subtree: true }) }
+      }
+    }).catch(() => arts.forEach((el) => { el.textContent = "No se pudo cargar el plano." }))
+  }
+  document.addEventListener("nav", iniciar)
+  if (document.readyState !== "loading") iniciar(); else document.addEventListener("DOMContentLoaded", iniciar)
+})()

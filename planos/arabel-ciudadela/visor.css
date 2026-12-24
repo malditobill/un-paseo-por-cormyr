@@ -129,3 +129,6 @@ button{font:inherit;color:inherit;cursor:pointer}
 .legal{font-size:14px;color:var(--mute);margin-top:18px}
 .volver{display:none}
 @media (min-width:861px){.volver{display:inline-grid;margin-right:10px}}
+/* dentro del artículo o del plano de la ciudad: sin los botones que ya pone el sitio */
+.marco #bTema,.marco .volver{display:none}.marco .barra{min-height:48px}
+@media(min-width:680px) and (max-width:860px){.marco body{grid-template:auto minmax(0,1fr)/minmax(0,1fr) 310px;font-size:17.5px}.marco .panel{border-top:0;border-left:1px solid var(--line)}}

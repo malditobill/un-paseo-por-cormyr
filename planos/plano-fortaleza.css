@@ -1,0 +1,28 @@
+/* Plano de un edificio por dentro, en su artículo y encima del plano de la ciudad (plano-fortaleza.js). */
+.plano-fortaleza{position:relative;clear:both;margin:20px 0 34px}
+.pf-barra{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;margin-bottom:10px}
+.pf-ciudad{min-height:44px;display:inline-flex;align-items:center}
+.pf-boton,.pf-ver,.pf-volver{font:600 16px "EB Garamond",Georgia,serif;cursor:pointer;color:var(--vio,#59308a);background:var(--h1,#fefdfb);border:1px solid var(--line,#cfc8bd);border-radius:999px;min-height:44px;padding:0 18px}
+.pf-boton:hover,.pf-ver:hover,.pf-volver:hover{border-color:var(--oro,#76603a)}
+.pf-ver{display:block;margin:2px 0 14px}
+.pf-marco{position:relative;height:min(78vh,680px);min-height:440px;border-radius:10px;overflow:hidden;border:1px solid var(--oro2,#ab925f);background:var(--bg2,#eae8e4)}
+.pf-marco iframe,.pf-capa iframe{position:absolute;inset:0;width:100%;height:100%;border:0;margin:0;display:block}
+.pf-velo{position:absolute;inset:0;width:100%;border:0;background:none;cursor:pointer;display:flex;align-items:flex-start;justify-content:flex-end;padding:60px calc(310px + 12px) 0 0}
+.pf-velo span{font:600 17px "EB Garamond",Georgia,serif;color:#fff;background:linear-gradient(180deg,#673a9c,#4b2676);border-radius:999px;padding:11px 24px;box-shadow:0 4px 14px rgb(40 20 70/.35)}
+.pf-velo:focus-visible{outline:3px solid var(--oro2,#ab925f);outline-offset:-4px}
+.pf-activo .pf-velo{display:none}
+.pf-nota{font-size:.86em;color:var(--mute,#5a5660);margin:10px 0 0}
+.plano-fortaleza.pf-full{position:fixed;inset:0;z-index:10000;margin:0;padding:8px;display:flex;flex-direction:column;background:var(--bg,#f6f5f2)}
+.pf-full .pf-marco{flex:1;height:auto;min-height:0}.pf-full .pf-nota,.pf-full .pf-ciudad{display:none}.pf-full .pf-barra{justify-content:flex-end;margin-bottom:8px}
+.pf-sin-scroll{overflow:hidden}
+/* la barra y las pestañas del sitio están en otra capa: en pantalla completa se apartan */
+.pf-sin-scroll :is(.barra,.tabbar,.sen-h){display:none!important}
+.pf-sin-scroll .texto h2::before{visibility:hidden}
+.pf-capa{position:absolute;inset:0;z-index:1200;background:#f6f5f2;opacity:0;transform:scale(.94);transition:opacity .3s,transform .3s}
+.pf-capa.ver{opacity:1;transform:none}
+.pf-volver{position:absolute;right:10px;top:4px;min-height:40px;z-index:2}
+@media(prefers-reduced-motion:reduce){.pf-capa{transition:none;transform:none}}
+@media(max-width:700px){.pf-marco{height:62vh}.pf-velo{padding-right:12px}}
+/* en el celular el recuadro del plano es chico: el edificio se abre a pantalla completa */
+@media(max-width:700px){.pf-capa{position:fixed;z-index:10000}}
+@media print{.plano-fortaleza,.pf-ver{display:none}}

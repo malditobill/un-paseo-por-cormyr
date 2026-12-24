@@ -147,6 +147,7 @@
       mapa.getPane("pcCaminos").style.pointerEvents = "none"
       L.svgOverlay(sv, lim, { pane: "pcCaminos", interactive: false }).addTo(mapa)
       const rotular = () => {
+        if (!Number.isFinite(mapa.getZoom())) return      // todavía sin encuadre: rotula el primer zoomend
         const k = 1 / 2 ** mapa.getZoom(), tam = 14 * k
         sv.innerHTML = plano.caminos.map((c, i) => {
           const id = `pc-cam-${plano.ciudad}-${i}`

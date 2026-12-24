@@ -6,6 +6,11 @@ const W = window.MUNDO, $ = (s, r = document) => r.querySelector(s), mesa = $('.
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
 const quieto = () => matchMedia('(prefers-reduced-motion:reduce)').matches, movil = () => matchMedia('(max-width:860px)').matches;
 const src = r => (window.INCRUSTADO && INCRUSTADO[r]) ? (URLS[r] ||= URL.createObjectURL(new Blob([INCRUSTADO[r].b64 ? Uint8Array.from(atob(INCRUSTADO[r].b64), c => c.charCodeAt(0)) : INCRUSTADO[r].txt], {type: INCRUSTADO[r].tipo}))) : r + (W.v ? '?v=' + W.v : '');
+// dentro de un marco (artículo del edificio o plano de la ciudad, plano-fortaleza.js): empieza en el edificio y avisa al de afuera
+const MARCO = parent !== window ? new URLSearchParams(location.search).get('marco') || '' : '', avisa = (que, hash) => parent.postMessage({fortaleza: que, hash}, location.origin);
+if (MARCO) document.documentElement.classList.add('marco');
+const ve = h => h === '#salir' ? avisa('salir') : MARCO ? location.replace(h) : location.hash = h;   // en el marco no se llena el historial del lector
+if (MARCO) addEventListener('click', e => { const a = e.target.closest?.('a[href^="#"]'); if (a && !e.defaultPrevented) { e.preventDefault(); ve(a.getAttribute('href')); } });
 const URLS = {}, num = n => String(n).replace('.', ',').replace('-', '−');
 
 /* ---------- dirección ---------- */
@@ -159,17 +164,17 @@ function hoja() {
   else if (L.tema) { const t = L.f.temas[L.tema];
     const salas = Object.entries(L.f.edificios).map(([q, e]) => [q, e, Object.entries(e.salas || {}).filter(([, s]) => s.temas?.includes(L.tema))]).filter(x => x[2].length || x[1].temas?.includes(L.tema));
     h = `<h1 tabindex="-1">${esc(t.nombre)}</h1><p class="sub">${esc(L.f.nombre)} por tema</p><p>${esc(t.texto)}</p>${t.tablas.map(b => `<h2>${esc(b.titulo)}</h2><table class="tabla">${b.filas.map(([a, n, d]) => `<tr><th scope="row">${esc(a)}${d ? `<small>${esc(d)}</small>` : ''}</th><td>${esc(n)}</td></tr>`).join('')}</table>`).join('')}<p class="recon">${esc(t.nota || 'Los números de estas tablas son una reconstrucción: no están documentados.')}</p>${sabido(t.sabido)}${gente(L.f, t.pnj)}<h2>Dónde verlo</h2><ul class="lista">${salas.map(([q, e, ss]) => ss.length ? ss.map(([k, s]) => fila(dir(L, q, s.nivel, k.split('@')[0]), s.n, `${e.n}, ${e.niveles[s.nivel].n.toLowerCase()}`)).join('') : fila(dir(L, q), e.n, e.que)).join('')}</ul>${temas(L)}`; }
-  else if (!L.ed) h = `<h1 tabindex="-1">${esc(L.f.nombre)}</h1><p class="sub">${esc(L.f.lema)}. ${esc(L.f.donde)}.</p><p>${esc(L.f.resumen)}</p><p><a href="${W.wiki}${encodeURI(W.ciudades[L.ciudad].wiki)}">Leer el artículo de ${esc(W.ciudades[L.ciudad].n)}</a></p><ul class="cifras">${L.f.cifras.map(([a, b]) => `<li><b>${esc(a)}</b>${esc(b)}</li>`).join('')}</ul><p class="recon">Cifras reconstruidas: no están documentadas.</p>${temas(L)}<h2>Los edificios</h2><ul class="lista">${Object.entries(L.f.edificios).sort((a, b) => a[1].num - b[1].num).map(([k, e]) => fila(dir(L, k), e.n, e.que, '', e.num)).join('')}</ul>${sabido(L.f.sabido)}<h2>Lo que pasó aquí</h2><table class="tabla hist">${L.f.historia.map(([a, t]) => `<tr><th scope="row"><b>${esc(a)}</b><br>${esc(t)}</th></tr>`).join('')}</table><p class="aviso">${esc(L.f.aviso)}</p><p class="legal" lang="en">${W.legal}</p>`;
+  else if (!L.ed) h = `<h1 tabindex="-1">${esc(L.f.nombre)}</h1><p class="sub">${esc(L.f.lema)}. ${esc(L.f.donde)}.</p><p>${esc(L.f.resumen)}</p>${MARCO === 'articulo' ? '' : `<p><a href="${W.wiki}${encodeURI(L.f.wiki)}">Leer el artículo de la Ciudadela</a></p>`}<ul class="cifras">${L.f.cifras.map(([a, b]) => `<li><b>${esc(a)}</b>${esc(b)}</li>`).join('')}</ul><p class="recon">Cifras reconstruidas: no están documentadas.</p>${temas(L)}<h2>Los edificios</h2><ul class="lista">${Object.entries(L.f.edificios).sort((a, b) => a[1].num - b[1].num).map(([k, e]) => fila(dir(L, k), e.n, e.que, '', e.num)).join('')}</ul>${sabido(L.f.sabido)}<h2>Lo que pasó aquí</h2><table class="tabla hist">${L.f.historia.map(([a, t]) => `<tr><th scope="row"><b>${esc(a)}</b><br>${esc(t)}</th></tr>`).join('')}</table><p class="aviso">${esc(L.f.aviso)}</p><p class="legal" lang="en">${W.legal}</p>`;
   else if (!L.sala) { const e = L.e, ns = e.planos ? [...e.planos.niveles].reverse() : [];
     h = `<h1 tabindex="-1">${esc(e.n)}</h1><p class="sub">${esc(e.que)}</p><p class="recon">Edificio, medidas y salas: reconstrucción, sin documentar.</p><p>${esc(e.texto)}</p>${e.guarda ? `<dl><div><dt>Qué hay</dt><dd>${esc(lista(e.guarda))}</dd></div></dl>` : ''}${ns.map(n => `<h2>${esc(e.niveles[n.id].n)}</h2><ul class="lista">${n.salas.filter(s => ficha(L, n.id, s.id)).map(s => fila(dir(L, L.ed, n.id, s.id), ficha(L, n.id, s.id).n, '', s.m2 + ' m²')).join('')}</ul>`).join('')}${sabido(e.sabido)}`; }
   else { const s = L.e.salas[L.sala], z = nivelDe(L).salas.find(x => x.id === L.sala), o = orden(L), i = o.findIndex(([n, k]) => n === L.piso && k === L.sala);
     const mm = Object.entries(z.muebles || {}).filter(([k]) => MUEBLES[k]).map(([k, n]) => `${n} ${MUEBLES[k][n > 1 ? 1 : 0]}`), v = [o[i - 1], o[i + 1]];
     h = `<h1 tabindex="-1">${esc(s.n)}</h1><p class="sub">${esc(L.e.niveles[L.piso].n)}, ${L.e.niveles[L.piso].cota ? `a ${num(L.e.niveles[L.piso].cota)} m` : 'a nivel del patio'}. ${z.m2} m²</p><p class="recon">Uso, gente, objetos y medidas: reconstrucción, sin documentar.</p><dl><div><dt>Para qué se usa</dt><dd>${esc(s.uso)}</dd></div><div><dt>Quiénes</dt><dd>${esc(s.quienes)}</dd></div>${s.guarda ? `<div><dt>Qué guarda</dt><dd><ul>${s.guarda.map(g => `<li>${esc(g)}</li>`).join('')}</ul></dd></div>` : ''}${mm.length ? `<div><dt>Qué se ve en el plano</dt><dd>${esc(lista(mm))}.</dd></div>` : ''}</dl>${sabido(s.sabido)}${gente(L.f, s.pnj)}${s.temas ? `<h2>Seguir por tema</h2><div class="temas">${s.temas.map(t => `<a class="btn" href="${dir(L, 'tema', t)}">${esc(L.f.temas[t].nombre)}</a>`).join('')}</div>` : ''}<nav class="sigue" aria-label="Salas vecinas">${v.map((x, j) => x ? `<a href="${dir(L, L.ed, ...x)}"><small>${j ? 'Siguiente' : 'Anterior'}</small>${esc(ficha(L, ...x).n)}</a>` : '<span></span>').join('')}</nav>`; }
-  panel.innerHTML = h; panel.scrollTop = 0;
+  panel.innerHTML = h; panel.scrollTop = 0; if (MARCO) for (const a of panel.querySelectorAll('a[href]:not([href^="#"]):not([target])')) a.target = '_top';
 }
 const ficha = (L, n, s) => { const f = L.e.salas[s]; return f && f.nivel === n ? f : null; };
 function migas() {
-  const p = [[W.reino.n, '#/']]; if (L.ciudad) p.push([W.ciudades[L.ciudad].n, `#/${L.ciudad}`]); if (L.fort) p.push([L.f.nombre, base(L)]);
+  const p = MARCO ? [] : [[W.reino.n, '#/']]; if (L.ciudad && MARCO !== 'articulo') p.push([W.ciudades[L.ciudad].n, MARCO ? '#salir' : `#/${L.ciudad}`]); if (L.fort) p.push([L.f.nombre, base(L)]);
   if (L.tema) p.push([L.f.temas[L.tema].nombre]); if (L.ed) p.push([L.e.n, dir(L, L.ed)]); if (L.sala) p.push([L.e.salas[L.sala].n]);
   $('.miga ol').innerHTML = p.map(([t, h], i) => `<li>${i < p.length - 1 ? `<a href="${h}">${esc(t)}</a>` : `<span aria-current="page">${esc(t)}</span>`}</li>`).join('');
   const m = $('.miga'); m.scrollLeft = m.scrollWidth; document.title = p.at(-1)[0] + ' · Un paseo por Cormyr';
@@ -177,7 +182,7 @@ function migas() {
 
 /* ---------- ir ---------- */
 function ir(primera) {
-  const antes = L; L = lugar(); if (L.tema) tema = L.tema; else if (!L.ed) tema = null;
+  const antes = L; L = lugar(); if (MARCO && !L.fort) { history.replaceState(null, '', W.inicio); L = lugar(); } if (MARCO) avisa('ruta', decodeURIComponent(location.hash)); if (L.tema) tema = L.tema; else if (!L.ed) tema = null;
   const E = escena(claveDe(L), L), cambia = E !== actual;
   if (E.t === 'e' || E.t === 'f') piso(E, nivelDe(L).svg, nivelDe(L).caja);
   const quieroSala = L.sala || (E.t === 'f' && L.ed);
@@ -204,9 +209,10 @@ const corta = () => { if (actual) { viva++; dejaSolo(actual); cam.a = 0; } };
 let freno = 0, tapa = 0;
 function sale(z) {
   const E = actual, todo = encuadre(E, E.caja, 0).z, dentro = L.sala || (E.t === 'f' && L.ed);
+  if (MARCO === 'articulo' && E.t === 'f' && !dentro) return false;
   if (z > (dentro ? Math.min(todo * .95, meta().z * .85) : todo * .72) || E.t === 'r') return false;
-  const a = L.sala ? dir(L, L.ed, L.piso) : L.ed ? (tema ? dir(L, 'tema', tema) : base(L)) : L.fort ? `#/${L.ciudad}` : '#/';
-  freno = performance.now() + 900; tapa = freno + 900; location.hash = a; return true;
+  const a = L.sala ? dir(L, L.ed, L.piso) : L.ed ? (tema ? dir(L, 'tema', tema) : base(L)) : L.fort ? (MARCO ? '#salir' : `#/${L.ciudad}`) : '#/';
+  freno = performance.now() + 900; tapa = freno + 900; ve(a); return true;
 }
 function zoom(k, px, py) { if (performance.now() < freno) return true; if (k < 1 && sale(cam.z * k)) return true; const E = actual, [vw, vh] = vista(), z = Math.min(maximo(E), Math.max(minimo(E), cam.z * k)); px ??= vw / 2; py ??= vh / 2;
   cam = {...cam, x: cam.x + (px - vw / 2) * (1 / cam.z - 1 / z), y: cam.y + (py - vh / 2) * (1 / cam.z - 1 / z), z}; tope(); }
@@ -226,8 +232,8 @@ $('#todo').onclick = () => { corta(); volar(encuadre(actual, actual.t === 'c' ? 
 $('.activo').onclick = () => { tema = null; arma(); marcas(true); };
 $('.fantasma').onclick = () => { fantasma = !fantasma; const i = L.e.planos.niveles.findIndex(n => n.id === L.piso); if (i > 0) piso(actual, L.e.planos.niveles[i - 1].svg); arma(); marcas(true); };
 addEventListener('keydown', e => { if (e.ctrlKey || e.metaKey || e.altKey) return;
-  if (e.key === 'Escape' && L.ciudad) { const a = [...document.querySelectorAll('.miga a')].at(-1); if (a) location.hash = a.getAttribute('href'); }
-  if (actual.t === 'e' && (e.key === 'PageUp' || e.key === 'PageDown') && !e.target.closest('.panel')) { e.preventDefault(); const ns = L.e.planos.niveles, i = ns.findIndex(n => n.id === L.piso) + (e.key === 'PageUp' ? 1 : -1); if (ns[i]) location.hash = dir(L, L.ed, ns[i].id); }
+  if (e.key === 'Escape' && L.ciudad) { const a = [...document.querySelectorAll('.miga a')].at(-1); if (a) ve(a.getAttribute('href')); else if (MARCO) avisa('salir'); }
+  if (actual.t === 'e' && (e.key === 'PageUp' || e.key === 'PageDown') && !e.target.closest('.panel')) { e.preventDefault(); const ns = L.e.planos.niveles, i = ns.findIndex(n => n.id === L.piso) + (e.key === 'PageUp' ? 1 : -1); if (ns[i]) ve(dir(L, L.ed, ns[i].id)); }
   if (e.key === '+') cerca(1.6); if (e.key === '-') cerca(1 / 1.6); });
 const pinta = () => { const o = document.documentElement.dataset.theme === 'dark'; $('#bTema').textContent = o ? 'Claro' : 'Oscuro'; $('#bTema').setAttribute('aria-label', o ? 'Pasar al tema claro' : 'Pasar al tema oscuro'); };
 $('#bTema').onclick = () => { const n = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'; document.documentElement.dataset.theme = n; try { localStorage.tema = n === 'dark' ? 'oscuro' : 'claro'; } catch {} pinta(); };

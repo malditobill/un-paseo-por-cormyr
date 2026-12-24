@@ -1,0 +1,17 @@
+{
+ "arabel-ciudadela": {
+  "nombre": "La Ciudadela",
+  "articulo": "Geografía/Castillos/Citadel (Arabel)",
+  "antes_de": "Quién cruza la puerta",
+  "titulo": "La Ciudadela por dentro",
+  "nota": "Está documentado qué es la Ciudadela y qué pasó en ella, pero no su planta. El dibujo, las medidas y el reparto de las salas son una reconstrucción.",
+  "inicio": "#/arabel/ciudadela",
+  "ciudad": {"plano": "arabel", "nombre": "Arabel", "articulo": "Geografía/Ciudades/Arabel", "marca": [3266, 1560], "metros": 165},
+  "rutas": {
+   "Quién cruza la puerta": ["puerta", "la puerta"],
+   "Las salas viejas": ["homenaje/p1/gran-salon", "el gran salón"],
+   "El calabozo": ["carcel/calabozos", "los calabozos"],
+   "Los días del sitio": ["homenaje/p3/balcon", "el balcón del oeste"]
+  }
+ }
+}
