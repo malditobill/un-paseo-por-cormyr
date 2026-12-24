@@ -34,21 +34,23 @@ button{font:inherit;color:inherit;cursor:pointer}
 .escena{position:absolute;left:0;top:0;transform-origin:0 0}
 .escena.mueve{will-change:transform,opacity}
 .escena>img,.escena>svg{position:absolute;display:block;max-width:none;-webkit-user-drag:none;pointer-events:none}
-.escena>.lejos{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;filter:saturate(.55)}
-.escena>.lejos::after{content:"";position:absolute;inset:-900%;background:rgb(246 243 236/.42)}
-.escena>.lejos.mas::after{background:rgb(246 243 236/.6)}
+.escena>.lejos{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;filter:saturate(.9)}
+.escena>.lejos::after{content:"";position:absolute;inset:-900%;background:rgb(246 243 236/.18)}
+.escena>.lejos.mas::after{background:rgb(246 243 236/.45)}
 .lejos img{position:absolute;display:block;max-width:none}
 .piso{transition:opacity .28s ease,visibility .28s}
 .escena.recien .piso{transition:none}
 :root[data-theme=dark] .escena>img{filter:brightness(.82) sepia(.12)}
-:root[data-theme=dark] .escena>.lejos{filter:brightness(.5) saturate(.5)}
+:root[data-theme=dark] .escena>.lejos{filter:brightness(.5) saturate(.75)}
 .zonas{overflow:visible}
 .zonas a{pointer-events:auto;cursor:pointer;outline:none}
 .zonas path{fill:transparent;stroke:transparent;stroke-width:2.5;vector-effect:non-scaling-stroke;transition:fill .15s,stroke .15s}
-.zonas a:hover path{fill:rgb(89 48 138/.16);stroke:#59308a}
-.zonas a:focus-visible path{fill:rgb(89 48 138/.2);stroke:#8a6a1f;stroke-width:5}
-.zonas a.tema path{fill:rgb(171 146 95/.34);stroke:#76603a}
-.zonas a.sel path{stroke:#59308a;stroke-width:4;fill:transparent}
+/* contorno doble: el halo claro se ve sobre los tejados y la línea oscura, sobre las salas */
+.zonas a:hover path{fill:rgb(89 48 138/.14);stroke:#4b2676}
+.zonas a.tema path{fill:rgb(255 205 70/.38);stroke:#4b2676}
+.zonas a.sel path{stroke:#4b2676;stroke-width:4;fill:transparent}
+.zonas a:focus-visible path{fill:rgb(89 48 138/.18);stroke:#4b2676;stroke-width:5}
+.zonas a:is(:hover,:focus-visible,.tema,.sel) .halo{fill:none;stroke:#fffaf0;stroke-width:9}
 .zonas .velo{fill:light-dark(rgb(246 243 236/.66),rgb(24 22 28/.62));stroke:none;pointer-events:none}
 .marcas{position:absolute;inset:0;pointer-events:none;transition:opacity .2s}
 .marca{position:absolute;left:0;top:0;pointer-events:auto;display:flex;align-items:center;gap:7px;min-height:44px;text-decoration:none;color:#232126;translate:-22px -50%;font:700 16px/1.05 "Cormorant SC",Georgia,serif;white-space:nowrap}

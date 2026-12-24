@@ -135,7 +135,7 @@ function arma() {
       const f = E.t === 'f' ? L.f.edificios[s.id] : L.e.salas[s.id]; if (!f) continue;
       const toca = T && (E.t === 'f' ? (f.temas || []).includes(T) || Object.values(f.salas || {}).some(x => x.temas?.includes(T)) : f.temas?.includes(T));
       const sel = s.id === (E.t === 'f' ? L.ed : L.sala), href = E.t === 'f' ? dir(L, s.id) : dir(L, L.ed, L.piso, s.id);
-      h.push(`<a href="${href}" aria-label="${esc(f.n)}" class="${sel ? 'sel ' : ''}${toca ? 'tema' : ''}" ${sel ? 'aria-current="true"' : ''}><title>${esc(f.n)}</title><path fill-rule="evenodd" d="${s.d}"/></a>`);
+      h.push(`<a href="${href}" aria-label="${esc(f.n)}" class="${sel ? 'sel ' : ''}${toca ? 'tema' : ''}" ${sel ? 'aria-current="true"' : ''}><title>${esc(f.n)}</title><path class="halo" d="${s.d}"/><path fill-rule="evenodd" d="${s.d}"/></a>`);
       if (E.t === 'f') pone(...f.punto || s.centro, f.num, f.n, href, 'solo' + (toca ? ' tema' : ''));
     }
     E.svg.innerHTML = h.join('');

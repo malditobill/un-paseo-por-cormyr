@@ -119,7 +119,7 @@
           "</ol></div>"
       }).join("") + "</aside>" : ""
     el.innerHTML = barra + `<div class="pc-cuerpo">${refs}<div class="pc-marco"><div class="pc-lienzo"></div>
-      <div class="pc-velo" role="button" tabindex="0">${_("Toca el plano para explorarlo", "Tap the plan to explore it")}</div>
+      <div class="pc-velo" role="button" tabindex="0"><span>${_("Toca el plano para explorarlo", "Tap the plan to explore it")}</span></div>
       ${grande ? "" : `<button class="pc-pantalla" type="button" title="${_("Pantalla completa", "Full screen")}" aria-label="${_("Pantalla completa", "Full screen")}">⛶</button>`}</div></div>`
     const lienzo = el.querySelector(".pc-lienzo")
     const W = plano.ancho, H = plano.alto, lim = [[-H, 0], [0, W]]

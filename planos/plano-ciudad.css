@@ -59,7 +59,8 @@
   padding-bottom: 0.9rem; cursor: pointer; color: #262040; font-size: 0.9rem; font-style: italic;
 }
 .plano-ciudad .pc-velo::after { content: ""; }
-.plano-ciudad .pc-velo { text-shadow: 0 0 4px #fcfaf6, 0 0 8px #fcfaf6; opacity: 0; transition: opacity 0.2s; }
+.plano-ciudad .pc-velo span { background: rgba(252, 250, 246, 0.92); border-radius: 999px; padding: 1px 10px; }
+.plano-ciudad .pc-velo { opacity: 0; transition: opacity 0.2s; }
 .plano-ciudad:hover .pc-velo, .plano-ciudad .pc-velo:focus-visible { opacity: 1; }
 @media (hover: none) { .plano-ciudad .pc-velo { opacity: 1; } }
 .plano-ciudad.pc-activo .pc-velo { display: none; }
@@ -94,7 +95,7 @@ html.pc-sin-scroll, html.pc-sin-scroll body { overflow: hidden !important; }
 .pc-marca {
   box-sizing: border-box; border: 1.5px solid; border-radius: 50%; display: flex; align-items: center;
   justify-content: center; font-weight: 700; line-height: 1; font-family: Georgia, serif;
-  box-shadow: 0 1px 2px rgba(38, 32, 64, 0.45); cursor: pointer;
+  box-shadow: 0 0 0 1.5px #fcfaf6, 0 1px 3px 1.5px rgba(38, 32, 64, 0.45); cursor: pointer; /* aro claro: se leen sobre los tejados borravino */
 }
 .pc-marca.sel { border-width: 2.5px; box-shadow: 0 0 0 3px #fcfaf6, 0 0 0 5px #6b2a3a, 0 2px 4px rgba(38, 32, 64, 0.5); }
 
