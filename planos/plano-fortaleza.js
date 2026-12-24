@@ -84,8 +84,9 @@
     const vuelta = () => { mapa.setView(punto, Math.max(mapa.getMinZoom(), limite() - .7), { animate: false }); mapa.closePopup(); elegido = false }
     const cierra = () => {
       if (!capa) return
-      document.documentElement.classList.remove("pf-sin-scroll"); const c = capa; capa = null; tapa = performance.now() + 900; marcos.delete(c.querySelector("iframe"))
-      if (amplio) { amplio = false; el._completa(false); mapa.invalidateSize({ animate: false }) }
+      document.documentElement.classList.remove("pf-sin-scroll"); el.classList.remove("pc-dentro"); const c = capa; capa = null; tapa = performance.now() + 900; marcos.delete(c.querySelector("iframe"))
+      if (amplio) { amplio = false; el._completa(false) }
+      mapa.invalidateSize({ animate: false })
       vuelta()
       c.classList.remove("ver"); setTimeout(() => c.remove(), 320); lienzo.focus({ preventScroll: true })
     }
@@ -96,7 +97,7 @@
       // en un recuadro bajo (plano chico de un local, «Dónde queda») el visor no entra: se abre a pantalla completa
       if (lienzo.clientHeight < 380 && !el.classList.contains("pc-full") && !matchMedia("(max-width:700px)").matches) { amplio = true; el._completa(true) }
       capa = hace(`<div class="pf-capa"><button type="button" class="pf-volver">${_("Volver a ", "Back to ")}${C.nombre}</button></div>`)
-      const f = visor(id, F, "plano"), c = capa; c.prepend(f); marco.append(c)
+      const f = visor(id, F, "plano"), c = capa; c.prepend(f); marco.append(c); el.classList.add("pc-dentro")      // lo del plano de la ciudad se aparta
       if (matchMedia("(max-width:700px)").matches) document.documentElement.classList.add("pf-sin-scroll")
       f.addEventListener("salir", (e) => { cierra(); if (e.detail === "reino" && el._subir) el._subir() }); c.querySelector("button").addEventListener("click", cierra)
       f.addEventListener("load", () => { c.classList.add("ver"); f.focus({ preventScroll: true }) })

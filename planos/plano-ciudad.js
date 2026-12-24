@@ -305,9 +305,11 @@
     }, { capture: true, passive: false })
 
     // encuadre inicial
-    const encuadrar = (todo) => {      // todo: la ciudad entera aunque el plano sea el chico de un local (niveles.js)
+    const encuadrar = (todo) => {
+    // todo: el plano entero, en su zoom más lejano. Así se entra desde el mapa del reino (niveles.js; pedido del usuario, 2026-12-24)
+    if (todo === true) { mapa.fitBounds(marcoLim, { animate: false }); return }
     const enFoco = foco.map((n) => marcas[n]).filter(Boolean)
-    if (enFoco.length && todo !== true) {
+    if (enFoco.length) {
       const b = L.latLngBounds(enFoco.map((m) => m.getLatLng()))
       mapa.fitBounds(b, { padding: [50, 50], maxZoom: 0, animate: false })
     } else if (!F && Object.keys(marcas).length) {
@@ -333,6 +335,7 @@
     }
     const ir = (n) => {
       const m = marcas[n]; if (!m) return
+      for (const f of Object.values(el._fortalezas || {})) f.cierra()      // si hay un edificio abierto encima, se cierra
       marcarRef(n)
       mapa.flyTo(m.getLatLng(), Math.max(mapa.getZoom(), 0.5), { duration: 0.6 })
       setTimeout(() => m.openPopup(), 650)
@@ -349,6 +352,7 @@
     el._ir = ir
     el._activo = activo
     el._encuadrar = encuadrar
+    el._pxMilla = 5280 / (plano.pies_por_px || 1.0936)      // px del plano (zoom 0) por milla: para empalmar escalas con el reino
     el._completa = (si) => { if (si !== el.classList.contains("pc-full")) pantalla(si) }
     if (el._pendiente) { ir(el._pendiente); el._pendiente = null }
   }

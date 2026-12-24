@@ -131,7 +131,7 @@
         await window.PLANO_CIUDAD.montar(el)
         await window.PLANO_FORTALEZA.datos().catch(() => {})
         window.PLANO_FORTALEZA.iniciar(); await new Promise((r) => setTimeout(r))
-        N = ciudad(el)
+        N = ciudad(el); N.entero()                  // ya en su encuadre de entrada: las teselas se van cargando
       }
     } catch (e) { el.remove(); throw e }
     if (H.nativo === "edificio" && N.tipo === "ciudad") el._entrar = (id) => { if (!H.niveles[id]) return false; pasa(H, id); return true }
@@ -141,6 +141,41 @@
   }
 
   /* ---------- pasar de un nivel a otro ---------- */
+  // del reino a la ciudad: un solo zoom. Los dos mapas crecen juntos, a la misma escala y sobre el mismo punto, desde el
+  // tope del reino hasta el plano entero. Devuelve false si no se puede empalmar (ciudad fuera de la vista o reino muy lejos)
+  const MILLA = 10.9                                 // px por milla del mapa del reino en su zoom Z (docs/mapa/escala.md)
+  async function empalma(H, A, B, p) {
+    const a = A.marco.getBoundingClientRect(), b = B.marco.getBoundingClientRect(), ctx = A.el._ctx
+    if (!p || p.x < 0 || p.y < 0 || p.x > a.width || p.y > a.height || !B.el._pxMilla) return false
+    const k = B.el._pxMilla * 2 ** B.mapa.getZoom() / (MILLA * 2 ** (A.mapa.getZoom() - ctx.Z))
+    if (!(k > 1.2 && k < 48)) return false
+    // el plano entra dibujado, no en blanco
+    await Promise.race([Promise.all([...B.marco.querySelectorAll("img.leaflet-tile")].map((i) => i.decode().catch(() => {}))), new Promise((r) => setTimeout(r, 700))])
+    const dx = a.left + A.marco.clientLeft - b.left - B.marco.clientLeft, dy = a.top + A.marco.clientTop - b.top - B.marco.clientTop
+    const q = { x: B.marco.clientWidth / 2 - dx, y: B.marco.clientHeight / 2 - dy }      // dónde termina la ciudad, en px del marco del reino
+    const pr = A.mapa.getPane("mapPane"), pc = B.mapa.getPane("mapPane"), fr = [], fc = [], N = 40
+    for (let i = 0; i <= N; i++) {
+      const t = i / N, u = t * t * (3 - 2 * t), s = k ** u, x = p.x + (q.x - p.x) * u, y = p.y + (q.y - p.y) * u
+      fr.push({ translate: `${x - s * p.x}px ${y - s * p.y}px`, scale: String(s) })
+      fc.push({ translate: `${x + dx - s / k * (q.x + dx)}px ${y + dy - s / k * (q.y + dy)}px`, scale: String(s / k) })
+    }
+    const T = { duration: 1000, fill: "both" }, X = [], va = (e, f) => { if (e) X.push(e.animate(f, T)) }
+    H.caja.classList.add("nv-pasa"); B.el.classList.add("nv-arriba")
+    pr.style.transformOrigin = pc.style.transformOrigin = "0 0"
+    va(pr, fr); va(pc, fc)
+    va(pc, [{ opacity: 0 }, { opacity: 1, offset: .35 }, { opacity: 1 }])
+    // nombres y marcas del reino: se van antes de agrandarse; el papel del plano llega al final
+    for (const n of ["markerPane", "tooltipPane", "popupPane"]) va(A.mapa.getPane(n), [{ opacity: 1 }, { opacity: 0, offset: .25 }, { opacity: 0 }])
+    for (const c of [B.marco, B.marco.querySelector(".pc-lienzo")]) { const f = getComputedStyle(c).backgroundColor; va(c, [{ backgroundColor: "transparent" }, { backgroundColor: "transparent", offset: .7 }, { backgroundColor: f }]) }
+    for (const c of B.el.querySelectorAll(".leaflet-control-container, .pc-velo")) va(c, [{ opacity: 0 }, { opacity: 0, offset: .6 }, { opacity: 1 }])
+    for (const c of A.el.children) if (!c.contains(A.marco)) va(c, [{ opacity: 1 }, { opacity: 0, offset: .4 }, { opacity: 0 }])
+    for (const c of B.el.children) if (!c.contains(B.marco)) va(c, [{ opacity: 0 }, { opacity: 0, offset: .4 }, { opacity: 1 }])
+    await Promise.race([Promise.all(X.map((x) => x.finished)).catch(() => {}), new Promise((r) => setTimeout(r, 1400))])
+    A.el.style.visibility = "hidden"; X.forEach((x) => x.cancel())
+    pr.style.transformOrigin = pc.style.transformOrigin = ""
+    B.el.classList.remove("nv-arriba"); H.caja.classList.remove("nv-pasa")
+    return true
+  }
   async function pasa(H, clave) {
     const A = H.actual
     if (H.yendo || !A || A.clave === clave) return
@@ -163,7 +198,7 @@
     const w = arriba.marco.clientWidth || 1, h = arriba.marco.clientHeight || 1
     const eje = p ? `${Math.min(100, Math.max(0, p.x / w * 100))}% ${Math.min(100, Math.max(0, p.y / h * 100))}%` : "50% 50%"
     if (A.tipo === "recorte") { if (!quieto()) B.el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300 }) }
-    else if (!quieto() && !document.hidden) {
+    else if (!quieto() && !document.hidden && !(A.tipo === "reino" && B.tipo === "ciudad" && await empalma(H, A, B, p))) {
       H.caja.classList.add("nv-pasa"); arriba.el.classList.add("nv-arriba"); arriba.marco.style.transformOrigin = eje
       const chico = { transform: "scale(.1)", opacity: 0 }, medio = { transform: "scale(.42)", opacity: 1, offset: entra ? .45 : .55 }, grande = { transform: "none", opacity: 1 }
       const x = arriba.marco.animate(entra ? [chico, medio, grande] : [grande, medio, chico], { duration: entra ? 620 : 520, easing: "cubic-bezier(.4,0,.2,1)", fill: "both" })
@@ -179,6 +214,7 @@
     if (B.tipo !== "edificio") B.mapa.getContainer().focus({ preventScroll: true })
     botones(H, B); puerta(H)
     H.voz.textContent = nombre(B.clave)
+    H.recien = entra && B.tipo === "ciudad"
     H.yendo = false; H.tapa = performance.now() + 450; H.tope = H.tapa + 900
   }
   const sube = (H, hasta) => { const N = H.actual; if (N && ORDEN[N.tipo]) pasa(H, hasta || padre(H, N)) }
@@ -265,10 +301,11 @@
       const mas = e.deltaY < 0; if (N.tipo === "ciudad" && mas) return      // lo resuelve plano-fortaleza.js
       const p = lugar(e.clientX, e.clientY), c = e.deltaY && sigue(N, mas, p)
       if (!c) { N.H.suma = 0; return }
-      const ya = performance.now(); if (ya - N.H.ultima > 700) N.H.suma = 0
+      const ya = performance.now(); if (ya - N.H.ultima > 700 && !N.H.recien) N.H.suma = 0
       N.H.ultima = ya; N.H.suma += Math.abs(e.deltaY) * (e.deltaMode ? 33 : 1)
       e.preventDefault(); e.stopPropagation()
-      if (N.H.suma >= 60) pasa(N.H, c)
+      // recién entrado, el plano ya está en su tope lejano: el primer paso de rueda hacia afuera no alcanza para salir
+      if (N.H.suma >= (N.H.recien ? 160 : 60)) pasa(N.H, c)
     }, { capture: true, passive: false })
     M.addEventListener("click", (e) => {
       const b = e.target.closest(".leaflet-control-zoom-in, .leaflet-control-zoom-out")
@@ -300,6 +337,7 @@
     m.on("zoomend moveend", () => {
       if (N.H.actual !== N || N.H.yendo) return
       botones(N.H, N)
+      if (m.getZoom() > m.getMinZoom() + .1) N.H.recien = false
       if (N.tipo === "ciudad" && m.scrollWheelZoom.enabled() && m.getZoom() < m.getMinZoom() + .3 && N.H.nativo !== "reino") trae(N.H, "reino")
       if (N.tipo === "reino" && m.getZoom() > m.getMaxZoom() - .8) { const c = N.destino(centro()); if (c) trae(N.H, c) }
     })

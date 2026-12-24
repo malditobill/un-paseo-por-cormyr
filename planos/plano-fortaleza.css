@@ -20,9 +20,19 @@
 .pf-sin-scroll .texto h2::before{visibility:hidden}
 .pf-capa{position:absolute;inset:0;z-index:1200;background:#f6f5f2;opacity:0;transform:scale(.94);transition:opacity .3s,transform .3s}
 .pf-capa.ver{opacity:1;transform:none}
+/* con un edificio abierto, lo que es del plano de la ciudad no se ve ni se toca: buscador, reguladores, referencias, controles.
+   En la barra queda solo la pantalla completa; el buscador deja su hueco para que el marco no cambie de tamaño */
+.pc-dentro .pc-herr>:not(.pc-completa){visibility:hidden}
+.pc-dentro :is(.pc-refs,.pc-ciudad,.pc-pantalla){display:none!important}
+.pc-dentro .pc-lienzo{visibility:hidden}
+/* en los recuadros bajos y en el celular el edificio ya va a pantalla completa: la barra sobra */
+.nv-chica .pc-dentro .pc-herr{display:none!important}
+@media(max-width:700px){.pc-dentro .pc-herr>*{visibility:hidden!important}}
 .pf-volver{position:absolute;right:10px;top:4px;min-height:40px;z-index:2}
 @media(prefers-reduced-motion:reduce){.pf-capa{transition:none;transform:none}}
 @media(max-width:700px){.pf-marco{height:62vh}.pf-velo{padding-right:12px}}
 /* en el celular el recuadro del plano es chico: el edificio se abre a pantalla completa */
 @media(max-width:700px){.pf-capa{position:fixed;z-index:10000}}
 @media print{.plano-fortaleza,.pf-ver{display:none}}
+/* en el celular «Volver a …» es una cruz: el texto tapaba la guía (el nombre sigue para el lector de pantalla) */
+@media(max-width:700px){.pf-volver{width:44px;min-height:44px;top:2px;right:6px;padding:0;font-size:0}.pf-volver::before{content:"✕";font-size:18px}}
