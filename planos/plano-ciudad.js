@@ -45,14 +45,19 @@
       document.head.appendChild(e)
     })
   }
+  // Devuelve una promesa: sin los estilos el recuadro mide cero y el mapa se arma en blanco (visto en el sitio real, 2026-12-24)
   function estilos() {
-    for (const [id, href] of [["plano-ciudad-leaflet", RAIZ + "mapa/leaflet/leaflet.css"],
-      ["plano-ciudad-css", conV(RAIZ + "planos/plano-ciudad.css")]]) {
-      if (document.getElementById(id)) continue
-      const l = document.createElement("link")
-      l.id = id; l.rel = "stylesheet"; l.href = href
-      document.head.appendChild(l)
-    }
+    return Promise.all([["plano-ciudad-leaflet", RAIZ + "mapa/leaflet/leaflet.css"],
+      ["plano-ciudad-css", conV(RAIZ + "planos/plano-ciudad.css")]].map(([id, href]) => {
+      let l = document.getElementById(id)
+      if (!l) {
+        l = document.createElement("link")
+        l.id = id; l.rel = "stylesheet"; l.href = href
+        l._lista = new Promise((ok) => { l.onload = l.onerror = ok; setTimeout(ok, 15000) })
+        document.head.appendChild(l)
+      }
+      return l._lista
+    }))
   }
   let leaflet = null
   function cargarLeaflet() {
@@ -403,9 +408,9 @@
     }
   }
 
-  const arma = (el) => Promise.all([cargarLeaflet(), cargarCiudad(el.dataset.ciudad)]).then(([, [plano, locales]]) => armar(el, plano, locales))
+  const arma = (el) => Promise.all([cargarLeaflet(), cargarCiudad(el.dataset.ciudad), estilos()]).then(([, [plano, locales]]) => armar(el, plano, locales))
   // para planos/niveles.js: arma un plano suelto, sin leyenda ni botones en el texto
-  window.PLANO_CIUDAD = { montar(el) { el.dataset.listo = el.dataset.enlaces = "1"; estilos(); return arma(el) } }
+  window.PLANO_CIUDAD = { montar(el) { el.dataset.listo = el.dataset.enlaces = "1"; return arma(el) } }
 
   let obs = null
   function iniciar() {
