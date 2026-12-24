@@ -174,3 +174,12 @@ html.pc-sin-scroll, html.pc-sin-scroll body { overflow: hidden !important; }
   .plano-ciudad.pc-full .pc-cuerpo { flex-direction: column-reverse; }
   .plano-ciudad.pc-full .pc-refs { flex: 0 0 34vh; border-right: 0; border-top: 1px solid var(--lightgray); }
 }
+
+/* sin líneas entre teselas: 1 px de solape y mezcla normal (igual que el mapa del reino, 2026-12-23) */
+.plano-ciudad .pc-lienzo img.leaflet-tile { width: 257px !important; height: 257px !important; mix-blend-mode: normal !important; }
+
+/* plano chico de un artículo con varias marcas: de lejos se esconden las demás, nunca las del artículo (2026-12-23) */
+.plano-ciudad.pc-chico .pc-lienzo.pc-lejos .leaflet-marker-pane { opacity: 1; }
+.plano-ciudad.pc-chico .pc-lienzo.pc-lejos .leaflet-marker-icon:not(:has(.sel)) { visibility: hidden; }
+.plano-ciudad.pc-chico .pc-lienzo.pc-lejos .leaflet-marker-icon:has(.sel),
+.plano-ciudad.pc-chico .pc-lienzo.pc-lejos .leaflet-marker-icon:has(.sel) * { pointer-events: auto !important; }

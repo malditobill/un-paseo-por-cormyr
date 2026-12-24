@@ -7,8 +7,8 @@
  "pies_por_px": 1.0936132983377076,
  "zmin_nativo": -2,
  "zmax_nativo": 1,
- "version": "6393b1d4cb",
- "origen": "Atlas 3660 Arabel.FCW · scripts/atlas/plano_ciudad.py",
+ "version": "9db5242330",
+ "origen": "Atlas 3660 Arabel.FCW · scripts/atlas/plano_pluma.py",
  "caminos": [
   {
    "nombre": "High Road",
