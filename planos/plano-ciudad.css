@@ -104,6 +104,7 @@ html.pc-sin-scroll, html.pc-sin-scroll body { overflow: hidden !important; }
 .pc-pop-t { font-size: 1.05rem; font-weight: 700; margin: 2px 0; }
 .pc-pop-r { font-size: 0.88rem; font-style: italic; }
 .plano-ciudad a.pc-ir { display: inline-block; margin-top: 6px; color: #3d3265; font-weight: 600; }
+.plano-ciudad a.pc-pag { display: block; }
 
 /* leyenda plegable */
 .pc-leyenda { margin: 0.9rem 0 1.4rem; border-top: 1px solid var(--lightgray); border-bottom: 1px solid var(--lightgray); }

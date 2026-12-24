@@ -831,3 +831,9 @@ body{font-weight:var(--peso)}
  :root:root:root:root[data-ruta=articulo] .pie{margin-bottom:110px}
 }
 @media print{.sen-h,.cab-h,.num-h,[data-ruta=articulo] .vista::before,[data-ruta=articulo] .vista::after{display:none!important}}
+/* ventanas medianas (o zoom alto): no entran texto y notas lado a lado; las notas pasan debajo, como en el teléfono */
+@media(min-width:901px) and (max-width:1240px){
+ [data-ruta=articulo] .vista>.envoltura{padding:0 44px 0 56px}
+ .folio{grid-template-columns:minmax(0,1fr)}.folio .texto{max-width:none}
+ .marg{display:block;position:static;max-height:none;border-left:0;border-top:1px solid var(--line);padding:22px 0 0;margin-top:34px}.marg .toc{display:none}
+}

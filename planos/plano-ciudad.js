@@ -261,8 +261,11 @@
         const [et] = CATS[l.cat] || CATS.otro
         const enlace = l.art && l.art !== aqui
           ? `<a class="pc-ir internal" href="${RAIZ + l.art.split("/").map(encodeURIComponent).join("/")}">Leer el artículo →</a>` : ""
+        // página propia del lugar, fuera del códice (p. ej. la Ciudadela por dentro): sin la navegación interna de Quartz
+        const pagina = l.pag
+          ? `<a class="pc-ir pc-pag" data-router-ignore href="${RAIZ + l.pag}">${esc(l.pag_t || "Ver el plano")} →</a>` : ""
         return `<div class="pc-pop-n">${esc(l.n)} · ${esc(et)}</div><div class="pc-pop-t">${esc(l.nombre)}</div>` +
-          `<div class="pc-pop-r">${esc(l.rubro)}</div>${enlace}`
+          `<div class="pc-pop-r">${esc(l.rubro)}</div>${pagina}${enlace}`
       }, { maxWidth: 260 })
       // nombre y rubro al pasar el mouse, sin tener que ir a las referencias
       m.bindTooltip(`<span class="pc-tip-n">${esc(l.nombre)}</span>` + (l.rubro ? `<span class="pc-tip-r">${esc(l.rubro)}</span>` : ""),
