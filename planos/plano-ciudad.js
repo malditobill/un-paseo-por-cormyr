@@ -298,9 +298,9 @@
     }, { capture: true, passive: false })
 
     // encuadre inicial
-    const encuadrar = () => {
+    const encuadrar = (todo) => {      // todo: la ciudad entera aunque el plano sea el chico de un local (niveles.js)
     const enFoco = foco.map((n) => marcas[n]).filter(Boolean)
-    if (enFoco.length) {
+    if (enFoco.length && todo !== true) {
       const b = L.latLngBounds(enFoco.map((m) => m.getLatLng()))
       mapa.fitBounds(b, { padding: [50, 50], maxZoom: 0, animate: false })
     } else if (!F && Object.keys(marcas).length) {

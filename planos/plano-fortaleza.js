@@ -78,12 +78,13 @@
   function ciudad(el, id, F) {
     const mapa = el._mapa, marco = el.querySelector(".pc-marco"), lienzo = el.querySelector(".pc-lienzo"), C = F.ciudad
     const [mx, my] = C.marca, punto = [-my, mx], pxm = 3                       // el plano de la ciudad va a 3 px por metro (pies_por_px)
-    const ancho = () => C.metros * pxm * 2 ** mapa.getZoom(), LLENA = .6, limite = () => Math.min(2, Math.log2(lienzo.clientWidth * LLENA / (C.metros * pxm)))
-    let capa = null, tapa = 0, elegido = false      // elegido: el lector tocó el edificio, así que acercarse es ir hacia él
+    const ancho = () => C.metros * pxm * 2 ** mapa.getZoom(), LLENA = .6, claro = () => Math.min(lienzo.clientWidth, lienzo.clientHeight * 1.6), limite = () => Math.min(2, Math.log2(claro() * LLENA / (C.metros * pxm)))
+    let capa = null, tapa = 0, amplio = false, elegido = false      // elegido: el lector tocó el edificio, así que acercarse es ir hacia él
     const vuelta = () => { mapa.setView(punto, Math.max(mapa.getMinZoom(), limite() - .7), { animate: false }); mapa.closePopup(); elegido = false }
     const cierra = () => {
       if (!capa) return
       document.documentElement.classList.remove("pf-sin-scroll"); const c = capa; capa = null; tapa = performance.now() + 900; marcos.delete(c.querySelector("iframe"))
+      if (amplio) { amplio = false; el._completa(false); mapa.invalidateSize({ animate: false }) }
       vuelta()
       c.classList.remove("ver"); setTimeout(() => c.remove(), 320); lienzo.focus({ preventScroll: true })
     }
@@ -91,6 +92,8 @@
       if (capa) return
       mapa.closePopup()
       if (el._entrar && el._entrar(id)) return      // en el artículo del edificio, su propio plano ya está puesto
+      // en un recuadro bajo (plano chico de un local, «Dónde queda») el visor no entra: se abre a pantalla completa
+      if (lienzo.clientHeight < 380 && !el.classList.contains("pc-full") && !matchMedia("(max-width:700px)").matches) { amplio = true; el._completa(true) }
       capa = hace(`<div class="pf-capa"><button type="button" class="pf-volver">Volver a ${C.nombre}</button></div>`)
       const f = visor(id, F, "plano"), c = capa; c.prepend(f); marco.append(c)
       if (matchMedia("(max-width:700px)").matches) document.documentElement.classList.add("pf-sin-scroll")
@@ -102,7 +105,7 @@
     // seguir acercándose cuando ya llena el marco es entrar
     const cerca = (p) => { const m = mapa.latLngToContainerPoint(punto); 
       return elegido ? m.x > 0 && m.y > 0 && m.x < lienzo.clientWidth && m.y < lienzo.clientHeight : Math.hypot(p[0] - m.x, p[1] - m.y) < ancho() * .45 }
-    const entra = (p) => { if (!capa && performance.now() > tapa && ancho() >= Math.min(lienzo.clientWidth * LLENA, C.metros * pxm * 4) - 1 && cerca(p)) { abre(); return true } }
+    const entra = (p) => { if (!capa && performance.now() > tapa && ancho() >= Math.min(claro() * LLENA, C.metros * pxm * 4) - 1 && cerca(p)) { abre(); return true } }
     // tocar el edificio (la marca o el dibujo, aunque de lejos no se vean los números) lo elige
     mapa.on("popupopen", (e) => { const s = e.popup._source, l = s && s._l; elegido = !!(l && l.pag && l.pag.includes(`planos/${id}/`)) })
     mapa.on("click", (e) => { const m = mapa.latLngToContainerPoint(punto); elegido = Math.hypot(e.containerPoint.x - m.x, e.containerPoint.y - m.y) < Math.max(22, ancho() * .5) })
@@ -116,7 +119,7 @@
   }
 
   function iniciar() {
-    const arts = [...document.querySelectorAll(".plano-fortaleza[data-id]:not([data-listo])")], pls = [...document.querySelectorAll(".plano-ciudad[data-ciudad]:not([data-foco])")]
+    const arts = [...document.querySelectorAll(".plano-fortaleza[data-id]:not([data-listo])")], pls = [...document.querySelectorAll(".plano-ciudad[data-ciudad]")].filter((el) => !EN && !el.closest(".popover"))
     if (!arts.length && !pls.length) return
     lee().then((T) => {
       for (const el of arts) if (T[el.dataset.id] && !el.dataset.listo) { el.dataset.listo = "1"; estilos(); const F = T[el.dataset.id]; articulo(el, EN ? { ...F, ...F.en, ciudad: { ...F.ciudad, ...F.en.ciudad } } : F) }

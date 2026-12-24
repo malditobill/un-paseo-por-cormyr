@@ -283,7 +283,7 @@ dialog.indice::backdrop{background:rgb(12 8 16/.45);backdrop-filter:blur(2px)}
 /* mapita de ubicación */
 .loc{margin:0 0 30px;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--bg2);box-shadow:var(--shadow)}
 .loc .lienzo{height:210px;position:relative}
-.loc svg{display:block;width:100%;height:100%}
+.loc .lienzo svg{display:block;width:100%;height:100%}
 .loc figcaption{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 14px;border-top:1px solid var(--line);font-size:15px;color:var(--mute)}
 .loc figcaption b{font:700 15px "Cormorant SC",serif;color:var(--oro);letter-spacing:.06em;margin-right:6px}
 .loc figcaption a{display:inline-flex;align-items:center;min-height:40px;color:var(--vio);font-weight:600}
@@ -300,9 +300,9 @@ dialog.indice::backdrop{background:rgb(12 8 16/.45);backdrop-filter:blur(2px)}
 .mini-svg .lb{fill:var(--ink);text-anchor:middle;font-family:"EB Garamond",serif;paint-order:stroke;stroke:light-dark(#efe7d6,#16121e);stroke-width:8px;stroke-linejoin:round}
 .mini-svg :is(.pl-capital,.pl-ciudad,.focus) .lb{font-family:"Cormorant SC",serif;font-weight:700}
 .mini-svg :is(.pl-region,.pl-vecino,.pl-region2,.pl-paraje) .lb{fill:var(--mute);font-style:italic;stroke-width:0;opacity:.7}
-.loc .lb{font-size:44px}
+.loc .lienzo .lb{font-size:44px}
 .loc :is(.pl-aldea,.pl-caserio,.pl-sitio,.pl-paraje,.pl-region2,.pl-ruina) .lb{display:none}
-.loc .focus .lb{font-size:60px}
+.loc .pl.focus .lb{display:block;font-size:60px}
 /* valoración y catálogo de precios del sitio */
 .vals{display:flex;flex-wrap:wrap;gap:6px 16px}
 .val{display:inline-flex;align-items:center;gap:3px;white-space:nowrap}
