@@ -393,6 +393,8 @@ document.addEventListener('click', (e) => { const a = e.target.closest('a[href]'
 
 if (PAG) {
   textosFijos(); pagina(); document.dispatchEvent(new Event('nav'))
+  try { sessionStorage.setItem('codice-art', V.dataset.slug) } catch {} // el libro lo deja elegido al volver
+  { const s = $('.sen-h div'), b = s && $('[aria-current]', s); if (b && innerWidth <= 900) s.scrollLeft = b.offsetLeft - 60 }
   C.load(lang).then(() => { $$('[data-recorte]', V).forEach((f) => { f.innerHTML = recorte(f.dataset.recorte) }); if (indice.listo) indice.marcar() }).catch(console.error)
   C.bindPeeks(document.body)
 } else C.load(lang).then(() => { textosFijos(); C.bindPeeks(document.body); C.start(pintar) }).catch((e) => { console.error(e); V.innerHTML = '<p style="text-align:center;padding:30vh 16px 0">No se pudo abrir el códice. / The codex could not be opened.</p>' })

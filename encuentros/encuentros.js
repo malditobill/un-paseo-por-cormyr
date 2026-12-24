@@ -1,6 +1,9 @@
 // Generador de encuentros aleatorios (2026-11-25). Lo inyecta scripts/web/encuentros.py en todas las páginas,
 // pero solo trabaja donde hay un <div class="encuentros"> (data-region="Stonelands" lo fija a una región).
 // Datos: encuentros/datos.json (compilado por scripts/encuentros/compilar.py). Navegación SPA de Quartz: evento "nav".
+// Frecuencia (2026-12-23): Encounters in Faerûn (cuadernillo de la Forgotten Realms Dungeon Master's Screen, 3.0), p. 11:
+// una tirada de d% por hora según lo transitada que sea la zona y cómo va el grupo. En el Dragonmere, Dragons of Faerûn, p. 58.
+// data-modo="cuaderno" monta el cuaderno de viaje (cuaderno.js).
 (function () {
   const BASE = document.currentScript.src.replace(/encuentros\.js(\?.*)?$/, "")
   const V = (document.currentScript.src.match(/\?v=([\w-]+)/) || [])[1] || ""
@@ -63,6 +66,13 @@
     if (etiqueta) anota(`${etiqueta}: <b>1d${caras}</b> = <b>${f(r)}</b> → ${nombre ? nombre(lista[i]) : ""} <span class="enc-rango">(${f(desde)}–${f(hasta[i])})</span>`)
     return lista[i]
   }
+  // ── probabilidad por hora (d%): [viaje normal, con cuidado o acampados a la vista, escondidos] ──
+  const TRATO = { t: { n: "muy transitada", p: [12, 6, 3] }, c: { n: "civilizada", p: [10, 5, 2] }, f: { n: "frontera o salvaje", p: [8, 4, 2] }, d: { n: "desolada", p: [5, 2, 1] } }
+  const COMO = ["viaje normal", "con cuidado", "escondidos"]
+  const DESOLADAS = { "Stonelands": 1, "Vast Swamp": 1, "Tunlands|marsh-of-tun": 1, "Tunlands|farsea": 1 }
+  // qué aparece, si hay encuentro: las proporciones de siempre, sin «nada», sin dobles y sin clima
+  const TIPOS = { camino: [["viajeros", 20], ["criatura", 5], ["suceso", 5]], campo: [["criatura", 20], ["suceso", 5], ["viajeros", 5]] }
+
   const PESO_FREC = { "común": 10, "poco común": 4, "raro": 1, "muy raro": 0.25 }
   let LUGAR = ""
   const delLugar = (p) => LUGAR && ((p.pagina || "").toLowerCase().endsWith("/" + LUGAR.toLowerCase().replace(/ /g, "-")) ||
@@ -171,6 +181,7 @@
   }
 
   function perfilesPara(ctx) {
+    if (ctx.fuera) return [] // fuera del reino no andan los perfiles de Cormyr
     const todos = Object.values(DATOS.perfiles || {})
     return todos.filter((p) => (p.donde || []).some((w) => (w.region === ctx.region || w.region === "Cormyr") && (!w.contexto || w.contexto === ctx.contexto || ctx.contexto === "camino" && w.contexto === "campo"))
       && (!p.hora || p.hora === "ambas" || p.hora === ctx.hora) && (!p.epoca || p.epoca === "1374"))
@@ -261,9 +272,10 @@
     const crudas = (DATOS.escenas || {})[clave] || []
     const nombra = (e) => (e.lugar ? [e.lugar] : e.lugares || [])
     const neutras = crudas.filter((e) => !nombra(e).length)
-    const todas = ctx.lugar
+    const cuadra = (e) => !ctx.cielo || (ctx.cielo.includes(e.clima) && e.hora === ctx.hora) // en el cuaderno, la escena no contradice el tiempo del día
+    const todas = (ctx.lugar
       ? crudas.filter((e) => nombra(e).some((n) => ctx.lugar === n || ctx.lugar.startsWith(n + " "))).concat(neutras)
-      : (neutras.length >= 6 ? neutras : crudas)
+      : (neutras.length >= 6 || ctx.cielo ? neutras : crudas)).filter(cuadra)
     let xs = todas.filter((e) => e.hora === ctx.hora && e.estacion === ctx.estacion)
     let nota = ""
     if (clima && CLIMA_ESCENA[clima]) {
@@ -275,7 +287,7 @@
       if (mas.length) { xs = xs.concat(mas); nota = ", con estaciones vecinas" }
     }
     if (!xs.length) xs = todas.filter((e) => e.estacion === ctx.estacion)
-    if (!xs.length) xs = todas
+    if (!xs.length && !ctx.cielo) xs = todas
     if (!xs.length) return null
     const usadas = (USADAS[clave] = USADAS[clave] || new Set())
     let libres = xs.filter((e) => !usadas.has(e.texto))
@@ -289,51 +301,43 @@
     return e.texto
   }
 
-  const NOMBRE_R = { criatura: "criatura", clima: "clima o terreno", suceso: "suceso", viajeros: "viajeros", doble: "dos encuentros", nada: "nada" }
-  function bloque4h(ctx, forzar) {
-    const m = ctx.master || (DATOS.master || {})[ctx.contexto === "camino" ? "camino" : "campo"] ||
-      [{ hasta: 20, r: "criatura" }, { hasta: 25, r: "clima" }, { hasta: 30, r: "suceso" }, { hasta: 35, r: "viajeros" }, { hasta: 40, r: "doble" }, { hasta: 100, r: "nada" }]
-    T = []
+  const NOMBRE_R = { criatura: "criatura", suceso: "suceso", viajeros: "viajeros", nada: "nada" }
+  const f00 = (n) => (n === 100 ? "00" : dd(n))
+  // hay encuentro: se tira de qué tipo es y se resuelve. previas: tiradas ya anotadas (la de la hora)
+  function encuentro(ctx, previas) {
+    T = previas ? previas.slice() : []
     LUGAR = ctx.lugar || ""
-    let r
-    // forzado: se tira solo sobre los rangos que no son «nada» (p. ej. 1d40 en vez de 1d100)
-    const f = (n) => (n === 100 ? "00" : dd(n))
-    const como = ctx.terreno === "agua" ? "navegando" : ctx.contexto === "camino" ? "por camino" : "campo traviesa"
-    const tramos = m.map((e, i) => ({ r: e.r, desde: i ? m[i - 1].hasta + 1 : 1, hasta: e.hasta }))
-    if (forzar) {
-      const validos = tramos.filter((e) => e.r !== "nada")
-      const total = validos.reduce((a, e) => a + e.hasta - e.desde + 1, 0)
-      let x = d(total), elegido = validos[0], acc = 0
-      for (const e of validos) { acc += e.hasta - e.desde + 1; if (x <= acc) { elegido = e; break } }
-      // rangos del dado reducido, para que se pueda tirar a mano
-      let ini = 1
-      const rangos = validos.map((e) => { const w = e.hasta - e.desde + 1, s = `${dd(ini)}–${dd(ini + w - 1)} ${NOMBRE_R[e.r]}`; ini += w; return s })
-      r = elegido.r
-      anota(`Qué pasa en estas ${ctx.horas} horas (${como}), encuentro forzado: <b>1d${total}</b> = <b>${dd(x)}</b> → ${NOMBRE_R[r]} <span class="enc-rango">(${rangos.join(" · ")}; se saltea «nada»)</span>`)
-    } else {
-      const x = d(100), e = tramos.find((t) => x <= t.hasta)
-      r = e.r
-      anota(`Qué pasa en estas ${ctx.horas} horas (${como}): <b>1d100</b> = <b>${f(x)}</b> → ${NOMBRE_R[r]} <span class="enc-rango">(${f(e.desde)}–${f(e.hasta)})</span>`)
+    let res
+    if (ctx.master) res = tirarCriatura(ctx) // Dragonmere: su tabla es solo de criaturas
+    else {
+      const tipos = TIPOS[ctx.contexto === "camino" ? "camino" : "campo"], total = tipos.reduce((a, x) => a + x[1], 0), x = d(total)
+      let ini = 1, r = tipos[0][0]
+      const rangos = tipos.map(([k, w]) => { const s = `${dd(ini)}–${dd(ini + w - 1)} ${NOMBRE_R[k]}`; if (x >= ini && x < ini + w) r = k; ini += w; return s })
+      anota(`Qué aparece (${ctx.contexto === "camino" ? "por camino" : "campo traviesa"}): <b>1d${total}</b> = <b>${dd(x)}</b> → ${NOMBRE_R[r]} <span class="enc-rango">(${rangos.join(" · ")})</span>`)
+      res = r === "criatura" ? tirarCriatura(ctx) : r === "viajeros" ? tirarViajeros(ctx) : tirarDe(DATOS.sucesos, "suceso", ctx, "Tabla de sucesos")
     }
-    const fin = (res) => {
-      if (res.tipo !== "nada") res.escena = escena(ctx, res.tipo === "clima" ? res.titulo : null)
-      res.tiradas = T; T = []; return res
+    if (res.tipo !== "nada") res.escena = escena(ctx, null)
+    res.tiradas = T; T = []
+    return res
+  }
+  const climaTerreno = (ctx) => {
+    T = []; LUGAR = ctx.lugar || ""
+    const res = tirarDe(DATOS.clima_terreno, "clima", ctx, "Tabla de clima y terreno")
+    res.escena = escena(ctx, res.titulo); res.tiradas = T; T = []
+    return res
+  }
+  // una tirada de presencia. modo: 0 viaje normal, 1 con cuidado o acampados a la vista, 2 escondidos
+  function chequeo(ctx, modo) {
+    if (ctx.master) { // regla propia (Dragonmere): un d% cada 12 horas
+      const nada = ctx.master.find((e) => e.r === "nada").hasta, x = d(100), si = x > nada
+      return { x, si, p: 100 - nada, txt: `¿Hay encuentro en estas ${ctx.horas} horas de lago?: <b>1d100</b> = <b>${f00(x)}</b> → ${si ? "sí" : "no"} <span class="enc-rango">(${nada + 1}–00)</span>` }
     }
-    if (r === "doble") {
-      const nota = T
-      const a = bloque4h(ctx, true)[0], b = bloque4h(ctx, true)[0]
-      a.tiradas = nota.concat(a.tiradas || [])
-      return [a, b]
-    }
-    if (r === "nada") return [fin({ tipo: "nada", titulo: "Sin novedad", lineas: [`${ctx.horas} horas tranquilas.`] })]
-    if (r === "criatura") return [fin(tirarCriatura(ctx))]
-    if (r === "viajeros") return [fin(tirarViajeros(ctx))]
-    if (r === "clima") return [fin(tirarDe(DATOS.clima_terreno, "clima", ctx, "Tabla de clima y terreno"))]
-    return [fin(tirarDe(DATOS.sucesos, "suceso", ctx, "Tabla de sucesos"))]
+    const z = TRATO[ctx.trato] || TRATO.f, p = z.p[modo], x = d(100), si = x <= p
+    return { x, si, p, txt: `¿Hay encuentro en esta hora?: <b>1d100</b> = <b>${f00(x)}</b> → ${si ? "sí" : "no"} <span class="enc-rango">(01–${dd(p)}: zona ${z.n}, ${ctx.acampado && modo === 1 ? "acampados a la vista" : ctx.acampado ? "acampados y escondidos" : COMO[modo]})</span>` }
   }
 
   // ── interfaz ──
-  const ETIQ = { criatura: "Criatura", avistamiento: "Avistamiento", viajeros: "Viajeros", clima: "Clima y terreno", suceso: "Suceso", nada: "Sin novedad" }
+  const ETIQ = { criatura: "Criatura", avistamiento: "Avistamiento", jornada: "Resumen", viajeros: "Viajeros", clima: "Clima y terreno", suceso: "Suceso", nada: "Sin novedad" }
   const esc = (s) => String(s == null ? "" : s)
 
   function tarjeta(res, hora) {
@@ -438,6 +442,16 @@
     }))
   }
 
+  // la regla y su fuente, a la vista en cada generador
+  const REGLA = `<details class="enc-regla"><summary>Cómo se calcula y de dónde sale</summary>
+    <p>Por cada hora se tira <b>1d100</b>. Si sale igual o menos que el porcentaje de la tabla, hay encuentro.</p>
+    <table><thead><tr><th>Zona</th><th>Viaje normal</th><th>Con cuidado o acampados a la vista</th><th>Escondidos</th></tr></thead><tbody>
+    ${["d", "f", "c", "t"].map((k) => `<tr><th>${TRATO[k].n[0].toUpperCase() + TRATO[k].n.slice(1)}</th>${TRATO[k].p.map((x) => `<td>${x} %</td>`).join("")}</tr>`).join("")}</tbody></table>
+    <p><b>Con cuidado</b> es ir a la mitad de la velocidad o menos. Con una fogata encendida, el grupo nunca cuenta como escondido.</p>
+    <p><b>Fuente:</b> <i>Encounters in Faerûn</i>, el cuadernillo de la <i>Forgotten Realms Dungeon Master's Screen</i> (3.0), p. 11.</p>
+    <p><b>En el Dragonmere</b> se tira una vez cada 12 horas y hay encuentro con 61–00 (<i>Dragons of Faerûn</i>, p. 58).</p>
+    <p><b>Decisiones de esta wiki:</b> una jornada son 8 horas de marcha y 16 de campamento. En una posada no se tira. Qué aparece sale de las tablas de cada región; por camino, 20 de cada 30 encuentros son viajeros, y a campo traviesa, 20 de cada 30 son criaturas.</p></details>`
+
   function montar(div) {
     if (div.dataset.listo) return
     div.dataset.listo = "1"
@@ -453,64 +467,100 @@
           <label${fija ? ' hidden' : ''}>Región <select data-k="region">${opciones(regiones.map((r) => [r, DATOS.regiones[r].nombre || r]), reg0)}</select></label>
           <label>Zona <select data-k="sector"></select></label>
           <label>Por <select data-k="contexto">${opciones([["campo", "campo traviesa"], ["camino", "camino"]], "campo")}</select></label>
+          <label>Tránsito <select data-k="trato">${opciones(Object.entries(TRATO).map(([k, z]) => [k, z.n + ", " + z.p[0] + " %"]), "f")}</select></label>
           <label>Hora <select data-k="hora">${opciones([["dia", "de día"], ["noche", "de noche"]], "dia")}</select></label>
           <label>Estación <select data-k="estacion">${opciones([["invierno", "invierno"], ["primavera", "primavera"], ["verano", "verano"], ["otoño", "otoño"]], estacionHoy())}</select></label>
         </div>
         <div class="enc-fila">
           <label>Nivel del grupo <input data-k="nivel" type="number" min="1" max="20" value="3"></label>
           <label>Personajes <input data-k="pjs" type="number" min="1" max="10" value="4"></label>
-          <button data-a="forzar">Tirar un encuentro</button>
-          <button data-a="4h">Viajar ${(DATOS.regiones[reg0].horas || 4)} horas</button>
-          <button data-a="dia">Jornada de viaje</button>
+          <label>Marcha <select data-k="ritmo">${opciones([["0", "normal"], ["1", "con cuidado, a media velocidad"]], "0")}</select></label>
+          <label>Noche <select data-k="noche">${opciones([["1", "acampan a la vista"], ["2", "acampan escondidos, sin fuego"], ["-1", "duermen en una posada"]], "1")}</select></label>
+        </div>
+        <div class="enc-fila">
+          <button data-a="hora">Viajar 1 hora</button>
+          <button data-a="dia">Jornada completa</button>
+          <button data-a="forzar">Encuentro seguro</button>
+          <button data-a="clima">Clima o terreno</button>
           <button data-a="limpiar" class="enc-sec">Limpiar</button>
         </div>
       </div>
-      <div class="enc-res"></div>` +
+      <div class="enc-res"></div>
+      ${REGLA}` +
       (fija ? `<p class="enc-ayuda">${L ? `Alrededores de ${div.dataset.lugar}: tablas de ${DATOS.regiones[reg0].nombre || reg0}, con la gente del lugar más a mano. ` : `Tablas de ${DATOS.regiones[reg0].nombre || reg0} según la zona, la hora y el nivel del grupo. `}` +
               `El generador completo, con todas las regiones, está en <a class="internal" href="${RAIZ}para-el-dm/generador-de-encuentros">Generador de encuentros</a>.</p>` : "")
     const q = (k) => div.querySelector(`[data-k="${k}"]`)
     function llenarSectores() {
       const R = DATOS.regiones[q("region").value]
-      const b4 = div.querySelector('[data-a="4h"]')
-      if (b4) b4.textContent = `Viajar ${R.horas || 4} horas`
+      div.querySelector('[data-a="hora"]').textContent = R.master ? `Navegar ${R.horas} horas` : "Viajar 1 hora"
+      q("trato").disabled = q("ritmo").disabled = q("noche").disabled = !!R.master
       q("sector").innerHTML = opciones(R.sectores.map((s) => [s.id, s.nombre]), R.sectores[0] && R.sectores[0].id)
     }
-    q("region").addEventListener("change", llenarSectores)
+    const suTrato = () => { // propuesta según la región y el camino; se puede cambiar a mano
+      const r = q("region").value
+      q("trato").value = DESOLADAS[r] || DESOLADAS[r + "|" + q("sector").value] ? "d" : q("contexto").value === "camino" ? "t" : L || q("sector").value === "cultivos" || q("sector").value === "aldea" ? "c" : "f"
+    }
+    q("region").addEventListener("change", () => { llenarSectores(); suTrato() })
+    q("sector").addEventListener("change", suTrato)
+    q("contexto").addEventListener("change", suTrato)
     llenarSectores()
     if (L) {
       if (L.sector) q("sector").value = L.sector
       if (L.contexto) q("contexto").value = L.contexto
     }
+    suTrato()
     const res = div.querySelector(".enc-res")
     function ctx() {
       const region = q("region").value, R = DATOS.regiones[region]
       const s = R.sectores.find((x) => x.id === q("sector").value) || R.sectores[0] || {}
       const nivel = Math.max(1, Math.min(20, +q("nivel").value || 1)), pjs = +q("pjs").value || 4
-      return { lugar: div.dataset.lugar || "", master: R.master, horas: R.horas || 4, region, sector: s.tabla, sectorId: s.id, estacion: q("estacion").value, terreno: s.terreno || R.terreno, contexto: q("contexto").value, hora: q("hora").value,
+      return { lugar: div.dataset.lugar || "", master: R.master, horas: R.horas || 4, region, sector: s.tabla, sectorId: s.id, estacion: q("estacion").value, terreno: s.terreno || R.terreno, contexto: q("contexto").value, hora: q("hora").value, trato: q("trato").value,
                ng: Math.max(1, nivel + (pjs >= 6 ? 1 : pjs <= 3 ? -1 : 0)) }
     }
     function poner(htmls) { res.insertAdjacentHTML("afterbegin", htmls.join("")) }
     div.querySelectorAll("button[data-a]").forEach((b) => b.addEventListener("click", () => {
       const a = b.dataset.a, c = ctx()
       if (a === "limpiar") { res.innerHTML = ""; return }
-      if (a === "forzar") return poner(bloque4h(c, true).map((r) => tarjeta(r)))
-      if (a === "4h") return poner(bloque4h(c, false).map((r) => tarjeta(r)))
-      // jornada: 3 bloques de día y 3 de noche (acampados)
-      const out = []
-      const tramos = c.horas >= 12 ? [["dia", "Día"], ["noche", "Noche"]]
-        : [["dia", "Mañana"], ["dia", "Tarde"], ["dia", "Atardecer"], ["noche", "Primera guardia"], ["noche", "Segunda guardia"], ["noche", "Madrugada"]]
-      tramos.forEach(([h, et]) => {
-        bloque4h({ ...c, hora: h }, false).forEach((r) => out.push(tarjeta(r, et)))
-      })
-      poner([`<div class="enc-jornada">${out.join("")}</div>`])
+      if (a === "forzar") return poner([tarjeta(encuentro(c))])
+      if (a === "clima") return poner([tarjeta(climaTerreno(c))])
+      const nada = (titulo, tiradas) => ({ tipo: "nada", titulo: "Sin novedad", lineas: [titulo], tiradas })
+      const ritmo = +q("ritmo").value, noche = +q("noche").value
+      if (a === "hora") {
+        const k = chequeo(c, ritmo)
+        return poner([tarjeta(k.si ? encuentro(c, [k.txt]) : nada(c.master ? `${c.horas} horas tranquilas.` : "Una hora tranquila.", [k.txt]))])
+      }
+      // jornada: 8 horas de marcha desde las 8 y 16 de campamento; en el lago, dos tiradas de 12 horas
+      const out = [], calmas = []
+      const horas = c.master ? [8, 20] : Array.from({ length: noche < 0 ? 8 : 24 }, (_, i) => 8 + i)
+      for (const h of horas) {
+        const acampado = !c.master && h >= 16, hh = h % 24
+        const cx = { ...c, hora: hh >= 20 || hh < 6 ? "noche" : "dia", acampado }, k = chequeo(cx, acampado ? noche : ritmo)
+        const et = `${hh} h${acampado ? ", campamento" : ""}`
+        if (k.si) out.push(tarjeta(encuentro(cx, [k.txt]), et)); else calmas.push(`${hh} h: ${f00(k.x)} contra ${k.p}`)
+      }
+      const n = out.length
+      const pie = nada(`${n ? (n === 1 ? "Un encuentro" : n + " encuentros") : "Ningún encuentro"} en ${horas.length} tiradas${noche < 0 && !c.master ? "; de noche, en la posada, no se tira" : ""}.`, null)
+      pie.titulo = "Jornada completa"; pie.tipo = "jornada"
+      pie.lineas.push(calmas.length ? `<details class="enc-tiradas"><summary>Horas sin encuentro</summary><p>${c.master ? "Con 01–60 no pasa nada: " + calmas.map((s) => s.split(" contra")[0]).join(" · ") : calmas.join(" · ")}</p></details>` : "")
+      poner([`<div class="enc-jornada">${tarjeta(pie)}${out.join("")}</div>`])
     }))
   }
 
+  const cargar = async () => (DATOS = DATOS || (await (await fetch(BASE + "datos.json" + (V ? "?v=" + V : ""))).json()))
+  // para el cuaderno de viaje (cuaderno.js)
+  window.CormyrEncuentros = { BASE, V, RAIZ, TRATO, COMO, REGLA, cargar, encuentro, chequeo, tarjeta, datos: () => DATOS }
+
   async function iniciar() {
-    const divs = document.querySelectorAll("div.encuentros")
+    const cuadernos = document.querySelectorAll('div.encuentros[data-modo="cuaderno"]')
+    if (cuadernos.length && !document.querySelector("script[data-cuaderno]")) {
+      const s = document.createElement("script")
+      s.src = BASE + "cuaderno.js" + (V ? "?v=" + V : ""); s.dataset.cuaderno = "1"
+      document.head.append(s)
+    }
+    const divs = [...document.querySelectorAll("div.encuentros")].filter((x) => x.dataset.modo !== "cuaderno")
     if (!divs.length) return
     if (!DATOS) {
-      try { DATOS = await (await fetch(BASE + "datos.json" + (V ? "?v=" + V : ""))).json() }
+      try { await cargar() }
       catch (e) { divs.forEach((x) => (x.textContent = "No se pudieron cargar las tablas de encuentros.")); return }
     }
     divs.forEach(montar)

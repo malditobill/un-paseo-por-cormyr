@@ -38,3 +38,33 @@ details.enc-modulo > summary { cursor: pointer; font-family: var(--headerFont); 
 details.enc-hojas { margin: 0.4rem 0; }
 details.enc-hojas > summary { cursor: pointer; font-size: 0.85rem; color: var(--secondary); }
 details.enc-hojas .statblock { margin: 0.4rem 0; font-size: 0.85rem; }
+
+/* la regla, con su tabla */
+.enc-regla { margin: 10px 0 0; font-size: 0.86rem; border: 1px solid var(--lightgray); border-radius: 3px; padding: 6px 12px; }
+.enc-regla > summary { cursor: pointer; color: var(--secondary); font-weight: 600; }
+.enc-regla p { margin: 6px 0; line-height: 1.45; }
+.enc-regla table { border-collapse: collapse; margin: 6px 0; font-size: 0.95em; }
+.enc-regla th, .enc-regla td { border: 1px solid var(--lightgray); padding: 3px 10px; text-align: left; }
+.enc-regla td { text-align: center; font-variant-numeric: tabular-nums; }
+
+/* ── cuaderno de viaje ── */
+.cua-boton { font: inherit; font-size: 0.88rem; padding: 4px 10px; border-radius: 3px; border: 1px solid #3d3265; color: var(--secondary); text-decoration: none; }
+.cua-nombre { flex: 1 1 14rem; }
+.cua-resumen { margin: 8px 0 4px; line-height: 1.45; }
+.cua-aviso { min-height: 1.4em; margin: 6px 0; font-size: 0.86rem; color: var(--secondary); }
+.cua-aviso button, .cua-acc button { font: inherit; font-size: 0.82rem; padding: 3px 9px; cursor: pointer; border: 1px solid var(--lightgray); border-radius: 3px; background: transparent; color: var(--secondary); }
+.cua-dia { margin: 18px 0 0; padding: 12px 14px; border: 1px solid var(--lightgray); border-radius: 4px; background: var(--light); }
+.cua-dia > header { display: flex; flex-wrap: wrap; gap: 2px 14px; align-items: baseline; margin: 0 0 6px; padding: 0 0 6px; border-bottom: 1px solid var(--lightgray); }
+.cua-dia > header h3 { margin: 0; font-size: 1.25rem; color: var(--secondary); }
+.cua-clima { margin-left: auto; font-size: 0.86rem; }
+.cua-clima i { font-style: normal; font-size: 1.1em; }
+.cua-dia p { margin: 4px 0; line-height: 1.45; }
+.cua-dia p.cua-dato { font-size: 0.82rem; color: var(--darkgray); }
+.cua-encs { display: flex; flex-direction: column; gap: 10px; margin: 8px 0; }
+.cua-enc.fijo > .enc-tarjeta { outline: 2px solid #b08d3c; outline-offset: 1px; }
+.cua-acc { display: flex; flex-wrap: wrap; gap: 6px; margin: 5px 0 0; }
+.cua-acc button[aria-pressed="true"] { background: #3d3265; color: #fcfaf6; }
+.cua-notas { display: block; margin: 8px 0 0; font-size: 0.8rem; color: var(--secondary); font-weight: 600; }
+.cua-notas textarea { display: block; width: 100%; box-sizing: border-box; margin: 3px 0 0; font: inherit; font-weight: 400; font-size: 0.95rem; line-height: 1.45; padding: 6px 8px; border: 1px solid var(--lightgray); border-radius: 3px; background: var(--light); color: var(--darkgray); resize: vertical; }
+.encuentros[data-modo="cuaderno"] .enc-fila select { max-width: 100%; }
+@media (max-width: 700px) { .cua-clima { margin-left: 0; } .enc-regla table { display: block; overflow-x: auto; } .enc-regla th, .enc-regla td { padding: 3px 6px; font-size: 0.86em; } .encuentros[data-modo="cuaderno"] button, .cua-boton { min-height: 40px; } }

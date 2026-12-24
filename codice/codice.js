@@ -106,6 +106,7 @@ window.CODICE = (() => {
     if (/^\d+$/.test(op.pagina)) g = (op.pagina - 1) >> 1
     else if (op.pagina) { const i = D.findIndex((c) => c.s[0][1][0][1].split('/')[0] === op.pagina); if (i >= 0) g = caps[i].p }
     n = Math.max(0, Math.min(g, pags.length - 1)); sel = primero(n)
+    try { const u = sessionStorage.getItem('codice-art'), x = pags[n].t === 'lista' && pags[n].r.find((y) => y.a && y.a[1] === u); if (x) sel = x } catch {} // al volver de un artículo queda elegido ese
     $('.codice').innerHTML = `<h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)">${esc(L.tit)}</h1>
       <div class="libro"><nav class="senal" aria-label="${esc(L.caps)}">${caps.map((c) => `<button data-p="${c.p}" style="--i:${c.i};--tono:${TONO[c.i]}" aria-label="${esc(c.t)}">${ROM[c.i]}<span>${esc(c.t)}</span></button>`).join('')}</nav><div class="pag izq"></div><div class="pag der" aria-live="polite"></div><div class="asa izq" aria-hidden="true"></div><div class="asa der" aria-hidden="true"></div></div>
       <div class="hojear"><button class="btn" data-ant aria-label="${esc(L.ant)}">←</button><input type="range" id="hoj" min="0" max="${pags.length - 1}" aria-label="${esc(L.hojear)}"><output id="fol"></output><button class="btn" data-sig aria-label="${esc(L.sig)}">→</button><button class="btn" data-azar aria-label="${esc(L.azar)}">✦ <span class="lg">${esc(L.azar)}</span></button><a href="#explorar">${esc(L.lista)}</a></div>`

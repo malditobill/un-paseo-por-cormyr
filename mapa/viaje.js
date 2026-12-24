@@ -5,6 +5,7 @@
 // Medidor por camino (2026-12-21): ruta más corta sobre la red de caminos y terreno de cada tramo (viaje_datos.json,
 // de scripts/web/mapa_viaje_datos.py). Terreno: tabla «Terrain and Overland Movement» del SRD 3.5.
 const VIAJE_SRC = (document.currentScript && document.currentScript.src) || ""
+const VIAJE_RAIZ = VIAJE_SRC.replace(/(codice\/)?mapa\/viaje\.js.*$/, "") // raíz del sitio: el atlas del códice carga su copia desde codice/mapa/
 window.MAPA_VIAJE = {
   iniciar(ctx, EN) {
     const { map, lienzo, el, W, H, Z, lugares, marcas } = ctx
@@ -147,7 +148,7 @@ window.MAPA_VIAJE = {
       if (window.CormyrClima) return ok(window.CormyrClima)
       window.CLIMA_SIN_CABECERA = true // en el mapa no va el recuadro fijo de la cabecera
       const sc = document.createElement("script")
-      sc.src = new URL("../clima/clima.js", VIAJE_SRC).href
+      sc.src = VIAJE_RAIZ + "clima/clima.js"
       sc.onload = () => (window.CormyrClima ? ok(window.CormyrClima) : mal())
       sc.onerror = mal
       document.head.appendChild(sc)
@@ -174,24 +175,29 @@ window.MAPA_VIAJE = {
       const enEsas = aire && ["vendaval", "tornado", "ventisca"].includes(c.precip) ? 0 : 0.5
       return { x: (suelo * (J - a + a * enEsas)) / J, nevado: !aire && nevado, vis: a > 0 }
     }
-    // recorre la ruta hora por hora de marcha: cada día con su fecha, su tiempo (según el terreno donde amanece) y lo que rinde
-    const climaViaje = (TR, m, vel, J) => {
-      const f0 = salida ? CL.fechaDe(CL.hoy().anio, CL.ordinal(CL.hoy().anio, salida.mes, salida.dia)) : CL.hoy()
+    // la ruta en pasos cortos: millas, terreno, lo que rinde, tramo, dónde está y si va por camino (también los usa el cuaderno de viaje)
+    const pasosDe = (TR, m) => {
       const aire = m.va === "aire", pasos = []
       TR.forEach((tr, k) => {
         const partes = aire ? [{ P: [[puntos[k].x, puntos[k].y], [puntos[k + 1].x, puntos[k + 1].y]], camino: true }] : tr.partes
         for (const x of partes) {
-          if (!aire && !x.camino && m.va !== "suelto") { const n = sinPuente(x.P).length; if (n) pasos.push({ horas: n, k }) }
+          if (!aire && !x.camino && m.va !== "suelto") { const n = sinPuente(x.P).length; if (n) pasos.push({ horas: n, k, px: x.P[0][0], py: x.P[0][1] }) }
           for (let i = 1; i < x.P.length; i++) {
           const [x0, y0] = x.P[i - 1], [x1, y1] = x.P[i], l = Math.hypot(x1 - x0, y1 - y0), n = Math.max(1, Math.ceil(l / 6))
           for (let j = 0; j < n; j++) {
-            const c = terrenoEn(x0 + (x1 - x0) * (j + 0.5) / n, y0 + (y1 - y0) * (j + 0.5) / n)
+            const px = x0 + (x1 - x0) * (j + 0.5) / n, py = y0 + (y1 - y0) * (j + 0.5) / n, c = terrenoEn(px, py)
             const xt = aire || m.va === "suelto" ? 1 : x.camino ? X_CAMINO[c] : X_CAMPO[c]
-            if (xt > 0) pasos.push({ mi: l / n / PX_MILLA, c, x: xt, k })
+            if (xt > 0) pasos.push({ mi: l / n / PX_MILLA, c, x: xt, k, px, py, cam: !aire && x.camino })
           }
           }
         }
       })
+      return pasos
+    }
+    // recorre la ruta hora por hora de marcha: cada día con su fecha, su tiempo (según el terreno donde amanece) y lo que rinde
+    const climaViaje = (TR, m, vel, J) => {
+      const f0 = salida ? CL.fechaDe(CL.hoy().anio, CL.ordinal(CL.hoy().anio, salida.mes, salida.dia)) : CL.hoy()
+      const aire = m.va === "aire", pasos = pasosDe(TR, m)
       const dias = []
       const delDia = (d, c) => {
         if (!dias[d]) {
@@ -537,7 +543,8 @@ window.MAPA_VIAJE = {
         (puntos.length < 2 ? `<p>${t("Marcá el próximo punto.", "Mark the next point.")}</p>` :
         `<p class="total"><b>Total: ${dist(vuela ? recto : mi)}</b>${hayCamino && !vuela ? ` <span class="recto">(${t("en línea recta", "straight line")}: ${dist(recto)})</span>` : ""}</p>` + terr +
         `<select class="viaje-modo" aria-label="${t("Medio de viaje", "Means of travel")}">${lista}</select>` +
-        `<p>${tiempo}</p>` + (forzada && m.va === "suelto" ? `<p class="nota">${t("La marcha forzada no se aplica al ejército: la cifra es de la fuente.", "Forced march doesn't apply to the army: the figure comes from the source.")}</p>` : "") +
+        `<p>${tiempo}</p>` +
+        (CL && !sinCamino && (red || vuela) ? `<p class="viaje-cuaderno"><a href="${VIAJE_RAIZ}para-el-dm/cuaderno-de-viaje" target="_blank" data-cuaderno="si" style="display:inline-block;padding:6px 12px;border:1px solid #3d3265;border-radius:4px;color:inherit;font-weight:700;text-decoration:none">${t("Llevar al cuaderno de viaje", "Take to the travel notebook (in Spanish)")}</a></p>` : "") + (forzada && m.va === "suelto" ? `<p class="nota">${t("La marcha forzada no se aplica al ejército: la cifra es de la fuente.", "Forced march doesn't apply to the army: the figure comes from the source.")}</p>` : "") +
         (CV ? `<details class="viaje-dias"${climaAbierto ? " open" : ""}><summary>${t("Clima día por día", "Weather day by day")} <span class="cuantas">(${CV.dias.filter(Boolean).length})</span></summary><ol class="viaje-dias-lista">` +
           CV.dias.map((D, i) => D ? `<li><b>${fechaTxt(D.f)}</b> <span class="viaje-ic">${icDia(D)}</span> ${grados(D.cl.max)} / ${grados(D.cl.min)}, ${EN ? (P_EN[D.cl.precip] || P_EN[D.cl.cielo]) : CL.frase(D.cl).toLowerCase()}` +
             `${D.x < 0.99 ? ` · <span class="aviso">${t("rinde", "progress")} ${Math.round(D.x * 100)} %</span>` : ""}<span class="tramo"> · ${t("tramo", "leg")} ${[...D.tramos].map((k) => `${k + 1}–${k + 2}`).join(", ")}</span></li>` : "").join("") +
@@ -559,6 +566,19 @@ window.MAPA_VIAJE = {
       const cd_ = res.querySelector('[data-c="dia"]'), cm_ = res.querySelector('[data-c="mes"]')
       const fijar = () => { salida = { mes: +cm_.value, dia: Math.max(1, Math.min(30, Math.round(+cd_.value) || 1)) }; pintar() }
       if (cd_) { cd_.addEventListener("change", fijar); cm_.addEventListener("change", fijar) }
+      // cuaderno de viaje (web/encuentros/cuaderno.js): se lleva la ruta en pasos, el medio y la fecha de salida
+      const cu = res.querySelector("[data-cuaderno]")
+      if (cu) cu.addEventListener("click", (e) => {
+        const f0 = salida ? CL.fechaDe(CL.hoy().anio, CL.ordinal(CL.hoy().anio, salida.mes, salida.dia)) : CL.hoy(), n3 = (v) => Math.round(v * 1000) / 1000
+        try {
+          localStorage.setItem("cormyr-viaje-nuevo", JSON.stringify({
+            puntos: puntos.map((q, i) => ({ n: nom(i), x: Math.round(q.x), y: Math.round(q.y) })), medio: { n: m.n, va: m.va, vel: m.v[0] }, jornada: JORNADA,
+            salida: { anio: f0.anio, n: f0.n }, millas: n3(vuela ? recto : mi),
+            // [x, y, millas, terreno, rinde, tramo, por camino] · vado: [x, y, 0, "v", horas, tramo, 0]
+            pasos: pasosDe(TR, m).map((s) => s.horas ? [Math.round(s.px), Math.round(s.py), 0, "v", s.horas, s.k, 0] : [Math.round(s.px), Math.round(s.py), Math.round(s.mi * 1e5) / 1e5, s.c, s.x, s.k, s.cam ? 1 : 0]),
+          }))
+        } catch { e.preventDefault(); cu.parentNode.insertAdjacentHTML("beforeend", ` <span class="aviso">${t("El navegador no dejó guardar el viaje.", "The browser refused to store the trip.")}</span>`) }
+      })
       const dd_ = res.querySelector(".viaje-dias")
       if (dd_) dd_.addEventListener("toggle", () => (climaAbierto = dd_.open))
       const dr = res.querySelector(".viaje-reglas")
