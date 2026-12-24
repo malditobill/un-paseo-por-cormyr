@@ -1,0 +1,31 @@
+/* Un solo mapa: reino ↔ ciudad ↔ edificio (niveles.js).
+   «#sube-peso» no existe: le da a la regla el peso de un id, para ganarle a #mapa-reino en mapa.css. */
+.nv{position:relative;clear:both}
+.nv>:is(.nv-capa,#sube-peso){position:absolute;inset:0;margin:0;height:auto;z-index:1;display:flex;flex-direction:column}
+/* el nivel de encima ocupa el mismo recuadro: su marco toma el alto que deja la barra */
+.nv>.plano-ciudad.nv-capa .pc-cuerpo{flex:1 1 auto;min-height:0;display:flex}
+.nv>.plano-ciudad.nv-capa .pc-marco{flex:1 1 auto;aspect-ratio:auto;max-height:none;min-height:0}
+.nv>#mapa-reino.nv-capa .mapa-lienzo{flex:1 1 auto;height:auto;aspect-ratio:auto;max-height:none;min-height:0}
+.nv>:is(.nv-capa,#sube-peso):is(.pc-full,.pantalla-completa){position:fixed;z-index:10000}
+.nv-pasa>*{pointer-events:none}
+.nv>:is(.nv-arriba,#sube-peso){z-index:2;background:transparent!important}
+.nv>:is(.nv-arriba,#sube-peso):is(.pc-full,.pf-full,.pantalla-completa){z-index:10002}
+.nv-carga::after{content:"Cargando el mapa…";position:absolute;left:50%;top:50%;translate:-50% -50%;z-index:10003;padding:9px 20px;border-radius:999px;background:#fefdfb;color:#3c1f63;border:1px solid #b08d3c;font:600 17px "EB Garamond",Georgia,serif;box-shadow:0 4px 14px rgb(40 20 70/.3)}
+.nv-carga:has(>:is(.pc-full,.pf-full,.pantalla-completa))::after{position:fixed}
+.nv-voz{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* en el celular el nivel de encima cede los reguladores del dibujo: el alto es para el mapa */
+@media (max-width:640px){.nv>.nv-capa:not(.pc-full,.pantalla-completa) :is(.mapa-barra,.pc-herr) label:has(input[type=range]){display:none}}
+/* la guía de dónde estás */
+.nv-guia[hidden]{display:none}
+.nv-guia{max-width:100%}
+.plano-ciudad:has(.pf-capa) .nv-guia{visibility:hidden}      /* el visor del edificio trae la suya */
+.nv-guia ol{display:flex;align-items:center;list-style:none;margin:0;padding:0;white-space:nowrap;font:700 17px/1 "Cormorant SC",Georgia,serif;color:var(--mute,#5a5660)}
+.nv-guia li{display:flex;align-items:center;margin:0;padding:0}
+.nv-guia li::marker{content:none}
+.nv-guia li+li::before{content:"";position:static;display:block;width:6px;height:6px;background:none;border:solid var(--oro,#76603a);border-width:1.5px 1.5px 0 0;transform:rotate(45deg);margin:0 3px 0 0}
+.nv-guia :is(button,span){all:unset;box-sizing:border-box;display:inline-flex;align-items:center;min-height:44px;padding:0 8px}
+.nv-guia li:first-child :is(button,span){padding-left:2px}
+.nv-guia button{cursor:pointer;color:var(--vio,#59308a);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.nv-guia button:focus-visible{outline:3px solid var(--oro2,#ab925f);outline-offset:-3px;border-radius:999px}
+.nv-guia span{color:var(--ink,#262040)}
+@media print{.nv>.nv-capa,.nv-guia{display:none!important}}

@@ -55,7 +55,8 @@
   let leaflet = null
   function cargarLeaflet() {
     if (window.L) return Promise.resolve()
-    leaflet = leaflet || cargar("script", { src: RAIZ + "mapa/leaflet/leaflet.js" })
+    // una sola copia de Leaflet en la página: la comparte con el mapa del reino
+    leaflet = leaflet || (window.L ? Promise.resolve() : (window.LEAFLET_CARGA = window.LEAFLET_CARGA || cargar("script", { src: RAIZ + "mapa/leaflet/leaflet.js" })))
     return leaflet
   }
   const datos = {}
@@ -183,6 +184,7 @@
 
     // activar con un toque; la rueda se suelta al salir del plano
     const activo = (si) => {
+      if (el.dataset.libre) si = true      // dentro del atlas la rueda ya anda sin tocar el mapa
       el.classList.toggle("pc-activo", si)
       for (const h of [mapa.dragging, mapa.touchZoom, mapa.doubleClickZoom, mapa.boxZoom, mapa.keyboard]) si ? h.enable() : h.disable()
       si ? mapa.scrollWheelZoom.enable() : mapa.scrollWheelZoom.disable()
@@ -278,7 +280,25 @@
     const redibujar = () => { const d = tam(); for (const m of Object.values(marcas)) m.setIcon(icono(m._l, m._sel ? Math.round(d * 1.35) : d, m._sel)) }
     mapa.on("zoomend", redibujar)
 
+    // La tarjeta de una marca no se come la rueda (2026-12-24): al abrirse corre el mapa y puede quedar debajo del
+    // puntero; ahí la rueda bajaba la página y soltaba el plano. Se cierra y el zoom sigue hacia esa marca, mientras
+    // el puntero no se mueva.
+    let ancla = null
+    lienzo.parentElement.addEventListener("wheel", (e) => {
+      if (!e.isTrusted || !mapa.scrollWheelZoom.enabled()) return
+      const tarj = e.target.closest && e.target.closest(".leaflet-popup")
+      if (tarj) {
+        const m = Object.values(marcas).find((x) => x.isPopupOpen())
+        ancla = m ? { x: e.clientX, y: e.clientY, m } : null
+        mapa.closePopup()
+      } else if (!ancla || Math.hypot(e.clientX - ancla.x, e.clientY - ancla.y) > 14) { ancla = null; return }
+      e.preventDefault(); e.stopImmediatePropagation()
+      const r = lienzo.getBoundingClientRect(), q = ancla ? mapa.latLngToContainerPoint(ancla.m.getLatLng()) : { x: e.clientX - r.left, y: e.clientY - r.top }
+      lienzo.dispatchEvent(new WheelEvent("wheel", { deltaY: e.deltaY, deltaMode: e.deltaMode, clientX: r.left + q.x, clientY: r.top + q.y, bubbles: true, cancelable: true }))
+    }, { capture: true, passive: false })
+
     // encuadre inicial
+    const encuadrar = () => {
     const enFoco = foco.map((n) => marcas[n]).filter(Boolean)
     if (enFoco.length) {
       const b = L.latLngBounds(enFoco.map((m) => m.getLatLng()))
@@ -288,6 +308,8 @@
       // las marcas; se puede alejar hasta el plano entero
       mapa.fitBounds(L.latLngBounds(Object.values(marcas).map((m) => m.getLatLng())), { padding: [24, 24], animate: false })
     } else mapa.fitBounds(marcoLim, { animate: false })
+    }
+    encuadrar()
     redibujar()
     fundido(mapa.getZoom())
 
@@ -318,6 +340,9 @@
     }
     el._mapa = mapa
     el._ir = ir
+    el._activo = activo
+    el._encuadrar = encuadrar
+    el._completa = (si) => { if (si !== el.classList.contains("pc-full")) pantalla(si) }
     if (el._pendiente) { ir(el._pendiente); el._pendiente = null }
   }
 
@@ -347,7 +372,7 @@
         const b = e.target.closest("button[data-n]"); if (!b) return
         irA(el, b.dataset.n)
       })
-      el.after(ley)
+      ;(el.closest(".nv") || el).after(ley)
 
       // botón «en el plano» al lado de los enlaces del texto a locales con marca
       const porArt = {}
@@ -367,6 +392,10 @@
     }
   }
 
+  const arma = (el) => Promise.all([cargarLeaflet(), cargarCiudad(el.dataset.ciudad)]).then(([, [plano, locales]]) => armar(el, plano, locales))
+  // para planos/niveles.js: arma un plano suelto, sin leyenda ni botones en el texto
+  window.PLANO_CIUDAD = { montar(el) { el.dataset.listo = el.dataset.enlaces = "1"; estilos(); return arma(el) } }
+
   let obs = null
   function iniciar() {
     const els = [...document.querySelectorAll(".plano-ciudad[data-ciudad]")].filter((e) => !e.dataset.listo && !e.closest(".popover"))
@@ -384,9 +413,7 @@
         obs.unobserve(el)
         if (el.dataset.listo) continue
         el.dataset.listo = "1"
-        Promise.all([cargarLeaflet(), cargarCiudad(el.dataset.ciudad)])
-          .then(([, [plano, locales]]) => armar(el, plano, locales))
-          .catch(() => { el.textContent = "No se pudo cargar el plano."; delete el.dataset.listo })
+        arma(el).catch(() => { el.textContent = "No se pudo cargar el plano."; delete el.dataset.listo })
       }
     }, { rootMargin: "300px" })
     for (const el of els) obs.observe(el)

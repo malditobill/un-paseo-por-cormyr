@@ -12,6 +12,20 @@
    "Las salas viejas": ["homenaje/p1/gran-salon", "el gran salón"],
    "El calabozo": ["carcel/calabozos", "los calabozos"],
    "Los días del sitio": ["homenaje/p3/balcon", "el balcón del oeste"]
+  },
+  "en": {
+   "nombre": "The Citadel",
+   "articulo": "Geography/Castles/Citadel (Arabel)",
+   "antes_de": "Who comes through the gate",
+   "titulo": "Inside the Citadel",
+   "nota": "What the Citadel is and what happened in it are documented, but its floor plan is not. The drawing, the measurements and the layout of the rooms are a reconstruction.",
+   "ciudad": {"articulo": "Geography/Cities/Arabel"},
+   "rutas": {
+    "Who comes through the gate": ["puerta", "the gate"],
+    "The older rooms": ["homenaje/p1/gran-salon", "the great hall"],
+    "The dungeon": ["carcel/calabozos", "the dungeon"],
+    "The days of the siege": ["homenaje/p3/balcon", "the west balcony"]
+   }
   }
  }
 }

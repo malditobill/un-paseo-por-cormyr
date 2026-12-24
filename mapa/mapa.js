@@ -115,7 +115,8 @@
   function cargarLeaflet() {
     if (!leaflet) {
       leaflet = Promise.all([
-        cargar("script", { src: conV(BASE + "leaflet/leaflet.js") }),
+        // una sola copia de Leaflet en la página: el plano de ciudad la comparte (planos/niveles.js)
+        window.L ? null : (window.LEAFLET_CARGA = window.LEAFLET_CARGA || cargar("script", { src: conV(BASE + "leaflet/leaflet.js") })),
         cargar("script", { src: conV(BASE + "iconos.js") }),
         cargar("script", { src: conV(BASE + "trazos.js") }),
         cargar("script", { src: conV(BASE + "viaje.js") }), // grilla de viaje y medidor (fuente/viaje.js)
@@ -188,11 +189,12 @@
     map.setMaxBounds(lim.pad(0))
     // vista inicial (pedido del usuario, 2026-12-05): el corazón del reino, de los Stonelands al Dragonmere y de los
     // Stormhorns a los Thunder Peaks (en píxeles del mapa); se puede alejar hasta ver el mapa entero
-    if (!EDITAR) map.fitBounds(L.latLngBounds(map.unproject([2004, 3319], Z), map.unproject([6096, 583], Z)))
+    // sin animación: al terminar pisaría la vista de quien ubique el mapa mientras tanto (niveles.js, MAPA_FOCO)
+    if (!EDITAR) map.fitBounds(L.latLngBounds(map.unproject([2004, 3319], Z), map.unproject([6096, 583], Z)), { animate: false })
     // si cambia el tamaño del marco (p. ej. «ancho completo»), el zoom mínimo se recalcula; si estaba en la vista
     // completa, se vuelve a encuadrar el mapa entero
     let usado = false // hasta que se toca el mapa, un cambio de tamaño rehace el encuadre inicial
-    for (const ev of ["pointerdown", "wheel", "keydown"]) el.addEventListener(ev, () => (usado = true), { capture: true, passive: true })
+    for (const ev of ["pointerdown", "wheel", "keydown", "mapa-ubicado"]) el.addEventListener(ev, () => (usado = true), { capture: true, passive: true })
     if (!EDITAR) map.on("resize", () => {
       const enVistaCompleta = map.getZoom() - map.getMinZoom() < 0.05
       map.setMinZoom(0)
@@ -282,20 +284,21 @@
       d.hidden = true
       if (elegida && elegida.getElement()) elegida.getElement().classList.remove("mapa-elegido")
       elegida = null
+      delete el.dataset.elegido
     }
-    // ciudades con plano en su artículo (sección «Plano de la ciudad»; ver web/planos.tsv): al sumar una ciudad allá,
-    // sumarla también acá
-    const CON_PLANO = new Set(["Arabel"])
+    // las ciudades con plano salen de web/planos.tsv (planos/niveles.js, solo en castellano: en inglés no hay planos)
+    const conPlano = (n) => !!(window.NIVELES && window.NIVELES.ciudadDe(n))
     function mostrarFicha(f, marca) {
       const d = fichaCtl.getContainer()
       if (elegida && elegida.getElement()) elegida.getElement().classList.remove("mapa-elegido")
       elegida = marca
+      marca ? (el.dataset.elegido = f.n) : delete el.dataset.elegido
       if (marca && marca.getElement()) marca.getElement().classList.add("mapa-elegido")
       d.innerHTML = `<button type="button" class="mapa-ficha-cerrar" aria-label="${tx("Cerrar")}">×</button>` +
         `<b>${esc(f.n)}</b>${f.tipo ? `<small>${esc(f.tipo)}</small>` : ""}` +
         (f.r ? `<p>${esc(f.r)}</p>` : "") +
         (f.u ? `<a href="${RAIZ}${encodeURI(f.u)}" class="internal">${tx("Leer el artículo →")}</a>` : "") +
-        (f.u && CON_PLANO.has(f.n) ? `<br><a href="${RAIZ}${encodeURI(f.u)}#${EN ? "city-map" : "plano-de-la-ciudad"}" class="internal">${tx("Ver plano de la ciudad →")}</a>` : "")
+        (f.u && conPlano(f.n) ? `<br><a href="${RAIZ}${encodeURI(f.u)}#plano-de-la-ciudad" class="internal" data-nivel="${esc(f.n)}">${tx("Ver plano de la ciudad →")}</a>` : "")
       d.querySelector(".mapa-ficha-cerrar").addEventListener("click", cerrarFicha)
       // clima de hoy en el lugar (lo arma viaje.js con el módulo de clima de la wiki)
       if (f.x != null && window.MAPA_VIAJE && window.MAPA_VIAJE.climaFicha) {
@@ -523,6 +526,13 @@
       const [trazos, estilos] = await Promise.all([opc("trazos.json"), opc("estilos.json")])
       const ctx = armar(el, datos, trazos, estilos)
       if (!ctx.EDITAR) window.MAPA_VIAJE.iniciar(ctx, EN)
+      el._ctx = ctx
+      el.dispatchEvent(new Event("mapa-listo"))
+      // continuidad con los planos de ciudad (planos/niveles.js); si no están, el mapa queda solo
+      if (!ctx.EDITAR && !EN) {
+        if (window.NIVELES) window.NIVELES.iniciar()
+        else cargar("script", { src: conV(RAIZ + "planos/niveles.js") }).catch(() => {})
+      }
       if (ctx.EDITAR) {
         await cargar("script", { src: BASE + "editor.js?t=" + Date.now() })
         window.MAPA_EDITOR.iniciar(ctx)
@@ -533,6 +543,7 @@
     }
   }
   document.addEventListener("nav", iniciar)
+  window.MAPA_INICIAR = iniciar
   // seguro: si algo saca del <head> los estilos del mapa mientras hay un mapa en pantalla, se reponen
   new MutationObserver(() => {
     if (leaflet && document.querySelector(".mapa-lienzo")) reponerEstilos()

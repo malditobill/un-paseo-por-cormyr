@@ -781,6 +781,8 @@ body{font-weight:var(--peso)}
 :root[data-vt=libro]::view-transition-old(folio){animation:vl-sale .32s ease both}
 :root[data-vt=libro]::view-transition-new(folio){animation:vl-entra .32s ease both}
 :root:root:root:root[data-ruta=articulo] .vista{position:relative;isolation:isolate;background:none;box-shadow:none;border-radius:5px}
+/* un plano a pantalla completa pasa por encima de la cabecera y las señales */
+:root:root:root:root[data-ruta=articulo] .vista:has(.pc-full,.pf-full,.pantalla-completa){z-index:100}
 [data-ruta=articulo] .vista>.envoltura{max-width:none;box-sizing:border-box;min-height:var(--lib-alto);display:flex;flex-direction:column}
 /* tapa y papel, los del libro */
 [data-ruta=articulo] .vista::before{content:"";position:absolute;inset:-9px -11px;z-index:-2;border-radius:12px;border:2px solid #b08d3c;background:linear-gradient(90deg,var(--tapa2),var(--tapa3) 50%,var(--tapa2));filter:drop-shadow(0 26px 40px rgb(20 10 30/.45))}
