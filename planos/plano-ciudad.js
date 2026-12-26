@@ -88,7 +88,7 @@
   function icono(l, d, sel) {
     const [, f, b, t] = CATS[l.cat] || CATS.otro
     const fs = Math.max(8, Math.round(d * (l.n.length > 2 ? 0.38 : 0.48)))
-    return L.divIcon({ className: "", iconSize: [d, d], iconAnchor: [d / 2, d / 2], popupAnchor: [0, -d / 2],
+    return L.divIcon({ className: "pc-ic" + (l.principal ? " pc-pri" : ""), iconSize: [d, d], iconAnchor: [d / 2, d / 2], popupAnchor: [0, -d / 2],
       html: `<div class="pc-marca${sel ? " sel" : ""}" style="width:${d}px;height:${d}px;background:${f};border-color:${b};color:${t};font-size:${fs}px">${esc(l.n)}</div>` })
   }
 
@@ -178,12 +178,14 @@
       const lejos = mapa.getZoom() - mapa.getMinZoom() < 0.05
       mapa.setMinZoom(-5); mapa.setMinZoom(zMin())
       if (lejos) mapa.fitBounds(marcoLim, { animate: false })
+      redibujar(); fundido(mapa.getZoom())
     })
     // fundido ilustración → plano: t = 0 en el zoom más alejado, 1 a partir de un nivel y cuarto más cerca
     const fundido = (z) => {
       const t = F ? Math.min(1, Math.max(0, (z - mapa.getMinZoom() - 0.25) / 1)) : 1
       lienzo.style.setProperty("--pc-t", t)
-      // los dos niveles más alejados van sin números (pedido del usuario, 2026-12-09), con ilustración o sin ella
+      // en los dos niveles más alejados se ven solo los lugares principales (campo «principal» de locales.json) y, en el
+      // plano chico, la marca del artículo (pedidos del usuario, 2026-12-09 y 2026-12-26)
       lienzo.classList.toggle("pc-lejos", t < 0.5 || z - mapa.getMinZoom() < 2)
     }
     mapa.on("zoomanim", (e) => fundido(e.zoom))
@@ -271,7 +273,7 @@
     for (const l of locales) {
       if (l.x == null || l.y == null) continue
       const sel = foco.includes(l.n)
-      const m = L.marker([-l.y, l.x], { icon: icono(l, 20, sel), keyboard: false, zIndexOffset: sel ? 1000 : 0 })
+      const m = L.marker([-l.y, l.x], { icon: icono(l, 20, sel), keyboard: false, zIndexOffset: sel ? 1000 : l.principal ? 500 : 0 })
       m.bindPopup(() => {
         const [et] = CATS[l.cat] || CATS.otro
         const enlace = l.art && l.art !== aqui
@@ -289,7 +291,30 @@
       m.addTo(mapa)
       marcas[l.n] = m
     }
-    const redibujar = () => { const d = tam(); for (const m of Object.values(marcas)) m.setIcon(icono(m._l, m._sel ? Math.round(d * 1.35) : d, m._sel)) }
+    // «principal» es [dx, dy], en px del plano: del lugar al borde del edificio, hacia donde se corre el número de lejos para no
+    // taparlo ([0, 0] = no se corre). Al acercarse vuelve a su sitio. De lejos no bajan de 24 px.
+    const corrido = (m, d) => {
+      const [dx, dy] = m._l.principal, n = Math.hypot(dx, dy), z = mapa.getZoom()
+      if (!n) return [0, 0]
+      const k = Math.min(1, Math.max(0, 1 - (z - mapa.getMinZoom()) / 2)), c = (2 ** z * n + d / 2 + 2) * k / n
+      return [Math.round(dx * c), Math.round(dy * c)]
+    }
+    const redibujar = () => {
+      const t = tam()
+      for (const m of Object.values(marcas)) {
+        const p = m._l.principal, d = m._sel ? Math.max(24, Math.round(t * 1.35)) : p ? Math.max(24, t) : t
+        const ic = icono(m._l, d, m._sel)
+        if (!p) { m.setIcon(ic); continue }
+        const [x, y] = corrido(m, d), a = m._corr
+        ic.options.popupAnchor = [x, y - d / 2]; ic.options.tooltipAnchor = [x, y]
+        m.setIcon(ic)
+        const e = m._icon && m._icon.firstElementChild
+        if (!e) continue
+        e.style.transform = `translate(${x}px,${y}px)`
+        if (a && (a[0] !== x || a[1] !== y)) e.animate([{ transform: `translate(${a[0]}px,${a[1]}px)` }, { transform: `translate(${x}px,${y}px)` }], { duration: 200, easing: "ease-out" })
+        m._corr = [x, y]
+      }
+    }
     mapa.on("zoomend", redibujar)
 
     // La tarjeta de una marca no se come la rueda (2026-12-24): al abrirse corre el mapa y puede quedar debajo del
@@ -319,8 +344,11 @@
       mapa.fitBounds(b, { padding: [50, 50], maxZoom: 0, animate: false })
     } else if (!F && Object.keys(marcas).length) {
       // sin ilustración de fondo (plano del Atlas, con campo alrededor): arranca encuadrando la ciudad, es decir
-      // las marcas; se puede alejar hasta el plano entero
-      mapa.fitBounds(L.latLngBounds(Object.values(marcas).map((m) => m.getLatLng())), { padding: [24, 24], animate: false })
+      // las marcas; se puede alejar hasta el plano entero. Cuenta también adónde se corren los números principales, con
+      // lugar para su círculo: si no, el de la Ciudadela quedaba cortado contra el borde (2026-12-26)
+      const b = L.latLngBounds(Object.values(marcas).map((m) => m.getLatLng()))
+      for (const m of Object.values(marcas)) if (m._l.principal) b.extend([-(m._l.y + m._l.principal[1]), m._l.x + m._l.principal[0]])
+      mapa.fitBounds(b, { padding: [38, 38], animate: false })
     } else mapa.fitBounds(marcoLim, { animate: false })
     }
     encuadrar()

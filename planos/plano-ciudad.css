@@ -37,11 +37,13 @@
 .plano-ciudad .pc-lienzo .leaflet-tile-pane { opacity: calc(var(--pc-t, 1) * var(--dibujo-op, 1)); transition: opacity .3s; }
 .plano-ciudad .pc-lienzo.pc-con-fondo .leaflet-tile-pane { mix-blend-mode: multiply; }
 .plano-ciudad .pc-lienzo .leaflet-pcVista-pane { opacity: calc((1 - var(--pc-t, 1)) * var(--dibujo-op, 1)); transition: opacity .3s; }
-/* de lejos (la ilustración entera, o los dos niveles más alejados) las marcas no se ven */
-.plano-ciudad .pc-lienzo .leaflet-marker-pane, .plano-ciudad .pc-lienzo .leaflet-tooltip-pane { transition: opacity .3s; }
-.plano-ciudad .pc-lienzo.pc-lejos .leaflet-marker-pane,
-.plano-ciudad .pc-lienzo.pc-lejos .leaflet-tooltip-pane { opacity: 0; pointer-events: none; }
-.plano-ciudad .pc-lienzo.pc-lejos .leaflet-marker-pane * { pointer-events: none !important; }
+/* de lejos quedan solo los lugares principales y, en el plano chico, la marca del artículo */
+.plano-ciudad .pc-ic { transition: opacity .3s; }
+.plano-ciudad .pc-lejos .pc-ic:not(.pc-pri):not(:has(.sel)) { opacity: 0; pointer-events: none !important; }
+.plano-ciudad .pc-lejos .pc-ic:not(.pc-pri):not(:has(.sel)) * { pointer-events: none !important; }
+/* el dedo necesita más que los 24 px del número */
+.plano-ciudad .pc-pri .pc-marca { position: relative; }
+.plano-ciudad .pc-pri .pc-marca::after { content: ""; position: absolute; inset: -6px; border-radius: 50%; }
 .plano-ciudad .leaflet-tooltip.pc-tip {
   background: #fcfaf6; color: #262040; border: 1px solid #b08d3c; border-radius: 3px; box-shadow: 0 1px 3px rgba(38, 32, 64, .3);
   font-size: .85rem; font-weight: 600; padding: 2px 7px;
@@ -66,6 +68,8 @@
 .plano-ciudad.pc-activo .pc-velo { display: none; }
 /* en pantallas angostas el aviso va por encima de la escala, que si no lo tapa */
 @media (max-width: 600px) { .plano-ciudad .pc-velo { padding-bottom: 2.9rem; } }
+/* en el plano grande del celular, contra la esquina: en el medio tapaba el número de la puerta sur */
+@media (max-width: 600px) { .plano-ciudad.pc-grande .pc-velo { justify-content: flex-end; padding: 0 0.4rem 0.3rem 0; font-size: 0.8rem; } }
 
 .plano-ciudad .pc-pantalla {
   position: absolute; top: 8px; right: 8px; z-index: 1000; width: 32px; height: 32px; padding: 0;
@@ -181,9 +185,3 @@ html.pc-sin-scroll, html.pc-sin-scroll body { overflow: hidden !important; }
 
 /* sin líneas entre teselas: 1 px de solape y mezcla normal (igual que el mapa del reino, 2026-12-23) */
 .plano-ciudad .pc-lienzo img.leaflet-tile { width: 257px !important; height: 257px !important; mix-blend-mode: normal !important; }
-
-/* plano chico de un artículo con varias marcas: de lejos se esconden las demás, nunca las del artículo (2026-12-23) */
-.plano-ciudad.pc-chico .pc-lienzo.pc-lejos .leaflet-marker-pane { opacity: 1; }
-.plano-ciudad.pc-chico .pc-lienzo.pc-lejos .leaflet-marker-icon:not(:has(.sel)) { visibility: hidden; }
-.plano-ciudad.pc-chico .pc-lienzo.pc-lejos .leaflet-marker-icon:has(.sel),
-.plano-ciudad.pc-chico .pc-lienzo.pc-lejos .leaflet-marker-icon:has(.sel) * { pointer-events: auto !important; }
