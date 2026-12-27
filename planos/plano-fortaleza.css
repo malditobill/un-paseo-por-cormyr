@@ -11,6 +11,7 @@
 .pf-velo span{font:600 17px "EB Garamond",Georgia,serif;color:#fff;background:linear-gradient(180deg,#673a9c,#4b2676);border-radius:999px;padding:11px 24px;box-shadow:0 4px 14px rgb(40 20 70/.35)}
 .pf-velo:focus-visible{outline:3px solid var(--oro2,#ab925f);outline-offset:-4px}
 .pf-activo .pf-velo{display:none}
+.pf-refs .pf-velo span{visibility:hidden}
 .pf-nota{font-size:.86em;color:var(--mute,#5a5660);margin:10px 0 0}
 .plano-fortaleza.pf-full{position:fixed;inset:0;z-index:10000;margin:0;padding:8px;display:flex;flex-direction:column;background:var(--bg,#f6f5f2)}
 .pf-full .pf-marco{flex:1;height:auto;min-height:0}.pf-full .pf-nota,.pf-full .pf-ciudad{display:none}.pf-full .pf-barra{justify-content:flex-end;margin-bottom:8px}

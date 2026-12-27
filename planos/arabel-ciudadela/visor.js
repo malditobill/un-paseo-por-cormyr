@@ -172,12 +172,12 @@ let leyendaVer = false;
 function leyenda() {
   const c = $('.leyenda'), t = actual?.t, hay = t === 'f' || t === 'e'; $('#refs').hidden = !hay; $('#refs').setAttribute('aria-expanded', hay && leyendaVer); c.hidden = !(hay && leyendaVer); if (c.hidden) return;
   const alto = t === 'f' && L.piso === 'techos', mm = new Set(alto ? [] : nivelDe(L).salas.flatMap(s => Object.keys(s.muebles || {})));
-  const obra = alto ? ['tejado', 'torre', 'numero'] : ['muro', 'puerta', L.fort === 'palacio' ? 'ventana' : 'aspillera', 'reja', 'escalera', 'caracol'];
+  const obra = alto ? ['tejado', 'torre', 'numero'] : ['muro', 'puerta', L.fort === 'ciudadela' ? 'aspillera' : 'ventana', 'reja', 'escalera', 'caracol'];
   const ul = xs => `<ul>${xs.map(([k, n]) => `<li><svg viewBox="0 0 40 30" width="40" height="30" fill="none" stroke="#262040" stroke-linejoin="round" aria-hidden="true">${SIMBOLOS[k]}</svg>${esc(n[0].toUpperCase() + n.slice(1))}</li>`).join('')}</ul>`;
   const muebles = Object.keys(SIMBOLOS).filter(k => mm.has(k)).map(k => [k, MUEBLES[k][0]]);
   c.querySelector('div').innerHTML = ul(obra.map(k => [k, OBRA[k]])) + (muebles.length ? `<h3>${_('En este piso', 'On this floor')}</h3>` + ul(muebles) : '');
 }
-const verLeyenda = si => { leyendaVer = si; leyenda(); $(si ? '.leyenda button' : '#refs').focus({preventScroll: true}); };
+const verLeyenda = si => { leyendaVer = si; leyenda(); if (MARCO) avisa(si ? 'refs' : 'sin-refs'); $(si ? '.leyenda button' : '#refs').focus({preventScroll: true}); };
 const lista = xs => xs.length > 1 ? xs.slice(0, -1).join(', ') + _(' y ', ' and ') + xs.at(-1) : xs[0] || '';
 const fila = (href, t, sub, der, n) => `<li><a href="${href}">${n ? `<span class="num">${n}</span>` : ''}<b>${esc(t)}</b><span class="der">${der || ''}</span>${sub ? `<small>${esc(sub)}</small>` : ''}</a></li>`;
 const orden = L => L.e.planos.niveles.flatMap(n => n.salas.filter(s => L.e.salas[s.id + '@' + n.id] || L.e.salas[s.id]).map(s => [n.id, s.id]));

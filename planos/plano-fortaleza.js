@@ -55,6 +55,7 @@
       // alejarse más allá del edificio sube a la ciudad (planos/niveles.js); Escape solo sale de pantalla completa
       f.addEventListener("salir", (e) => el._subir ? el._subir(e.detail) : completa(false))
       f.addEventListener("escape", () => completa(false))
+      f.addEventListener("refs", () => el.classList.add("pf-refs")); f.addEventListener("sin-refs", () => el.classList.remove("pf-refs"))
     }
     const activa = (si) => { el.classList.toggle("pf-activo", si); if (si) { abre(); f.focus() } }
     const completa = (si) => { pantalla(el, si); boton.textContent = si ? _("Salir de pantalla completa", "Exit full screen") : _("Pantalla completa", "Full screen"); boton.setAttribute("aria-pressed", si); activa(si || el.matches(":hover")) }

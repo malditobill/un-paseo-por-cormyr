@@ -136,5 +136,71 @@
    "salas_antes_de": "Rumors"
   },
   "salas_antes_de": "Rumores"
+ },
+ "arabel-templo": {
+  "nombre": "The Lady's House",
+  "articulo": "Geografía/Establecimientos/Arabel/Templos/The Lady's House",
+  "antes_de": "La visita de la Dama",
+  "titulo": "The Lady's House por dentro",
+  "nota": "Están documentados los hechos, las torres de 1368 y cuánta gente tiene el templo, pero no su planta. Ardió en 1371 y no consta que a fines de 1374 ya estuviera en pie: aquí se lo muestra reconstruido. El dibujo, las medidas y el reparto de las salas son una reconstrucción.",
+  "inicio": "#/arabel/templo",
+  "ciudad": {
+   "plano": "arabel",
+   "nombre": "Arabel",
+   "articulo": "Geografía/Ciudades/Arabel",
+   "marca": [
+    3773,
+    1742
+   ],
+   "metros": 88
+  },
+  "rutas": {
+   "La visita de la Dama": [
+    "edificio/pb/plaza-y-escalinata",
+    "la escalinata"
+   ],
+   "Las agujas y el manantial": [
+    "edificio/sub/cisterna-del-manantial",
+    "la cisterna del manantial"
+   ],
+   "El segundo fuego": [
+    "edificio/sub/cripta",
+    "la cripta"
+   ],
+   "Los bancos y las tarifas": [
+    "edificio/pb/nave",
+    "la nave"
+   ]
+  },
+  "en": {
+   "nombre": "The Lady's House",
+   "articulo": "Geography/Establishments/Arabel/Temples/The Lady's House",
+   "antes_de": "The Lady’s visit",
+   "titulo": "Inside the Lady’s House",
+   "nota": "The events, the towers of 1368 and the size of the temple's household are documented, but its floor plan is not. It burned in 1371, and nothing records that it was standing again by late 1374: here it is shown rebuilt. The drawing, the measurements and the layout of the rooms are a reconstruction.",
+   "ciudad": {
+    "articulo": "Geography/Cities/Arabel"
+   },
+   "rutas": {
+    "The Lady’s visit": [
+     "edificio/pb/plaza-y-escalinata",
+     "the steps"
+    ],
+    "The spires and the spring": [
+     "edificio/sub/cisterna-del-manantial",
+     "the spring cistern"
+    ],
+    "The second fire": [
+     "edificio/sub/cripta",
+     "the crypt"
+    ],
+    "The pews and the fees": [
+     "edificio/pb/nave",
+     "the nave"
+    ]
+   },
+   "salas_antes_de": "Rumors"
+  },
+  "salas_antes_de": "Rumores"
  }
 }
