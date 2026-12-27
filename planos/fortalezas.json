@@ -252,5 +252,63 @@
    },
    "salas_antes_de": "Rumors"
   }
+ },
+ "arabel-pride": {
+  "nombre": "The Pride of Arabel",
+  "articulo": "Geografía/Establecimientos/Arabel/Posadas y tabernas/The Pride of Arabel",
+  "antes_de": "La sala común en 1358 DR",
+  "titulo": "The Pride of Arabel por dentro",
+  "nota": "Están documentadas la sala común, los espejos, la Falling Stair, las camas con dosel y la bodega con su mimic, pero no la planta del edificio. Los detalles de la sala común son de 1358 DR. El dibujo, las medidas y el reparto de las salas son una reconstrucción.",
+  "inicio": "#/arabel/pride",
+  "ciudad": {
+   "plano": "arabel",
+   "nombre": "Arabel",
+   "articulo": "Geografía/Ciudades/Arabel",
+   "marca": [
+    3307,
+    2256
+   ],
+   "metros": 84
+  },
+  "rutas": {
+   "La sala común en 1358 DR": [
+    "edificio/pb/sala-comun",
+    "la sala común"
+   ],
+   "Negocios a la mesa": [
+    "edificio/sub/bodega",
+    "la bodega"
+   ],
+   "Los cuartos y la cuenta": [
+    "edificio/pb/falling-stair",
+    "la Falling Stair"
+   ]
+  },
+  "salas_antes_de": "Precios y servicios",
+  "en": {
+   "nombre": "The Pride of Arabel",
+   "articulo": "Geography/Establishments/Arabel/Inns and Taverns/The Pride of Arabel",
+   "antes_de": "The common room in 1358 DR",
+   "titulo": "Inside The Pride of Arabel",
+   "nota": "The common room, the mirrors, the Falling Stair, the canopy beds and the cellar with its mimic are documented, but the floor plan of the building is not. The details of the common room date from 1358 DR. The drawing, the measurements and the layout of the rooms are a reconstruction.",
+   "ciudad": {
+    "articulo": "Geography/Cities/Arabel"
+   },
+   "rutas": {
+    "The common room in 1358 DR": [
+     "edificio/pb/sala-comun",
+     "the common room"
+    ],
+    "Business over a meal": [
+     "edificio/sub/bodega",
+     "the wine cellar"
+    ],
+    "The rooms and the reckoning": [
+     "edificio/pb/falling-stair",
+     "the Falling Stair"
+    ]
+   },
+   "salas_antes_de": "Prices and services"
+  }
  }
 }
