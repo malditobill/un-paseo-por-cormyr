@@ -600,5 +600,163 @@
    },
    "salas_antes_de": "Rumors"
   }
+ },
+ "arabel-calantar": {
+  "nombre": "Calantar's Gate",
+  "articulo": "Geografía/Castillos/Calantar's Gate",
+  "antes_de": "El camino que llega",
+  "titulo": "Calantar's Gate por dentro",
+  "nota": "Están documentadas la puerta, sus dos torres y la forma en que se vigilan las entradas de la ciudad, pero no la planta. Por dentro se dibujó igual que Eastgate. El rastrillo, las aspilleras hacia el paso y el cobro del impuesto están tomados de otra puerta de Arabel, en 1372 DR. El dibujo, las medidas, las salas, el patio y el corral son una reconstrucción.",
+  "inicio": "#/arabel/calantar",
+  "ciudad": {
+   "plano": "arabel",
+   "nombre": "Arabel",
+   "articulo": "Geografía/Ciudades/Arabel",
+   "marca": [
+    3101,
+    3277
+   ],
+   "metros": 84
+  },
+  "rutas": {
+   "El camino que llega": [
+    "edificio/pb/corral-de-recuento",
+    "el corral de recuento"
+   ],
+   "Las preguntas": [
+    "edificio/pb/el-paso",
+    "el paso"
+   ],
+   "Antes del cierre": [
+    "edificio/p3/vigia-oeste",
+    "un puesto de vigía"
+   ]
+  },
+  "salas_antes_de": "Rumores",
+  "en": {
+   "nombre": "Calantar's Gate",
+   "articulo": "Geography/Castles/Calantar's Gate",
+   "antes_de": "The road that arrives",
+   "titulo": "Inside Calantar's Gate",
+   "nota": "The gate, its two towers and the way the city's entrances are guarded are documented, but the floor plan is not. The interior was drawn like Eastgate's. The portcullis, the arrow loops facing the passage and the collection of the gate tax are borrowed from another gate of Arabel, in 1372 DR. The drawing, the measurements, the rooms, the yard and the pen are a reconstruction.",
+   "ciudad": {
+    "articulo": "Geography/Cities/Arabel"
+   },
+   "rutas": {
+    "The road that arrives": [
+     "edificio/pb/corral-de-recuento",
+     "the counting pen"
+    ],
+    "The questions": [
+     "edificio/pb/el-paso",
+     "the passage"
+    ],
+    "Before it closes": [
+     "edificio/p3/vigia-oeste",
+     "a lookout post"
+    ]
+   },
+   "salas_antes_de": "Rumors"
+  }
+ },
+ "arabel-lion": {
+  "nombre": "The Lavender Lion",
+  "articulo": "Geografía/Establecimientos/Arabel/Posadas y tabernas/The Lavender Lion",
+  "antes_de": "La telaraña de los sótanos",
+  "titulo": "The Lavender Lion por dentro",
+  "nota": "Están documentados el Downstairs, la Velvet Floor con sus cortinas, la Spiderweb Room, los relojes de agua, el mostrador y los timbres, pero no la planta del edificio. El dibujo, las medidas y el reparto de las salas son una reconstrucción.",
+  "inicio": "#/arabel/lion",
+  "ciudad": {
+   "plano": "arabel",
+   "nombre": "Arabel",
+   "articulo": "Geografía/Ciudades/Arabel",
+   "marca": [
+    2084,
+    3246
+   ],
+   "metros": 56
+  },
+  "rutas": {
+   "La telaraña de los sótanos": [
+    "edificio/sub/spiderweb-room",
+    "la Spiderweb Room"
+   ],
+   "Tras las cortinas de la Velvet Floor": [
+    "edificio/p1/corredor-de-las-cortinas",
+    "el corredor de las cortinas"
+   ]
+  },
+  "salas_antes_de": "Precios",
+  "en": {
+   "nombre": "The Lavender Lion",
+   "articulo": "Geography/Establishments/Arabel/Inns and Taverns/The Lavender Lion",
+   "antes_de": "The web in the cellars",
+   "titulo": "Inside The Lavender Lion",
+   "nota": "The Downstairs, the Velvet Floor with its curtains, the Spiderweb Room, the water clocks, the desk and the bells are documented, but the floor plan of the building is not. The drawing, the measurements and the layout of the rooms are a reconstruction.",
+   "ciudad": {
+    "articulo": "Geography/Cities/Arabel"
+   },
+   "rutas": {
+    "The web in the cellars": [
+     "edificio/sub/spiderweb-room",
+     "the Spiderweb Room"
+    ],
+    "Behind the curtains of the Velvet Floor": [
+     "edificio/p1/corredor-de-las-cortinas",
+     "the curtained corridor"
+    ]
+   },
+   "salas_antes_de": "Prices"
+  }
+ },
+ "arabel-highhorn": {
+  "nombre": "High Horn Gate",
+  "articulo": "Geografía/Castillos/High Horn Gate",
+  "antes_de": "El puente levadizo",
+  "titulo": "High Horn Gate por dentro",
+  "nota": "Están documentadas la puerta, sus dos torres y la forma en que se vigilan las entradas de la ciudad, pero no la planta. El puente levadizo, el rastrillo, las aspilleras hacia el paso y el cobro del impuesto aparecen en 1372 DR, en la puerta de Arabel que sale al High Road. El relato no dice su nombre; se deduce que es esta porque el camino sigue hacia el oeste. El dibujo, las medidas, las salas, el foso seco y el patio son una reconstrucción.",
+  "inicio": "#/arabel/highhorn",
+  "ciudad": {
+   "plano": "arabel",
+   "nombre": "Arabel",
+   "articulo": "Geografía/Ciudades/Arabel",
+   "marca": [
+    1605,
+    2550
+   ],
+   "metros": 84
+  },
+  "rutas": {
+   "El puente levadizo": [
+    "edificio/pb/puente-levadizo",
+    "el puente levadizo"
+   ],
+   "Las preguntas": [
+    "edificio/pb/el-paso",
+    "el paso"
+   ]
+  },
+  "salas_antes_de": "Rumores",
+  "en": {
+   "nombre": "High Horn Gate",
+   "articulo": "Geography/Castles/High Horn Gate",
+   "antes_de": "The drawbridge",
+   "titulo": "Inside High Horn Gate",
+   "nota": "The gate, its two towers and the way the city's entrances are guarded are documented, but the floor plan is not. The drawbridge, the portcullis, the arrow loops facing the passage and the collection of the gate tax appear in 1372 DR, at the gate of Arabel that opens onto the High Road. The account does not name it; it is taken to be this one because the road runs on to the west. The drawing, the measurements, the rooms, the dry ditch and the yard are a reconstruction.",
+   "ciudad": {
+    "articulo": "Geography/Cities/Arabel"
+   },
+   "rutas": {
+    "The drawbridge": [
+     "edificio/pb/puente-levadizo",
+     "the drawbridge"
+    ],
+    "The questions": [
+     "edificio/pb/el-paso",
+     "the passage"
+    ]
+   },
+   "salas_antes_de": "Rumors"
+  }
  }
 }
