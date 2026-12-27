@@ -837,7 +837,9 @@
 "n": "Ongul's Water",
 "t": "aldea",
 "x": 4357,
-"y": 2241
+"y": 2241,
+"u": "en/geography/other-places/ongul's-water",
+"r": "Ongul's Water fits entirely inside a tiny wooded valley just northwest of Hermit's Wood. At its center is a small, round, still lake. A spring fills it, and a trickle of water runs out to the west and into the Starwater, beside a wooded islet called Hunter's…"
 },
 {
 "n": "Kallamarn",
@@ -1051,7 +1053,9 @@
 "n": "Tomb of Chonis",
 "t": "sitio",
 "x": 5031,
-"y": 2323
+"y": 2323,
+"u": "en/geography/other-places/tomb-of-chonis",
+"r": "Between the Wyvernflow and the Vast Swamp the plain rolls on without roads or landmarks. In the middle of it rises a long, low barrow, the Tomb of Chonis. Few people in Wheloon have heard of it, and none can explain properly how to get there."
 },
 {
 "n": "Cliffs of Karthaut",
