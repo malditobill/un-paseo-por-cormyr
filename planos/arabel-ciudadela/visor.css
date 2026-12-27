@@ -71,7 +71,16 @@ button{font:inherit;color:inherit;cursor:pointer}
 .corte a:hover{color:var(--vio)}
 .corte a[aria-current]{background:linear-gradient(180deg,var(--b1),var(--b2));color:#fff}.corte a[aria-current] small{color:#eadcf8}
 .corte a.tema::after{content:"";position:absolute;right:-5px;top:50%;width:11px;height:11px;margin-top:-6px;border-radius:50%;background:#d9b56c;border:1.5px solid #4b2676}
-.lado{position:absolute;right:16px;bottom:16px;display:flex;flex-direction:column;gap:8px}
+.lado{position:absolute;right:16px;bottom:16px;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+/* leyenda: el fondo de los símbolos es siempre claro, como el papel de los planos */
+.leyenda{position:absolute;right:16px;bottom:16px;z-index:4;width:min(400px,calc(100% - 32px));max-height:calc(100% - 32px);display:flex;flex-direction:column;background:var(--h1);border:1px solid var(--oro2);border-radius:10px;box-shadow:0 4px 18px var(--osc);cursor:auto;touch-action:pan-y}
+.leyenda header{display:flex;align-items:center;justify-content:space-between;padding:4px 4px 4px 16px;border-bottom:1px solid var(--line)}
+.leyenda h2{font:700 19px/1.2 Cinzel,Georgia,serif;color:var(--titulo)}.leyenda h3{font:700 17px "Cormorant SC",Georgia,serif;color:var(--oro);margin:12px 0 4px}
+.leyenda button{width:44px;height:44px;border:0;background:none;font-size:18px}
+.leyenda>div{overflow-y:auto;overscroll-behavior:contain;padding:10px 16px 16px}
+.leyenda ul{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:6px 12px}
+.leyenda li{display:flex;align-items:center;gap:10px;font-size:16.5px;line-height:1.2}
+.leyenda svg{flex:none;width:48px;height:36px;padding:3px;border-radius:6px;background:#fdf9ef;border:1px solid var(--line)}
 .abajo{position:absolute;left:16px;bottom:16px;display:flex;gap:14px;align-items:flex-end;pointer-events:none}
 .regla{color:#232126;background:rgb(254 253 251/.9);border-radius:8px;padding:5px 12px 8px;font:500 15px "EB Garamond",Georgia,serif}
 .regla i{display:block;height:6px;border:1.5px solid #232126;border-top:0;margin-top:1px}

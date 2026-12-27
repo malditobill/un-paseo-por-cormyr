@@ -67,6 +67,11 @@
     const lleva = (hash, ya) => { abre(hash); el.scrollIntoView({ behavior: ya || matchMedia("(prefers-reduced-motion:reduce)").matches ? "instant" : "smooth", block: "center" }) }
     new IntersectionObserver((x, o) => { if (x.some((y) => y.isIntersecting)) { o.disconnect(); abre(enlace) } }, { rootMargin: "400px" }).observe(el)
     if (enlace) { abre(enlace); const va = () => setTimeout(() => lleva("", true), 60); document.readyState === "complete" ? va() : addEventListener("load", va, { once: true }) }
+    // la lista de salas del artículo: cada una lleva a su lugar, y al imprimir se despliegan todas
+    for (const a of (el.closest("article") || document).querySelectorAll("a[data-sala]")) a.addEventListener("click", (e) => { e.preventDefault(); lleva(F.inicio + "/" + a.dataset.sala) })
+    let cerradas = []
+    addEventListener("beforeprint", () => { cerradas = [...document.querySelectorAll(".salas-lista details:not([open])")]; cerradas.forEach((d) => (d.open = true)) })
+    addEventListener("afterprint", () => { cerradas.forEach((d) => (d.open = false)); cerradas = [] })
     // un botón debajo de cada título que tiene su lugar en el plano
     for (const h of (el.closest("article") || document).querySelectorAll("h2")) {
       const r = F.rutas[h.textContent.replace(/#$/, "").trim()]; if (!r) continue
