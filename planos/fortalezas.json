@@ -758,5 +758,143 @@
    },
    "salas_antes_de": "Rumors"
   }
+ },
+ "arabel-ravens": {
+  "nombre": "Cuartel de los Red Ravens",
+  "articulo": "Organizaciones/Mercenarias/Red Raven Mercenary Company",
+  "antes_de": "El contrato de las Stonelands",
+  "titulo": "El cuartel por dentro",
+  "nota": "Están documentados el predio cercado, sus tres edificios, el tamaño de la compañía y quién la dirige, pero no la planta ni el uso de cada edificio. Los dos cuarteles, la caballeriza y los edificios menores se agregaron en esta reconstrucción, igual que las medidas y las salas. Arabel cayó en 1371 DR, y ninguna fuente dice qué pasó con este lugar: aquí se lo muestra en pie.",
+  "inicio": "#/arabel/ravens",
+  "ciudad": {
+   "plano": "arabel",
+   "nombre": "Arabel",
+   "articulo": "Geografía/Ciudades/Arabel",
+   "marca": [
+    2885,
+    3474
+   ],
+   "metros": 110
+  },
+  "rutas": {
+   "El contrato de las Stonelands": [
+    "edificio/p1/sala-de-mapas",
+    "la sala de mapas"
+   ],
+   "Rayanna Rose": [
+    "edificio/p1/aposento-de-rayanna-rose",
+    "su aposento"
+   ]
+  },
+  "salas_antes_de": "Rumores",
+  "en": {
+   "nombre": "Red Ravens Headquarters",
+   "articulo": "Organizations/Mercenary Companies/Red Raven Mercenary Company",
+   "antes_de": "The Stonelands Contract",
+   "titulo": "Inside the headquarters",
+   "nota": "The fenced plot, its three buildings, the size of the company and its leader are documented, but the floor plan and the use of each building are not. The two barracks, the stable and the minor buildings were added in this reconstruction, as were the measurements and the rooms. Arabel fell in 1371 DR, and no source says what became of this place; here it is shown standing.",
+   "ciudad": {
+    "articulo": "Geography/Cities/Arabel"
+   },
+   "rutas": {
+    "The Stonelands Contract": [
+     "edificio/p1/sala-de-mapas",
+     "the map room"
+    ],
+    "Rayanna Rose": [
+     "edificio/p1/aposento-de-rayanna-rose",
+     "her chamber"
+    ]
+   },
+   "salas_antes_de": "Rumors"
+  }
+ },
+ "arabel-dragoneye": {
+  "nombre": "Dragoneye Dealing Coster: el almacén",
+  "articulo": "Casas nobles/Casas mercantes/Dragoneye Dealing Coster",
+  "antes_de": "Una red que sale del reino",
+  "titulo": "El almacén de Arabel por dentro",
+  "nota": "Está documentado que la compañía tiene un almacén en este lugar y que ocupa tres edificios, pero no qué guarda, quién lo dirige ni cómo es por dentro. El dibujo, las medidas y el reparto de las salas son una reconstrucción.",
+  "inicio": "#/arabel/dragoneye",
+  "ciudad": {
+   "plano": "arabel",
+   "nombre": "Arabel",
+   "articulo": "Geografía/Ciudades/Arabel",
+   "marca": [
+    2902,
+    3042
+   ],
+   "metros": 90
+  },
+  "rutas": {
+   "Patios contra la muralla": [
+    "edificio/pb/patio-de-carga",
+    "el almacén de Arabel"
+   ]
+  },
+  "salas_antes_de": "Rumores",
+  "salas_titulo": "El almacén, sala por sala",
+  "en": {
+   "nombre": "Dragoneye Dealing Coster: The Warehouse",
+   "articulo": "Noble Houses/Merchant Houses/Dragoneye Dealing Coster",
+   "antes_de": "A network beyond the realm",
+   "titulo": "Inside the Arabel warehouse",
+   "nota": "It is documented that the company has a warehouse on this spot and that it takes up three buildings, but not what it stores, who runs it or what it looks like inside. The drawing, the measurements and the layout of the rooms are a reconstruction.",
+   "ciudad": {
+    "articulo": "Geography/Cities/Arabel"
+   },
+   "rutas": {
+    "Yards against the wall": [
+     "edificio/pb/patio-de-carga",
+     "the Arabel warehouse"
+    ]
+   },
+   "salas_antes_de": "Rumors",
+   "salas_titulo": "The warehouse, room by room"
+  }
+ },
+ "arabel-dragoneye-corrales": {
+  "nombre": "Dragoneye Dealing Coster: los corrales",
+  "articulo": "Casas nobles/Casas mercantes/Dragoneye Dealing Coster",
+  "antes_de": "Una red que sale del reino",
+  "titulo": "Los corrales de Arabel por dentro",
+  "nota": "Está documentado que la compañía tiene corrales en este lugar, pero no cuánta gente trabaja en ellos, quién los dirige ni qué construcciones hay. El dibujo, las medidas y el reparto de los edificios son una reconstrucción.",
+  "inicio": "#/arabel/dragoneye-corrales",
+  "ciudad": {
+   "plano": "arabel",
+   "nombre": "Arabel",
+   "articulo": "Geografía/Ciudades/Arabel",
+   "marca": [
+    3574,
+    3197
+   ],
+   "metros": 96
+  },
+  "rutas": {
+   "Patios contra la muralla": [
+    "edificio/pb/patio-de-caravanas",
+    "los corrales de Arabel"
+   ]
+  },
+  "salas_antes_de": "Rumores",
+  "salas_titulo": "Los corrales, sala por sala",
+  "en": {
+   "nombre": "Dragoneye Dealing Coster: The Yards",
+   "articulo": "Noble Houses/Merchant Houses/Dragoneye Dealing Coster",
+   "antes_de": "A network beyond the realm",
+   "titulo": "Inside the Arabel yards",
+   "nota": "It is documented that the company has yards on this spot, but not how many people work there, who runs them or what buildings they contain. The drawing, the measurements and the layout of the buildings are a reconstruction.",
+   "ciudad": {
+    "articulo": "Geography/Cities/Arabel"
+   },
+   "rutas": {
+    "Yards against the wall": [
+     "edificio/pb/patio-de-caravanas",
+     "the Arabel yards"
+    ]
+   },
+   "salas_antes_de": "Rumors",
+   "salas_titulo": "The yards, room by room"
+  }
  }
 }

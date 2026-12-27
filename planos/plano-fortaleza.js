@@ -43,7 +43,7 @@
 
   /* ---------- en el artículo del edificio ---------- */
   function articulo(el, F) {
-    const id = el.dataset.id, C = F.ciudad, enlace = location.hash.startsWith("#/") ? decodeURIComponent(location.hash) : ""
+    const id = el.dataset.id, C = F.ciudad, pide = decodeURIComponent(location.hash), enlace = (pide + "/").startsWith(F.inicio + "/") ? pide : ""   // puede haber dos planos en el artículo: cada uno atiende lo suyo
     el.innerHTML = `<div class="pf-barra"><a class="pf-ciudad" href="${RAIZ + (EN ? "en/" : "") + slug(C.articulo)}#plano-de-la-ciudad">${_("Ver en el plano de ", "See on the plan of ")}${C.nombre}</a><button type="button" class="pf-boton">${_("Pantalla completa", "Full screen")}</button></div>
       <div class="pf-marco"><button type="button" class="pf-velo"><span>${_("Recorrer el plano", "Explore the plan")}</span></button></div><p class="pf-nota">${F.nota}</p>`
     const marco = el.querySelector(".pf-marco"), velo = el.querySelector(".pf-velo"), boton = el.querySelector(".pf-boton")
@@ -69,7 +69,7 @@
     new IntersectionObserver((x, o) => { if (x.some((y) => y.isIntersecting)) { o.disconnect(); abre(enlace) } }, { rootMargin: "400px" }).observe(el)
     if (enlace) { abre(enlace); const va = () => setTimeout(() => lleva("", true), 60); document.readyState === "complete" ? va() : addEventListener("load", va, { once: true }) }
     // la lista de salas del artículo: cada una lleva a su lugar, y al imprimir se despliegan todas
-    for (const a of (el.closest("article") || document).querySelectorAll("a[data-sala]")) a.addEventListener("click", (e) => { e.preventDefault(); lleva(F.inicio + "/" + a.dataset.sala) })
+    for (const a of (el.closest("article") || document).querySelectorAll("a[data-sala]")) if (!a.dataset.fort || a.dataset.fort === id) a.addEventListener("click", (e) => { e.preventDefault(); lleva(F.inicio + "/" + a.dataset.sala) })
     let cerradas = []
     addEventListener("beforeprint", () => { cerradas = [...document.querySelectorAll(".salas-lista details:not([open])")]; cerradas.forEach((d) => (d.open = true)) })
     addEventListener("afterprint", () => { cerradas.forEach((d) => (d.open = false)); cerradas = [] })
