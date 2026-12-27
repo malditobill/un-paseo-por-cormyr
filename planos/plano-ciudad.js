@@ -199,7 +199,13 @@
       si ? mapa.scrollWheelZoom.enable() : mapa.scrollWheelZoom.disable()
     }
     const velo = el.querySelector(".pc-velo")
-    velo.addEventListener("click", () => activo(true))
+    velo.addEventListener("click", (e) => {
+      activo(true)
+      // si el toque cayó sobre una marca, se abre en el mismo clic
+      const ic = document.elementsFromPoint(e.clientX, e.clientY).map((q) => q.closest(".pc-ic")).find((q) => q && el.contains(q))
+      const m = ic && Object.values(marcas).find((q) => q.getElement() === ic)
+      if (m) { e.stopPropagation(); m.openPopup() }
+    })
     velo.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); activo(true) } })
     el.addEventListener("mouseleave", () => { if (!el.classList.contains("pc-full")) activo(false) })
 

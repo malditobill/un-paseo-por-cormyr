@@ -839,3 +839,20 @@ body{font-weight:var(--peso)}
  .folio{grid-template-columns:minmax(0,1fr)}.folio .texto{max-width:none}
  .marg{display:block;position:static;max-height:none;border-left:0;border-top:1px solid var(--line);padding:22px 0 0;margin-top:34px}.marg .toc{display:none}
 }
+
+/* El artículo abierto sobre el mapa (sobre.js) */
+dialog.sobre{position:fixed;inset:0 0 0 auto;width:min(1040px,94vw);height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;border-left:1px solid var(--line);background:var(--bg);color:var(--ink);box-shadow:-18px 0 50px rgb(12 8 16/.35);overflow:hidden}
+dialog.sobre[open]{display:flex;flex-direction:column;animation:sobre-entra .32s cubic-bezier(.2,.8,.2,1)}
+dialog.sobre::backdrop{background:rgb(12 8 16/.4);backdrop-filter:none}
+@keyframes sobre-entra{from{transform:translateX(60px);opacity:0}}
+.sobre-cab{display:flex;align-items:center;gap:10px;flex:none;padding:10px 14px;border-bottom:1px solid var(--line)}
+.sobre-cab .sp{flex:1}
+.sobre-cab .btn{min-height:44px}.sobre-cab .btn[hidden]{display:none}
+.sobre-hoja{flex:1;min-height:0;position:relative}
+.sobre-hoja iframe{display:block;width:100%;height:100%;border:0;background:var(--bg);transition:opacity .2s}
+.sobre.cargando iframe{opacity:.35}
+@media(max-width:700px){dialog.sobre{width:100vw;border:0}.sobre-cab{padding:8px 10px;gap:8px}.sobre-cab .btn{padding-inline:12px}}
+@media(prefers-reduced-motion:reduce){dialog.sobre[open]{animation:none}.sobre-hoja iframe{transition:none}}
+/* la página de adentro: sin la barra ni los botones del sitio, que ya están en la del mapa */
+:root[data-sobre]{overscroll-behavior:contain}
+:root[data-sobre] :is(.barra,.tabbar,.cinta,.saltar,.sen-h,.pie-folio){display:none!important}

@@ -310,5 +310,295 @@
    },
    "salas_antes_de": "Prices and services"
   }
+ },
+ "arabel-baths": {
+  "nombre": "The Baths",
+  "articulo": "Geografía/Establecimientos/Arabel/Tiendas y oficios/The Baths",
+  "antes_de": "El local y su oficio",
+  "titulo": "The Baths por dentro",
+  "nota": "Están documentadas las tinas, el gimnasio, los barberos, los disfraces, los fuegos y el eco, pero no la planta del edificio ni el origen del agua. El dibujo, las medidas, el pozo, las calderas y el reparto de las salas son una reconstrucción.",
+  "inicio": "#/arabel/baths",
+  "ciudad": {
+   "plano": "arabel",
+   "nombre": "Arabel",
+   "articulo": "Geografía/Ciudades/Arabel",
+   "marca": [
+    3138,
+    2402
+   ],
+   "metros": 84
+  },
+  "rutas": {
+   "El local y su oficio": [
+    "edificio/pb/gran-sala-de-tinas",
+    "la gran sala de tinas"
+   ],
+   "Quién lo lleva": [
+    "edificio/pb/barberos",
+    "los barberos"
+   ],
+   "Clientela": [
+    "edificio/pb/gimnasio-de-lucha",
+    "el gimnasio de lucha"
+   ],
+   "Rumores": [
+    "edificio/p1/alquiler-de-disfraces",
+    "el alquiler de disfraces"
+   ]
+  },
+  "salas_antes_de": "Quién lo lleva",
+  "en": {
+   "nombre": "The Baths",
+   "articulo": "Geography/Establishments/Arabel/Shops and Trades/The Baths",
+   "antes_de": "The establishment and its trade",
+   "titulo": "Inside The Baths",
+   "nota": "The tubs, the gym, the barbers, the costumes, the fires and the echo are documented, but the floor plan of the building and the source of its water are not. The drawing, the measurements, the well, the boilers and the layout of the rooms are a reconstruction.",
+   "ciudad": {
+    "articulo": "Geography/Cities/Arabel"
+   },
+   "rutas": {
+    "The establishment and its trade": [
+     "edificio/pb/gran-sala-de-tinas",
+     "the great tub hall"
+    ],
+    "Who runs it": [
+     "edificio/pb/barberos",
+     "the barbers"
+    ],
+    "Clientele": [
+     "edificio/pb/gimnasio-de-lucha",
+     "the wrestling gym"
+    ],
+    "Rumors": [
+     "edificio/p1/alquiler-de-disfraces",
+     "the costume rental"
+    ]
+   },
+   "salas_antes_de": "Who runs it"
+  }
+ },
+ "arabel-knight": {
+  "nombre": "The Weary Knight",
+  "articulo": "Geografía/Establecimientos/Arabel/Posadas y tabernas/The Weary Knight",
+  "antes_de": "El local y su oficio",
+  "titulo": "The Weary Knight por dentro",
+  "nota": "Están documentados la sala común de techo bajo, el salón tranquilo, la tumba sellada, las cocinas, los establos y los colchones de paja, pero no la planta del edificio. El pasillo que va de la puerta de atrás al frente es un dato de 1348 DR. El dibujo, las medidas y el reparto de las salas son una reconstrucción.",
+  "inicio": "#/arabel/knight",
+  "ciudad": {
+   "plano": "arabel",
+   "nombre": "Arabel",
+   "articulo": "Geografía/Ciudades/Arabel",
+   "marca": [
+    3590,
+    1638
+   ],
+   "metros": 68
+  },
+  "rutas": {
+   "El local y su oficio": [
+    "edificio/pb/sala-comun",
+    "la sala común"
+   ],
+   "Quién lo lleva y para quién": [
+    "edificio/p1/cuarto-de-alanaerle",
+    "el cuarto de Alanaerle"
+   ],
+   "Historia": [
+    "edificio/pb/zaguan",
+    "el zaguán"
+   ],
+   "Rumores": [
+    "edificio/pb/tumba-del-caballero",
+    "la tumba"
+   ]
+  },
+  "salas_antes_de": "Precios y servicios",
+  "en": {
+   "nombre": "The Weary Knight",
+   "articulo": "Geography/Establishments/Arabel/Inns and Taverns/The Weary Knight",
+   "antes_de": "The place and its trade",
+   "titulo": "Inside The Weary Knight",
+   "nota": "The low-ceilinged common room, the quiet parlor, the sealed tomb, the kitchens, the stables and the straw mattresses are documented, but the floor plan of the building is not. The hall from the back door to the front is a detail from 1348 DR. The drawing, the measurements and the layout of the rooms are a reconstruction.",
+   "ciudad": {
+    "articulo": "Geography/Cities/Arabel"
+   },
+   "rutas": {
+    "The place and its trade": [
+     "edificio/pb/sala-comun",
+     "the common room"
+    ],
+    "Who runs it and who it draws": [
+     "edificio/p1/cuarto-de-alanaerle",
+     "Alanaerle's room"
+    ],
+    "History": [
+     "edificio/pb/zaguan",
+     "the hall"
+    ],
+    "Rumors": [
+     "edificio/pb/tumba-del-caballero",
+     "the tomb"
+    ]
+   },
+   "salas_antes_de": "Prices and services"
+  }
+ },
+ "arabel-baerlear": {
+  "nombre": "The House of Baerlear",
+  "articulo": "Casas nobles/Casas mercantes/Casa Baerlear",
+  "antes_de": "El castillo gris",
+  "titulo": "The House of Baerlear por dentro",
+  "nota": "Están documentados las torres, el patio, el portón, el gran salón, el pozo y el uso de los muros norte, sur y este, pero no la planta completa ni la fecha. No se sabe qué hay en el ala oeste, ni si hoy hay inquilinos. El dibujo, las medidas y el reparto de las salas son una reconstrucción.",
+  "inicio": "#/arabel/baerlear",
+  "ciudad": {
+   "plano": "arabel",
+   "nombre": "Arabel",
+   "articulo": "Geografía/Ciudades/Arabel",
+   "marca": [
+    2511,
+    2196
+   ],
+   "metros": 96
+  },
+  "rutas": {
+   "Del queso a la imprenta": [
+    "edificio/pb/sala-de-prensas",
+    "la sala de prensas"
+   ],
+   "El castillo gris": [
+    "edificio/pb/gran-salon",
+    "el gran salón"
+   ],
+   "Los inquilinos del muro norte": [
+    "edificio/p1/apartamento-1",
+    "un apartamento"
+   ]
+  },
+  "salas_antes_de": "Miembros de la casa",
+  "en": {
+   "nombre": "The House of Baerlear",
+   "articulo": "Noble Houses/Merchant Houses/House Baerlear",
+   "antes_de": "The Gray Castle",
+   "titulo": "Inside The House of Baerlear",
+   "nota": "The towers, the courtyard, the gate, the grand hall, the well and the use of the north, south and east walls are documented, but not the full floor plan or the date. It is not known what the west wing holds, or whether there are tenants today. The drawing, the measurements and the layout of the rooms are a reconstruction.",
+   "ciudad": {
+    "articulo": "Geography/Cities/Arabel"
+   },
+   "rutas": {
+    "From Cheese to the Printing Press": [
+     "edificio/pb/sala-de-prensas",
+     "the press room"
+    ],
+    "The Gray Castle": [
+     "edificio/pb/gran-salon",
+     "the grand hall"
+    ],
+    "The Tenants of the North Wall": [
+     "edificio/p1/apartamento-1",
+     "an apartment"
+    ]
+   },
+   "salas_antes_de": "Members of the House"
+  }
+ },
+ "arabel-misrim": {
+  "nombre": "House of Misrim",
+  "articulo": "Casas nobles/Casas mercantes/Casa Misrim",
+  "antes_de": "El castillo blanco",
+  "titulo": "House of Misrim por dentro",
+  "nota": "Están documentados el aspecto de la casa por fuera, el negocio de los caballos y la recepción de 1370, pero no la planta. Tampoco consta que hubiera caballerizas, ni qué le pasó a la casa durante la ocupación de 1371: aquí se la muestra en pie. El dibujo, las medidas, los patios y el reparto de las salas son una reconstrucción.",
+  "inicio": "#/arabel/misrim",
+  "ciudad": {
+   "plano": "arabel",
+   "nombre": "Arabel",
+   "articulo": "Geografía/Ciudades/Arabel",
+   "marca": [
+    2550,
+    1755
+   ],
+   "metros": 110
+  },
+  "rutas": {
+   "Caballos y carbón": [
+    "edificio/pb/patio-de-muestra",
+    "el patio de muestra"
+   ],
+   "El castillo blanco": [
+    "edificio/p1/gran-salon",
+    "el gran salón"
+   ]
+  },
+  "salas_antes_de": "Miembros de la casa",
+  "en": {
+   "nombre": "House of Misrim",
+   "articulo": "Noble Houses/Merchant Houses/House Misrim",
+   "antes_de": "The White Castle",
+   "titulo": "Inside the House of Misrim",
+   "nota": "The outward appearance of the house, the horse trade and the reception of 1370 are documented, but the floor plan is not. Nor is it recorded that the house had stables, or what happened to it during the occupation of 1371: here it is shown standing. The drawing, the measurements, the courts and the layout of the rooms are a reconstruction.",
+   "ciudad": {
+    "articulo": "Geography/Cities/Arabel"
+   },
+   "rutas": {
+    "Horses and Coal": [
+     "edificio/pb/patio-de-muestra",
+     "the show court"
+    ],
+    "The White Castle": [
+     "edificio/p1/gran-salon",
+     "the great hall"
+    ]
+   },
+   "salas_antes_de": "Members of the House"
+  }
+ },
+ "arabel-eastgate": {
+  "nombre": "Eastgate",
+  "articulo": "Geografía/Castillos/Eastgate (Arabel)",
+  "antes_de": "Las preguntas",
+  "titulo": "Eastgate por dentro",
+  "nota": "Están documentadas la puerta, sus dos torres y la forma en que se vigilan las entradas de la ciudad, pero no la planta. La casa de guardia de Eastgate se menciona recién hacia 1489 DR. El rastrillo, las aspilleras hacia el paso y el cobro del impuesto están tomados de otra puerta de Arabel, en 1372 DR. El dibujo, las medidas, las salas y el patio son una reconstrucción.",
+  "inicio": "#/arabel/eastgate",
+  "ciudad": {
+   "plano": "arabel",
+   "nombre": "Arabel",
+   "articulo": "Geografía/Ciudades/Arabel",
+   "marca": [
+    4235,
+    1846
+   ],
+   "metros": 84
+  },
+  "rutas": {
+   "Las preguntas": [
+    "edificio/pb/el-paso",
+    "el paso"
+   ],
+   "Cuando se cierra": [
+    "edificio/p3/vigia-norte",
+    "un puesto de vigía"
+   ]
+  },
+  "salas_antes_de": "Rumores",
+  "en": {
+   "nombre": "Eastgate",
+   "articulo": "Geography/Castles/Eastgate (Arabel)",
+   "antes_de": "The questions",
+   "titulo": "Inside Eastgate",
+   "nota": "The gate, its two towers and the way the city's entrances are guarded are documented, but the floor plan is not. Eastgate's gatehouse is first mentioned around 1489 DR. The portcullis, the arrow loops facing the passage and the collection of the gate tax are borrowed from another gate of Arabel, in 1372 DR. The drawing, the measurements, the rooms and the yard are a reconstruction.",
+   "ciudad": {
+    "articulo": "Geography/Cities/Arabel"
+   },
+   "rutas": {
+    "The questions": [
+     "edificio/pb/el-paso",
+     "the passage"
+    ],
+    "When it closes": [
+     "edificio/p3/vigia-norte",
+     "a lookout post"
+    ]
+   },
+   "salas_antes_de": "Rumors"
+  }
  }
 }
