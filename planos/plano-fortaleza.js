@@ -133,7 +133,8 @@
       for (const el of arts) if (T[el.dataset.id] && !el.dataset.listo) { el.dataset.listo = "1"; estilos(); articulo(el, propio(T[el.dataset.id])) }
       for (const el of pls) for (const [id, F] of Object.entries(T)) if (F.ciudad.plano === el.dataset.ciudad && !(el.dataset.fort || "").split(" ").includes(id)) {
         el.dataset.fort = `${el.dataset.fort || ""} ${id}`.trim(); estilos()
-        const va = () => { if (el._mapa) { ciudad(el, id, propio(F)); return true } }
+        let hecho = false      // varios avisos del observador pueden llegar juntos: se engancha una sola vez
+        const va = () => { if (hecho) return true; if (el._mapa) { hecho = true; ciudad(el, id, propio(F)); return true } }
         if (!va()) { const o = new MutationObserver(() => setTimeout(() => { if (va()) o.disconnect() })); o.observe(el, { childList: true, subtree: true }) }
       }
     }).catch(() => arts.forEach((el) => { el.textContent = _("No se pudo cargar el plano.", "The plan could not be loaded.") }))

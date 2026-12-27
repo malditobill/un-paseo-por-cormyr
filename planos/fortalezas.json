@@ -202,5 +202,55 @@
    "salas_antes_de": "Rumors"
   },
   "salas_antes_de": "Rumores"
+ },
+ "arabel-marliir": {
+  "nombre": "House Marliir",
+  "articulo": "Casas nobles/Casas mayores/Casa Marliir",
+  "antes_de": "El cumpleaños del rey en House Marliir",
+  "titulo": "House Marliir por dentro",
+  "nota": "Están documentadas varias salas, el patio y los establos, tal como eran en 1370, pero no la planta de la casa. Tampoco consta qué le pasó durante la ocupación de 1371: aquí se la muestra en pie. El dibujo, las medidas y el reparto de las salas son una reconstrucción.",
+  "inicio": "#/arabel/marliir",
+  "ciudad": {
+   "plano": "arabel",
+   "nombre": "Arabel",
+   "articulo": "Geografía/Ciudades/Arabel",
+   "marca": [
+    3487,
+    1749
+   ],
+   "metros": 128
+  },
+  "rutas": {
+   "El cumpleaños del rey en House Marliir": [
+    "edificio/pb/rhodes-room",
+    "el Rhodes Room"
+   ],
+   "El vestidor de la duquesa": [
+    "edificio/p1/vestidor-de-lady-marliir",
+    "el vestidor"
+   ]
+  },
+  "salas_antes_de": "Rumores",
+  "en": {
+   "nombre": "House Marliir",
+   "articulo": "Noble Houses/Major Houses/House Marliir",
+   "antes_de": "The king’s birthday at House Marliir",
+   "titulo": "Inside House Marliir",
+   "nota": "Several rooms, the courtyard and the stables are documented as they were in 1370, but the floor plan of the house is not. Nor is it recorded what happened to it during the occupation of 1371: here it is shown standing. The drawing, the measurements and the layout of the rooms are a reconstruction.",
+   "ciudad": {
+    "articulo": "Geography/Cities/Arabel"
+   },
+   "rutas": {
+    "The king’s birthday at House Marliir": [
+     "edificio/pb/rhodes-room",
+     "the Rhodes Room"
+    ],
+    "The duchess’s dressing room": [
+     "edificio/p1/vestidor-de-lady-marliir",
+     "the dressing room"
+    ]
+   },
+   "salas_antes_de": "Rumors"
+  }
  }
 }
