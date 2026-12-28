@@ -158,6 +158,11 @@
         if (!Number.isFinite(mapa.getZoom())) return      // todavía sin encuadre: rotula el primer zoomend
         const k = 1 / 2 ** mapa.getZoom(), tam = 14 * k
         sv.innerHTML = plano.caminos.map((c, i) => {
+          if (c.calle) {
+            const largo = c.largo = c.largo || c.puntos.reduce((s, q, j, a) => s + (j ? Math.hypot(q[0] - a[j - 1][0], q[1] - a[j - 1][1]) : 0), 0)
+            const lado = Math.min(c.pos, 100 - c.pos) / 50 * largo
+            if (mapa.getZoom() < -1 || lado < c.nombre.length * tam * 0.5) return ""
+          }
           const id = `pc-cam-${plano.ciudad}-${i}`
           return `<path id="${id}" d="M${c.puntos.map((q) => q.join(",")).join("L")}" fill="none" stroke="none"/>` +
             `<text font-size="${tam.toFixed(2)}" dy="${(tam * 0.35).toFixed(2)}" font-family="'EB Garamond', Georgia, serif" ` +

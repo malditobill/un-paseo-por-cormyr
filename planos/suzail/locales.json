@@ -1,0 +1,940 @@
+[
+ {
+  "n": "1",
+  "nombre": "Royal Palace",
+  "cat": "gobierno",
+  "rubro": "Palacio real",
+  "x": 3886,
+  "y": 1957,
+  "art": "",
+  "principal": [
+   0,
+   0
+  ]
+ },
+ {
+  "n": "2",
+  "nombre": "Lake Azoun",
+  "cat": "otro",
+  "rubro": "Lago de los jardines reales",
+  "x": 4129,
+  "y": 1990,
+  "art": ""
+ },
+ {
+  "n": "3",
+  "nombre": "Royal Gardens",
+  "cat": "otro",
+  "rubro": "Jardines reales",
+  "x": 3483,
+  "y": 1823,
+  "art": ""
+ },
+ {
+  "n": "4",
+  "nombre": "The Promenade",
+  "cat": "otro",
+  "rubro": "Avenida principal, de Eastgate a Horngate",
+  "x": 3637,
+  "y": 2709,
+  "art": ""
+ },
+ {
+  "n": "5",
+  "nombre": "Eastgate",
+  "cat": "puerta",
+  "rubro": "Puerta del este; la salida de Dragoneye Way por aquí es una reconstrucción",
+  "x": 4677,
+  "y": 1161,
+  "art": "",
+  "principal": [
+   0,
+   0
+  ]
+ },
+ {
+  "n": "6",
+  "nombre": "The Nightgate Inn",
+  "cat": "posada",
+  "rubro": "Posada, afuera de la muralla",
+  "x": 5335,
+  "y": 1114,
+  "art": "geografía/establecimientos/suzail/posadas-y-tabernas/the-nightgate-inn"
+ },
+ {
+  "n": "7",
+  "nombre": "The Market Yard",
+  "cat": "mercado",
+  "rubro": "Patio del mercado",
+  "x": 4591,
+  "y": 3734,
+  "art": ""
+ },
+ {
+  "n": "8",
+  "nombre": "Market Hall",
+  "cat": "mercado",
+  "rubro": "Salón del mercado",
+  "x": 5479,
+  "y": 2642,
+  "art": "",
+  "principal": [
+   0,
+   0
+  ]
+ },
+ {
+  "n": "9",
+  "nombre": "The Lock-up",
+  "cat": "gobierno",
+  "rubro": "Cárcel de la ciudad",
+  "x": 5033,
+  "y": 3260,
+  "art": ""
+ },
+ {
+  "n": "10",
+  "nombre": "Citadel of the Purple Dragons",
+  "cat": "gobierno",
+  "rubro": "Ciudadela y guarnición",
+  "x": 5048,
+  "y": 3648,
+  "art": "geografía/castillos/citadel-of-the-purple-dragons",
+  "principal": [
+   0,
+   0
+  ]
+ },
+ {
+  "n": "11",
+  "nombre": "Royal Docks",
+  "cat": "gobierno",
+  "rubro": "Muelles de la flota real",
+  "x": 4699,
+  "y": 4048,
+  "art": "",
+  "principal": [
+   0,
+   0
+  ]
+ },
+ {
+  "n": "12",
+  "nombre": "Harbor Tower",
+  "cat": "gobierno",
+  "rubro": "Torre del puerto",
+  "x": 4438,
+  "y": 4059,
+  "art": ""
+ },
+ {
+  "n": "13",
+  "nombre": "Field-Gates",
+  "cat": "puerta",
+  "rubro": "Puerta del oeste",
+  "x": 1264,
+  "y": 3713,
+  "art": "",
+  "principal": [
+   0,
+   0
+  ]
+ },
+ {
+  "n": "14",
+  "nombre": "Fields of the Dead",
+  "cat": "otro",
+  "rubro": "Cementerio, al oeste, fuera del plano",
+  "x": 879,
+  "y": 3685,
+  "art": "geografía/otros-lugares/fields-of-the-dead"
+ },
+ {
+  "n": "15",
+  "nombre": "The Market",
+  "cat": "mercado",
+  "rubro": "Mercado al aire libre",
+  "x": 1848,
+  "y": 3788,
+  "art": "",
+  "principal": [
+   0,
+   0
+  ]
+ },
+ {
+  "n": "16",
+  "nombre": "The Basin",
+  "cat": "otro",
+  "rubro": "Dársena interior",
+  "x": 2342,
+  "y": 3414,
+  "art": "",
+  "principal": [
+   0,
+   0
+  ]
+ },
+ {
+  "n": "17",
+  "nombre": "Horngate",
+  "cat": "puerta",
+  "rubro": "Puerta del noroeste",
+  "x": 2037,
+  "y": 1677,
+  "art": "",
+  "principal": [
+   0,
+   0
+  ]
+ },
+ {
+  "n": "18",
+  "nombre": "Monument: the Purple Dragon",
+  "cat": "otro",
+  "rubro": "Monumento",
+  "x": 2743,
+  "y": 1528,
+  "art": ""
+ },
+ {
+  "n": "19",
+  "nombre": "House of Sthavar (Lord Master)",
+  "cat": "gobierno",
+  "rubro": "Casa del Lord Master de la ciudad",
+  "x": 2740,
+  "y": 1612,
+  "art": "personajes/sthavar"
+ },
+ {
+  "n": "20",
+  "nombre": "Royal Court",
+  "cat": "gobierno",
+  "rubro": "Corte real, edificios comunicados",
+  "x": 3416,
+  "y": 2504,
+  "art": "",
+  "principal": [
+   0,
+   0
+  ]
+ },
+ {
+  "n": "21",
+  "nombre": "Court Stables",
+  "cat": "gobierno",
+  "rubro": "Caballerizas de la corte",
+  "x": 3326,
+  "y": 2549,
+  "art": ""
+ },
+ {
+  "n": "22",
+  "nombre": "Dragoneye Dealing Coster",
+  "cat": "almacen",
+  "rubro": "Corrales de una compañía mercante",
+  "x": 5002,
+  "y": 1533,
+  "art": "casas-nobles/casas-mercantes/dragoneye-dealing-coster"
+ },
+ {
+  "n": "23",
+  "nombre": "Thousandheads Trading Coster",
+  "cat": "almacen",
+  "rubro": "Corrales de una compañía mercante",
+  "x": 5121,
+  "y": 1779,
+  "art": "organizaciones/otras-organizaciones/thousandheads-trading-coster"
+ },
+ {
+  "n": "24",
+  "nombre": "The Seven Suns Trading Company",
+  "cat": "almacen",
+  "rubro": "Corrales de una compañía mercante",
+  "x": 5152,
+  "y": 2095,
+  "art": "organizaciones/otras-organizaciones/seven-suns-trading-coster"
+ },
+ {
+  "n": "25",
+  "nombre": "The Six Coffers Trading Coster",
+  "cat": "almacen",
+  "rubro": "Corrales de una compañía mercante",
+  "x": 5299,
+  "y": 2273,
+  "art": "organizaciones/otras-organizaciones/six-coffers-market-priakos"
+ },
+ {
+  "n": "26",
+  "nombre": "Rheuban's Stables",
+  "cat": "servicio",
+  "rubro": "Establos",
+  "x": 4754,
+  "y": 1392,
+  "art": ""
+ },
+ {
+  "n": "27",
+  "nombre": "Iravan's Rental Yards",
+  "cat": "almacen",
+  "rubro": "Corrales de alquiler",
+  "x": 1579,
+  "y": 3422,
+  "art": ""
+ },
+ {
+  "n": "28",
+  "nombre": "Trueshield Trading Priakos",
+  "cat": "almacen",
+  "rubro": "Corrales de una compañía mercante",
+  "x": 1480,
+  "y": 2587,
+  "art": "organizaciones/otras-organizaciones/trueshield-trading-priakos"
+ },
+ {
+  "n": "29",
+  "nombre": "Talahon's Rental Yards",
+  "cat": "almacen",
+  "rubro": "Corrales de alquiler",
+  "x": 1457,
+  "y": 3099,
+  "art": ""
+ },
+ {
+  "n": "30",
+  "nombre": "Shipyards",
+  "cat": "servicio",
+  "rubro": "Astilleros",
+  "x": 2225,
+  "y": 3927,
+  "art": ""
+ },
+ {
+  "n": "31",
+  "nombre": "The Towers of Good Fortune",
+  "cat": "templo",
+  "rubro": "Templo de Tymora",
+  "x": 4523,
+  "y": 1636,
+  "art": "geografía/establecimientos/suzail/templos/the-towers-of-good-fortune",
+  "principal": [
+   0,
+   0
+  ]
+ },
+ {
+  "n": "32",
+  "nombre": "The Silent Room",
+  "cat": "templo",
+  "rubro": "Templo de Deneir",
+  "x": 4364,
+  "y": 2059,
+  "art": "geografía/establecimientos/suzail/templos/the-silent-room"
+ },
+ {
+  "n": "33",
+  "nombre": "The Royal Smithy",
+  "cat": "gobierno",
+  "rubro": "Herrería real",
+  "x": 4522,
+  "y": 2114,
+  "art": ""
+ },
+ {
+  "n": "34",
+  "nombre": "Shrine to Lliira",
+  "cat": "templo",
+  "rubro": "Santuario de Lliira",
+  "x": 4912,
+  "y": 2414,
+  "art": "geografía/establecimientos/suzail/templos/shrine-to-lliira"
+ },
+ {
+  "n": "35",
+  "nombre": "Shrine to Oghma",
+  "cat": "templo",
+  "rubro": "Santuario de Oghma",
+  "x": 4543,
+  "y": 1392,
+  "art": "geografía/establecimientos/suzail/templos/shrine-to-oghma"
+ },
+ {
+  "n": "36",
+  "nombre": "Shrine to Malar",
+  "cat": "templo",
+  "rubro": "Santuario de Malar",
+  "x": 4279,
+  "y": 1450,
+  "art": "geografía/establecimientos/suzail/templos/shrine-to-malar"
+ },
+ {
+  "n": "37",
+  "nombre": "The Winking Eye",
+  "cat": "taberna",
+  "rubro": "Taberna",
+  "x": 2877,
+  "y": 2604,
+  "art": ""
+ },
+ {
+  "n": "38",
+  "nombre": "The Old Dwarf",
+  "cat": "taberna",
+  "rubro": "Taberna",
+  "x": 3768,
+  "y": 2763,
+  "art": "geografía/establecimientos/suzail/posadas-y-tabernas/the-old-dwarf"
+ },
+ {
+  "n": "39",
+  "nombre": "The Dragon's Jaws",
+  "cat": "taberna",
+  "rubro": "Taberna",
+  "x": 4171,
+  "y": 2598,
+  "art": "geografía/establecimientos/suzail/posadas-y-tabernas/the-dragon's-jaws"
+ },
+ {
+  "n": "40",
+  "nombre": "The Weather Eye",
+  "cat": "taberna",
+  "rubro": "Taberna",
+  "x": 3341,
+  "y": 3635,
+  "art": ""
+ },
+ {
+  "n": "41",
+  "nombre": "The Golden Goblin",
+  "cat": "taberna",
+  "rubro": "Taberna",
+  "x": 1902,
+  "y": 3120,
+  "art": "geografía/establecimientos/suzail/posadas-y-tabernas/the-golden-goblin"
+ },
+ {
+  "n": "42",
+  "nombre": "The Laughing Lass",
+  "cat": "taberna",
+  "rubro": "Taberna",
+  "x": 4187,
+  "y": 3228,
+  "art": "geografía/establecimientos/suzail/posadas-y-tabernas/the-laughing-lass"
+ },
+ {
+  "n": "43",
+  "nombre": "Zhaelun's Stockyard",
+  "cat": "almacen",
+  "rubro": "Corral de ganado",
+  "x": 3192,
+  "y": 3226,
+  "art": ""
+ },
+ {
+  "n": "44",
+  "nombre": "The Crying Witch",
+  "cat": "taberna",
+  "rubro": "Taberna",
+  "x": 1939,
+  "y": 3586,
+  "art": ""
+ },
+ {
+  "n": "45",
+  "nombre": "The Leaning Post",
+  "cat": "posada",
+  "rubro": "Posada",
+  "x": 2095,
+  "y": 2742,
+  "art": "geografía/establecimientos/suzail/posadas-y-tabernas/the-leaning-post"
+ },
+ {
+  "n": "46",
+  "nombre": "The Six Candles",
+  "cat": "posada",
+  "rubro": "Posada",
+  "x": 2273,
+  "y": 2281,
+  "art": "geografía/establecimientos/suzail/posadas-y-tabernas/the-six-candles"
+ },
+ {
+  "n": "47",
+  "nombre": "The Jaws",
+  "cat": "otro",
+  "rubro": "Alcantarilla que lleva el arroyo al Basin",
+  "x": 2732,
+  "y": 2518,
+  "art": ""
+ },
+ {
+  "n": "48",
+  "nombre": "Thelmar's Inn",
+  "cat": "posada",
+  "rubro": "Posada",
+  "x": 3248,
+  "y": 2756,
+  "art": "geografía/establecimientos/suzail/posadas-y-tabernas/the-myrmidon"
+ },
+ {
+  "n": "49",
+  "nombre": "Selavar's Inn",
+  "cat": "posada",
+  "rubro": "Posada",
+  "x": 3301,
+  "y": 2965,
+  "art": ""
+ },
+ {
+  "n": "50",
+  "nombre": "Zult's",
+  "cat": "servicio",
+  "rubro": "Cambista con licencia",
+  "x": 3847,
+  "y": 2902,
+  "art": ""
+ },
+ {
+  "n": "51",
+  "nombre": "The Black Rat",
+  "cat": "taberna",
+  "rubro": "Taberna",
+  "x": 2759,
+  "y": 3621,
+  "art": "geografía/establecimientos/suzail/posadas-y-tabernas/the-black-rat"
+ },
+ {
+  "n": "52",
+  "nombre": "The Mare's Tail",
+  "cat": "taberna",
+  "rubro": "Taberna",
+  "x": 3468,
+  "y": 3196,
+  "art": ""
+ },
+ {
+  "n": "53",
+  "nombre": "The Courtyard of Zatchos",
+  "cat": "otro",
+  "rubro": "Patio entre casas",
+  "x": 4586,
+  "y": 2565,
+  "art": ""
+ },
+ {
+  "n": "54",
+  "nombre": "Teneth's",
+  "cat": "festhall",
+  "rubro": "Casa de placer",
+  "x": 3545,
+  "y": 3358,
+  "art": "geografía/establecimientos/suzail/posadas-y-tabernas/teneth's"
+ },
+ {
+  "n": "55",
+  "nombre": "Sontravin's Inn",
+  "cat": "posada",
+  "rubro": "Posada",
+  "x": 5227,
+  "y": 3267,
+  "art": ""
+ },
+ {
+  "n": "56",
+  "nombre": "Skatterhawk warehouses & dock",
+  "cat": "almacen",
+  "rubro": "Almacenes y muelle de la casa Skatterhawk",
+  "x": 2831,
+  "y": 4135,
+  "art": "casas-nobles/casas-menores/casa-skatterhawk"
+ },
+ {
+  "n": "57",
+  "nombre": "Shrine to Tyr",
+  "cat": "templo",
+  "rubro": "Santuario de Tyr",
+  "x": 4503,
+  "y": 1507,
+  "art": "geografía/establecimientos/suzail/templos/shrine-to-tyr"
+ },
+ {
+  "n": "58",
+  "nombre": "The Wailing Wheel",
+  "cat": "posada",
+  "rubro": "Posada",
+  "x": 2143,
+  "y": 2003,
+  "art": "geografía/establecimientos/suzail/posadas-y-tabernas/the-wailing-wheel"
+ },
+ {
+  "n": "59",
+  "nombre": "Sulchra's",
+  "cat": "festhall",
+  "rubro": "Casa de placer",
+  "x": 4918,
+  "y": 1747,
+  "art": ""
+ },
+ {
+  "n": "60",
+  "nombre": "The Warm Bed",
+  "cat": "posada",
+  "rubro": "Posada",
+  "x": 5026,
+  "y": 2136,
+  "art": ""
+ },
+ {
+  "n": "61",
+  "nombre": "Skatterhawk family house",
+  "cat": "casa",
+  "rubro": "Casa particular",
+  "x": 2655,
+  "y": 1611,
+  "art": "casas-nobles/casas-menores/casa-skatterhawk"
+ },
+ {
+  "n": "62",
+  "nombre": "House of Helve Dhasjarr",
+  "cat": "casa",
+  "rubro": "Casa particular",
+  "x": 1495,
+  "y": 2404,
+  "art": ""
+ },
+ {
+  "n": "63",
+  "nombre": "House of Cormmor Lhestayl",
+  "cat": "casa",
+  "rubro": "Casa particular",
+  "x": 1725,
+  "y": 2798,
+  "art": ""
+ },
+ {
+  "n": "64",
+  "nombre": "House of Lanneth Murg",
+  "cat": "casa",
+  "rubro": "Casa particular",
+  "x": 5382,
+  "y": 3060,
+  "art": ""
+ },
+ {
+  "n": "65",
+  "nombre": "The Tower of Argul",
+  "cat": "casa",
+  "rubro": "Torre de un mago",
+  "x": 1513,
+  "y": 2110,
+  "art": ""
+ },
+ {
+  "n": "66",
+  "nombre": "The Purple Scar",
+  "cat": "festhall",
+  "rubro": "Casa de placer",
+  "x": 1607,
+  "y": 4202,
+  "art": ""
+ },
+ {
+  "n": "67",
+  "nombre": "House of Dolchar Dethantar",
+  "cat": "casa",
+  "rubro": "Casa particular",
+  "x": 2858,
+  "y": 2078,
+  "art": ""
+ },
+ {
+  "n": "68",
+  "nombre": "Danain's",
+  "cat": "tienda",
+  "rubro": "Ferretería",
+  "x": 2688,
+  "y": 2741,
+  "art": ""
+ },
+ {
+  "n": "69",
+  "nombre": "Kriyeos Lathmil's stables",
+  "cat": "servicio",
+  "rubro": "Establos",
+  "x": 4785,
+  "y": 1657,
+  "art": ""
+ },
+ {
+  "n": "70",
+  "nombre": "Tower of Laspeera",
+  "cat": "casa",
+  "rubro": "Torre de una maga",
+  "x": 2564,
+  "y": 1713,
+  "art": "personajes/laspeera-naerinth"
+ },
+ {
+  "n": "71",
+  "nombre": "Wyvernspur House",
+  "cat": "casa",
+  "rubro": "Mansión de una casa noble",
+  "x": 4064,
+  "y": 1227,
+  "art": "casas-nobles/casas-mayores/casa-wyvernspur"
+ },
+ {
+  "n": "72",
+  "nombre": "Shrine to Milil",
+  "cat": "templo",
+  "rubro": "Santuario de Milil",
+  "x": 5028,
+  "y": 2307,
+  "art": "geografía/establecimientos/suzail/templos/shrine-to-milil"
+ },
+ {
+  "n": "73",
+  "nombre": "Warehouse of Jhassalan",
+  "cat": "almacen",
+  "rubro": "Almacén de aceites y perfumes",
+  "x": 4681,
+  "y": 2190,
+  "art": "casas-nobles/otras-casas/jhassalan"
+ },
+ {
+  "n": "74",
+  "nombre": "Tower of the mage Baskor",
+  "cat": "casa",
+  "rubro": "Torre de un mago",
+  "x": 4593,
+  "y": 2426,
+  "art": ""
+ },
+ {
+  "n": "75",
+  "nombre": "Warehouse of Faeri",
+  "cat": "almacen",
+  "rubro": "Almacén de marfil",
+  "x": 4738,
+  "y": 1893,
+  "art": "casas-nobles/otras-casas/faeri"
+ },
+ {
+  "n": "76",
+  "nombre": "Warehouse of Ossper",
+  "cat": "almacen",
+  "rubro": "Almacén de telas finas",
+  "x": 4631,
+  "y": 1736,
+  "art": ""
+ },
+ {
+  "n": "77",
+  "nombre": "Vangerdahast's Tower",
+  "cat": "gobierno",
+  "rubro": "Torre del Royal Magician",
+  "x": 4199,
+  "y": 2212,
+  "art": "personajes/vangerdahast-aeiulvana",
+  "principal": [
+   0,
+   0
+  ]
+ },
+ {
+  "n": "78",
+  "nombre": "Blackshield apartments",
+  "cat": "gobierno",
+  "rubro": "Residencia de gente de la corte",
+  "x": 4285,
+  "y": 2513,
+  "art": ""
+ },
+ {
+  "n": "79",
+  "nombre": "The Hidden Lady",
+  "cat": "posada",
+  "rubro": "Posada",
+  "x": 4408,
+  "y": 2361,
+  "art": "geografía/establecimientos/suzail/posadas-y-tabernas/the-hidden-lady"
+ },
+ {
+  "n": "80",
+  "nombre": "Fallas' Treasures of Thentia",
+  "cat": "tienda",
+  "rubro": "Sedas",
+  "x": 4371,
+  "y": 2414,
+  "art": ""
+ },
+ {
+  "n": "81",
+  "nombre": "Stoutbold Marina",
+  "cat": "servicio",
+  "rubro": "Marina",
+  "x": 3835,
+  "y": 4146,
+  "art": "geografía/establecimientos/suzail/tiendas-y-oficios/stoutbold-marina"
+ },
+ {
+  "n": "82",
+  "nombre": "House of Saszesk",
+  "cat": "casa",
+  "rubro": "Casa particular",
+  "x": 2532,
+  "y": 3383,
+  "art": ""
+ },
+ {
+  "n": "83",
+  "nombre": "Thentias Mansion",
+  "cat": "casa",
+  "rubro": "Casa particular",
+  "x": 3063,
+  "y": 2985,
+  "art": ""
+ },
+ {
+  "n": "84",
+  "nombre": "Rowanmantle Castle",
+  "cat": "casa",
+  "rubro": "Mansión de una casa noble",
+  "x": 4012,
+  "y": 1074,
+  "art": "casas-nobles/casas-mayores/casa-rowanmantle"
+ },
+ {
+  "n": "85",
+  "nombre": "Silversword Estate",
+  "cat": "casa",
+  "rubro": "Mansión de una casa noble",
+  "x": 3117,
+  "y": 1337,
+  "art": "casas-nobles/casas-menores/casa-silversword"
+ },
+ {
+  "n": "86",
+  "nombre": "Crownsilver Castle",
+  "cat": "casa",
+  "rubro": "Mansión de una casa noble",
+  "x": 2887,
+  "y": 1682,
+  "art": "casas-nobles/sangre-real/casa-crownsilver"
+ },
+ {
+  "n": "87",
+  "nombre": "Huntsilver Palace",
+  "cat": "casa",
+  "rubro": "Mansión de una casa noble",
+  "x": 3705,
+  "y": 1560,
+  "art": "casas-nobles/sangre-real/casa-huntsilver"
+ },
+ {
+  "n": "88",
+  "nombre": "Truesilver Castle",
+  "cat": "casa",
+  "rubro": "Mansión de una casa noble",
+  "x": 3103,
+  "y": 1767,
+  "art": "casas-nobles/sangre-real/casa-truesilver"
+ },
+ {
+  "n": "89",
+  "nombre": "Hawklin House",
+  "cat": "casa",
+  "rubro": "Mansión de una casa noble",
+  "x": 3295,
+  "y": 1250,
+  "art": "casas-nobles/casas-mayores/casa-hawklin"
+ },
+ {
+  "n": "90",
+  "nombre": "Antigua casa Bleth",
+  "cat": "casa",
+  "rubro": "Mansión de una casa noble exiliada",
+  "x": 3490,
+  "y": 1342,
+  "art": "casas-nobles/casas-mayores/casa-bleth"
+ },
+ {
+  "n": "91",
+  "nombre": "Antigua casa Cormaeril",
+  "cat": "casa",
+  "rubro": "Mansión de una casa noble exiliada",
+  "x": 3991,
+  "y": 1605,
+  "art": "casas-nobles/casas-mayores/casa-cormaeril"
+ },
+ {
+  "n": "92",
+  "nombre": "Dauntinghorn House",
+  "cat": "casa",
+  "rubro": "Mansión de una casa noble",
+  "x": 3349,
+  "y": 1425,
+  "art": "casas-nobles/casas-mayores/casa-dauntinghorn"
+ },
+ {
+  "n": "93",
+  "nombre": "Emmarsk Mansion",
+  "cat": "casa",
+  "rubro": "Mansión de una casa noble",
+  "x": 3759,
+  "y": 1384,
+  "art": "casas-nobles/casas-mayores/casa-emmarask"
+ },
+ {
+  "n": "94",
+  "nombre": "Illance House",
+  "cat": "casa",
+  "rubro": "Mansión de una casa noble",
+  "x": 3286,
+  "y": 1630,
+  "art": "casas-nobles/casas-mayores/casa-illance"
+ },
+ {
+  "n": "95",
+  "nombre": "Huntcrown Estate",
+  "cat": "casa",
+  "rubro": "Mansión de una casa noble",
+  "x": 3835,
+  "y": 1340,
+  "art": "casas-nobles/casas-mayores/casa-huntcrown"
+ },
+ {
+  "n": "96",
+  "nombre": "College of War Wizards",
+  "cat": "gobierno",
+  "rubro": "Colegio de los War Wizards",
+  "x": 3632,
+  "y": 1315,
+  "art": "organizaciones/militares-de-la-corona/war-wizards",
+  "principal": [
+   0,
+   0
+  ]
+ },
+ {
+  "n": "97",
+  "nombre": "Shaliber's Ship",
+  "cat": "posada",
+  "rubro": "Posada flotante, en un barco amarrado",
+  "x": 3080,
+  "y": 4260,
+  "art": "geografía/establecimientos/suzail/posadas-y-tabernas/shaliber's-ship",
+  "principal": [
+   0,
+   0
+  ]
+ },
+ {
+  "n": "98",
+  "nombre": "Bolliver's Wharf",
+  "cat": "otro",
+  "rubro": "Muelle",
+  "x": 2951,
+  "y": 4314,
+  "art": ""
+ }
+]
