@@ -1219,5 +1219,285 @@
    },
    "salas_antes_de": "Who runs it"
   }
+ },
+ "arabel-nyaril": {
+  "nombre": "House of Nyaril",
+  "articulo": "Casas nobles/Casas mercantes/Casa Nyaril",
+  "antes_de": "La oferta de Vectal",
+  "titulo": "La casa de los Nyaril por dentro",
+  "nota": "Está documentado dónde queda la casa y qué forma tiene por fuera, pero no cómo es por dentro ni quiénes viven en ella. El dibujo de las salas, el terreno y las medidas interiores son una reconstrucción.",
+  "inicio": "#/arabel/nyaril",
+  "ciudad": {
+   "plano": "arabel",
+   "nombre": "Arabel",
+   "articulo": "Geografía/Ciudades/Arabel",
+   "marca": [
+    2861,
+    1721
+   ],
+   "metros": 84
+  },
+  "rutas": {
+   "Un castillo entre castillos": [
+    "edificio/pb/patio",
+    "la casa de los Nyaril"
+   ]
+  },
+  "salas_antes_de": "Rumores",
+  "salas_titulo": "La casa, sala por sala",
+  "en": {
+   "nombre": "House of Nyaril",
+   "articulo": "Noble Houses/Merchant Houses/House Nyaril",
+   "antes_de": "Vectal’s offer",
+   "titulo": "Inside the Nyaril house",
+   "nota": "Where the house stands and its outer shape are documented, but not what it looks like inside or who lives there. The rooms, the grounds and the interior measurements are a reconstruction.",
+   "ciudad": {
+    "articulo": "Geography/Cities/Arabel"
+   },
+   "rutas": {
+    "A castle among castles": [
+     "edificio/pb/patio",
+     "the Nyaril house"
+    ]
+   },
+   "salas_antes_de": "Rumors",
+   "salas_titulo": "The house, room by room"
+  }
+ },
+ "arabel-nyaril-almacen": {
+  "nombre": "House of Nyaril: el almacén",
+  "articulo": "Casas nobles/Casas mercantes/Casa Nyaril",
+  "antes_de": "La oferta de Vectal",
+  "titulo": "El almacén de los Nyaril por dentro",
+  "nota": "Está documentado dónde queda este almacén, pero no cómo es por dentro. El orden de las salas sigue el de otra nave de la familia que sí se conoce; el resto es una reconstrucción.",
+  "inicio": "#/arabel/nyaril-almacen",
+  "ciudad": {
+   "plano": "arabel",
+   "nombre": "Arabel",
+   "articulo": "Geografía/Ciudades/Arabel",
+   "marca": [
+    4222,
+    2463
+   ],
+   "metros": 64
+  },
+  "rutas": {
+   "Cuatro naves de grano": [
+    "edificio/pb/pasillo-de-carros",
+    "el almacén de los Nyaril"
+   ]
+  },
+  "salas_antes_de": "Rumores",
+  "salas_titulo": "El almacén, sala por sala",
+  "en": {
+   "nombre": "House of Nyaril: The Warehouse",
+   "articulo": "Noble Houses/Merchant Houses/House Nyaril",
+   "antes_de": "Vectal’s offer",
+   "titulo": "Inside the Nyaril warehouse",
+   "nota": "The location of this warehouse is documented, but not what it looks like inside. The order of the rooms follows another of the family's buildings that is known; the rest is a reconstruction.",
+   "ciudad": {
+    "articulo": "Geography/Cities/Arabel"
+   },
+   "rutas": {
+    "Four grain warehouses": [
+     "edificio/pb/pasillo-de-carros",
+     "the Nyaril warehouse"
+    ]
+   },
+   "salas_antes_de": "Rumors",
+   "salas_titulo": "The warehouse, room by room"
+  }
+ },
+ "arabel-falcon": {
+  "nombre": "The Falcon's Rest",
+  "articulo": "Geografía/Establecimientos/Arabel/Posadas y tabernas/The Falcon's Rest",
+  "antes_de": "Quién lo lleva",
+  "titulo": "The Falcon's Rest por dentro",
+  "nota": "Están documentados el halcón y el perchero del vestíbulo, la quimera, los grifos y los couatl, los gongs y, en un relato de 1348, el salón común con su escalera de roble, pero no la planta del edificio. El dibujo, las medidas y el reparto de las salas son una reconstrucción.",
+  "inicio": "#/arabel/falcon",
+  "ciudad": {
+   "plano": "arabel",
+   "nombre": "Arabel",
+   "articulo": "Geografía/Ciudades/Arabel",
+   "marca": [
+    2757,
+    1776
+   ],
+   "metros": 60
+  },
+  "rutas": {
+   "El local y su oficio": [
+    "edificio/pb/vestibulo-del-halcon",
+    "el vestíbulo del halcón"
+   ],
+   "Historia": [
+    "edificio/pb/salon-comun",
+    "el salón común"
+   ]
+  },
+  "salas_antes_de": "Precios y servicios",
+  "en": {
+   "nombre": "The Falcon's Rest",
+   "articulo": "Geography/Establishments/Arabel/Inns and Taverns/The Falcon's Rest",
+   "antes_de": "Who runs it",
+   "titulo": "Inside The Falcon's Rest",
+   "nota": "The falcon and the coat rack in the lobby, the chimera, the griffons and couatl, the gongs and, in an account set in 1348, the common room with its oaken stair are documented, but the floor plan of the building is not. The drawing, the measurements and the layout of the rooms are a reconstruction.",
+   "ciudad": {
+    "articulo": "Geography/Cities/Arabel"
+   },
+   "rutas": {
+    "The place and its trade": [
+     "edificio/pb/vestibulo-del-halcon",
+     "the falcon lobby"
+    ],
+    "History": [
+     "edificio/pb/salon-comun",
+     "the common room"
+    ]
+   },
+   "salas_antes_de": "Prices and services"
+  }
+ },
+ "arabel-shield": {
+  "nombre": "The Watchful Shield",
+  "articulo": "Geografía/Establecimientos/Arabel/Tiendas y oficios/Watchful Shield",
+  "antes_de": "Alquilar un guardia en Arabel",
+  "titulo": "The Watchful Shield por dentro",
+  "nota": "De esta casa solo están documentados el nombre, el oficio y el lugar en el mapa. El dibujo, las medidas, las salas, el patio y la gente que vive en ella son una reconstrucción.",
+  "inicio": "#/arabel/shield",
+  "ciudad": {
+   "plano": "arabel",
+   "nombre": "Arabel",
+   "articulo": "Geografía/Ciudades/Arabel",
+   "marca": [
+    2962,
+    1767
+   ],
+   "metros": 50
+  },
+  "rutas": {
+   "Alquilar un guardia en Arabel": [
+    "edificio/pb/recibo",
+    "el recibo"
+   ],
+   "La espada a la vista": [
+    "edificio/pb/armeria",
+    "la armería"
+   ]
+  },
+  "salas_antes_de": "La espada a la vista",
+  "en": {
+   "nombre": "The Watchful Shield",
+   "articulo": "Geography/Establishments/Arabel/Shops and Trades/Watchful Shield",
+   "antes_de": "Hiring a guard in Arabel",
+   "titulo": "Inside The Watchful Shield",
+   "nota": "Only the name, the trade and the place on the map are documented for this house. The drawing, the measurements, the rooms, the yard and the people who live in it are a reconstruction.",
+   "ciudad": {
+    "articulo": "Geography/Cities/Arabel"
+   },
+   "rutas": {
+    "Hiring a guard in Arabel": [
+     "edificio/pb/recibo",
+     "the front room"
+    ],
+    "Swords in plain sight": [
+     "edificio/pb/armeria",
+     "the armory"
+    ]
+   },
+   "salas_antes_de": "Swords in plain sight"
+  }
+ },
+ "arabel-dragonsrest": {
+  "nombre": "The Dragon's Rest",
+  "articulo": "Geografía/Establecimientos/Arabel/Tiendas y oficios/The Dragon's Rest",
+  "antes_de": "Por qué no duermen en el palacio",
+  "titulo": "The Dragon's Rest por dentro",
+  "nota": "Está documentado para qué sirve la casa, de quién es y por qué los huéspedes no van al palacio. El dibujo, las medidas, las salas y la gente que vive en ella son una reconstrucción.",
+  "inicio": "#/arabel/dragonsrest",
+  "ciudad": {
+   "plano": "arabel",
+   "nombre": "Arabel",
+   "articulo": "Geografía/Ciudades/Arabel",
+   "marca": [
+    3654,
+    1882
+   ],
+   "metros": 80
+  },
+  "rutas": {
+   "Por qué no duermen en el palacio": [
+    "edificio/pb/vestibulo",
+    "el vestíbulo"
+   ]
+  },
+  "salas_antes_de": "Las guardas del palacio",
+  "en": {
+   "nombre": "The Dragon's Rest",
+   "articulo": "Geography/Establishments/Arabel/Shops and Trades/The Dragon's Rest",
+   "antes_de": "Why they do not sleep at the palace",
+   "titulo": "Inside The Dragon's Rest",
+   "nota": "The purpose of the house, who owns it and why guests do not go to the palace are documented. The drawing, the measurements, the rooms and the people who live in it are a reconstruction.",
+   "ciudad": {
+    "articulo": "Geography/Cities/Arabel"
+   },
+   "rutas": {
+    "Why they do not sleep at the palace": [
+     "edificio/pb/vestibulo",
+     "the entrance hall"
+    ]
+   },
+   "salas_antes_de": "The palace wards"
+  }
+ },
+ "arabel-shassra": {
+  "nombre": "Shassra's",
+  "articulo": "Geografía/Establecimientos/Arabel/Posadas y tabernas/Shassra's",
+  "antes_de": "Quién lo lleva y para quién",
+  "titulo": "Shassra's por dentro",
+  "nota": "Están documentados los precios, los dos tipos de cuarto, el baño, lo que viene con el cuarto y la clientela, pero no la planta del edificio. El dibujo, las medidas y el reparto de las salas son una reconstrucción.",
+  "inicio": "#/arabel/shassra",
+  "ciudad": {
+   "plano": "arabel",
+   "nombre": "Arabel",
+   "articulo": "Geografía/Ciudades/Arabel",
+   "marca": [
+    2641,
+    1794
+   ],
+   "metros": 40
+  },
+  "rutas": {
+   "El local y su oficio": [
+    "edificio/p1/privado-7",
+    "un cuarto privado"
+   ],
+   "Quién lo lleva y para quién": [
+    "edificio/pb/sala-de-entrada",
+    "la sala de entrada"
+   ]
+  },
+  "salas_antes_de": "Precios y servicios",
+  "en": {
+   "nombre": "Shassra's",
+   "articulo": "Geography/Establishments/Arabel/Inns and Taverns/Shassra's",
+   "antes_de": "Who runs it and for whom",
+   "titulo": "Inside Shassra's",
+   "nota": "The prices, the two kinds of room, the bath, what comes with a room and the clientele are documented, but the floor plan of the building is not. The drawing, the measurements and the layout of the rooms are a reconstruction.",
+   "ciudad": {
+    "articulo": "Geography/Cities/Arabel"
+   },
+   "rutas": {
+    "The house and its trade": [
+     "edificio/p1/privado-7",
+     "a private room"
+    ],
+    "Who runs it and for whom": [
+     "edificio/pb/sala-de-entrada",
+     "the front room"
+    ]
+   },
+   "salas_antes_de": "Prices and services"
+  }
  }
 }
