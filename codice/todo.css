@@ -421,8 +421,7 @@ body>#cl-cabecera{display:none!important}
 #mapa-reino{margin:0;--light:var(--bg)}
 #mapa-reino .mapa-lienzo{height:min(78svh,1000px);max-height:none;aspect-ratio:auto}
 @media(max-width:760px){#mapa-reino .mapa-lienzo{height:max(300px,82vw)}}
-:root[data-theme=dark] #mapa-reino .mapa-lienzo{background:#191226;border-color:#dcb86a;box-shadow:inset 0 0 0 3px #191226,inset 0 0 0 4px #b08d3c}
-:root[data-theme=dark] #mapa-reino :is(.leaflet-overlay-pane,.leaflet-marker-pane){filter:invert(1) hue-rotate(180deg)}
+/* el mapa se ve igual en claro y en oscuro (pedido del usuario, 2026-12-27) */
 
 /* mapas chicos: siempre con los colores normales del mapa */
 .mini-svg{color-scheme:light}

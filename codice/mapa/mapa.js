@@ -180,10 +180,9 @@
     const capaTrazos = { alternarZona() {} } // se completa más abajo, cuando se dibujan los trazos
     const map = L.map(lienzo, { crs: L.CRS.Simple, zoomSnap: 0, zoomDelta: 0.5, wheelPxPerZoomLevel: 120, attributionControl: false })
     const lim = L.latLngBounds(map.unproject([0, H], Z), map.unproject([W, 0], Z))
-    // maqueta: una sola lámina en vez de cuadrados, con versión clara y oscura
-    const lamina = () => BASE + (document.documentElement.dataset.theme === "dark" ? "fondo-oscuro.webp" : "fondo-claro.webp")
+    // una sola lámina en vez de cuadrados; la misma en claro y en oscuro (pedido del usuario, 2026-12-27)
+    const lamina = () => BASE + "fondo-claro.webp"
     const capaFondo = L.imageOverlay(lamina(), lim, { pane: "tilePane" }).addTo(map)
-    new MutationObserver(() => capaFondo.setUrl(lamina())).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] })
     map.fitBounds(lim)
     map.setMinZoom(map.getZoom())
     map.setMaxZoom(Z + 1.5)

@@ -896,5 +896,328 @@
    "salas_antes_de": "Rumors",
    "salas_titulo": "The yards, room by room"
   }
+ },
+ "arabel-hungry": {
+  "nombre": "The Hungry Man",
+  "articulo": "Geografía/Establecimientos/Arabel/Posadas y tabernas/The Hungry Man",
+  "antes_de": "Las dos puertas",
+  "titulo": "The Hungry Man por dentro",
+  "nota": "Están documentados el gran almacén, las mesas de caballete, la fila, las ollas tapadas y la puerta de la cocina, y también el cuarto de Zehla y la entrada trasera de 1358, pero no la planta del edificio. El dibujo, las medidas y el reparto de las salas son una reconstrucción.",
+  "inicio": "#/arabel/hungry",
+  "ciudad": {
+   "plano": "arabel",
+   "nombre": "Arabel",
+   "articulo": "Geografía/Ciudades/Arabel",
+   "marca": [
+    1928,
+    2163
+   ],
+   "metros": 56
+  },
+  "rutas": {
+   "Las dos puertas": [
+    "edificio/pb/cocina",
+    "la cocina"
+   ],
+   "Entre los bancos": [
+    "edificio/pb/salon",
+    "el salón"
+   ],
+   "El cuarto de Zehla": [
+    "edificio/pb/cuarto-de-zehla",
+    "el cuarto de Zehla"
+   ]
+  },
+  "salas_antes_de": "El cuarto de Zehla",
+  "en": {
+   "nombre": "The Hungry Man",
+   "articulo": "Geography/Establishments/Arabel/Inns and Taverns/The Hungry Man",
+   "antes_de": "The two doors",
+   "titulo": "Inside The Hungry Man",
+   "nota": "The large warehouse, the trestle tables, the line, the covered crocks and the kitchen door are documented, and so are Zehla's room and the rear entrance of 1358, but the floor plan of the building is not. The drawing, the measurements and the layout of the rooms are a reconstruction.",
+   "ciudad": {
+    "articulo": "Geography/Cities/Arabel"
+   },
+   "rutas": {
+    "The two doors": [
+     "edificio/pb/cocina",
+     "the kitchen"
+    ],
+    "Among the benches": [
+     "edificio/pb/salon",
+     "the hall"
+    ],
+    "Zehla’s room": [
+     "edificio/pb/cuarto-de-zehla",
+     "Zehla's room"
+    ]
+   },
+   "salas_antes_de": "Zehla’s room"
+  }
+ },
+ "arabel-goose": {
+  "nombre": "The Wild Goose",
+  "articulo": "Geografía/Establecimientos/Arabel/Posadas y tabernas/The Wild Goose",
+  "antes_de": "El local y su oficio",
+  "titulo": "The Wild Goose por dentro",
+  "nota": "Están documentados el mal estado de la posada, su lugar junto al muro este, Shult y sus hijas, los desvanes, los sótanos y los encargos, pero no la planta del edificio. El dibujo, las medidas y el reparto de las salas son una reconstrucción.",
+  "inicio": "#/arabel/goose",
+  "ciudad": {
+   "plano": "arabel",
+   "nombre": "Arabel",
+   "articulo": "Geografía/Ciudades/Arabel",
+   "marca": [
+    4329,
+    2306
+   ],
+   "metros": 36
+  },
+  "rutas": {
+   "El local y su oficio": [
+    "edificio/pb/cuarto-de-los-pedidos",
+    "el cuarto de los pedidos"
+   ],
+   "Quién lo lleva": [
+    "edificio/pb/cuarto-de-shult",
+    "el cuarto de Shult"
+   ]
+  },
+  "salas_antes_de": "Precios y servicios",
+  "en": {
+   "nombre": "The Wild Goose",
+   "articulo": "Geography/Establishments/Arabel/Inns and Taverns/The Wild Goose",
+   "antes_de": "The place and its trade",
+   "titulo": "Inside The Wild Goose",
+   "nota": "The poor state of the inn, its place by the east wall, Shult and his daughters, the attics, the cellars and the orders are documented, but the floor plan of the building is not. The drawing, the measurements and the layout of the rooms are a reconstruction.",
+   "ciudad": {
+    "articulo": "Geography/Cities/Arabel"
+   },
+   "rutas": {
+    "The place and its trade": [
+     "edificio/pb/cuarto-de-los-pedidos",
+     "the order room"
+    ],
+    "Who runs it": [
+     "edificio/pb/cuarto-de-shult",
+     "Shult's room"
+    ]
+   },
+   "salas_antes_de": "Prices and services"
+  }
+ },
+ "arabel-serpent": {
+  "nombre": "The World Serpent Inn",
+  "fuera": true,
+  "articulo": "Geografía/Establecimientos/Arabel/Posadas y tabernas/The World Serpent Inn",
+  "antes_de": "El local y su oficio",
+  "titulo": "The World Serpent Inn, hasta donde deja ver la niebla",
+  "nota": "Están documentados el pasaje, las puertas, la niebla, los pilares, el haz de luz y la barra en anillo, pero no el tamaño de la sala ni sus paredes: por eso el dibujo no tiene borde. Las medidas y las cantidades son una reconstrucción.",
+  "inicio": "#/arabel/serpent",
+  "ciudad": {
+   "plano": "arabel",
+   "nombre": "Arabel",
+   "articulo": "Geografía/Ciudades/Arabel",
+   "marca": [
+    4329,
+    2306
+   ],
+   "metros": 36
+  },
+  "rutas": {
+   "El local y su oficio": [
+    "sala/pb/las-puertas",
+    "las puertas"
+   ],
+   "Quién lo lleva": [
+    "sala/pb/la-barra",
+    "la barra"
+   ]
+  },
+  "en": {
+   "nombre": "The World Serpent Inn",
+   "articulo": "Geography/Establishments/Arabel/Inns and Taverns/The World Serpent Inn",
+   "antes_de": "The premises and its trade",
+   "titulo": "The World Serpent Inn, as far as the mist allows",
+   "nota": "The passage, the doors, the mist, the pillars, the shaft of light and the ring-shaped bar are documented, but the size of the room and its walls are not, which is why the drawing has no edge. The measurements and numbers are a reconstruction.",
+   "ciudad": {
+    "articulo": "Geography/Cities/Arabel"
+   },
+   "rutas": {
+    "The premises and its trade": [
+     "sala/pb/las-puertas",
+     "the doors"
+    ],
+    "Who runs it": [
+     "sala/pb/la-barra",
+     "the bar"
+    ]
+   }
+  }
+ },
+ "arabel-elfskull": {
+  "nombre": "The Elfskull Inn",
+  "articulo": "Geografía/Establecimientos/Arabel/Posadas y tabernas/The Elfskull Inn",
+  "antes_de": "Quién lo lleva",
+  "titulo": "The Elfskull Inn por dentro",
+  "nota": "Están documentados el cráneo del vestíbulo, los cuartos revestidos de madera, la magia de la temperatura y las oficinas de Asheyron, pero no la planta del edificio. El dibujo, las medidas y el reparto de las salas son una reconstrucción.",
+  "inicio": "#/arabel/elfskull",
+  "ciudad": {
+   "plano": "arabel",
+   "nombre": "Arabel",
+   "articulo": "Geografía/Ciudades/Arabel",
+   "marca": [
+    3191,
+    3448
+   ],
+   "metros": 60
+  },
+  "rutas": {
+   "El local y su oficio": [
+    "edificio/pb/vestibulo",
+    "el vestíbulo"
+   ],
+   "Quién lo lleva": [
+    "edificio/pb/despacho-de-asheyron",
+    "el despacho de Asheyron"
+   ]
+  },
+  "salas_antes_de": "Precios y servicios",
+  "en": {
+   "nombre": "The Elfskull Inn",
+   "articulo": "Geography/Establishments/Arabel/Inns and Taverns/The Elfskull Inn",
+   "antes_de": "Who runs it",
+   "titulo": "Inside The Elfskull Inn",
+   "nota": "The skull in the foyer, the paneled rooms, the temperature magic and Asheyron's offices are documented, but the floor plan of the building is not. The drawing, the measurements and the layout of the rooms are a reconstruction.",
+   "ciudad": {
+    "articulo": "Geography/Cities/Arabel"
+   },
+   "rutas": {
+    "The inn and its trade": [
+     "edificio/pb/vestibulo",
+     "the foyer"
+    ],
+    "Who runs it": [
+     "edificio/pb/despacho-de-asheyron",
+     "Asheyron's study"
+    ]
+   },
+   "salas_antes_de": "Prices and services"
+  }
+ },
+ "arabel-ninefires": {
+  "nombre": "The Nine Fires",
+  "articulo": "Geografía/Establecimientos/Arabel/Posadas y tabernas/The Nine Fires",
+  "antes_de": "Quién lo lleva",
+  "titulo": "The Nine Fires por dentro",
+  "nota": "Están documentados los hogares de la sala común y de los pasillos, los montaplatos, el mago vigía, los libros y la suite de Thurbrand, pero no la planta del edificio ni cuántos hogares hay en cada lugar. El dibujo, las medidas, el reparto de los nueve fuegos y las salas son una reconstrucción.",
+  "inicio": "#/arabel/ninefires",
+  "ciudad": {
+   "plano": "arabel",
+   "nombre": "Arabel",
+   "articulo": "Geografía/Ciudades/Arabel",
+   "marca": [
+    3935,
+    2825
+   ],
+   "metros": 56
+  },
+  "rutas": {
+   "El local y su oficio": [
+    "edificio/pb/sala-comun",
+    "la sala común"
+   ],
+   "Quién lo lleva": [
+    "edificio/p2/suite-de-thurbrand-sala",
+    "la suite de Thurbrand"
+   ]
+  },
+  "salas_antes_de": "Precios y servicios",
+  "en": {
+   "nombre": "The Nine Fires",
+   "articulo": "Geography/Establishments/Arabel/Inns and Taverns/The Nine Fires",
+   "antes_de": "Who runs it",
+   "titulo": "Inside The Nine Fires",
+   "nota": "The hearths of the common room and the halls, the dumbwaiters, the firewatcher wizard, the books and Thurbrand's suite are documented, but the floor plan of the building is not, nor how many hearths stand in each place. The drawing, the measurements, the placing of the nine fires and the rooms are a reconstruction.",
+   "ciudad": {
+    "articulo": "Geography/Cities/Arabel"
+   },
+   "rutas": {
+    "The place and its trade": [
+     "edificio/pb/sala-comun",
+     "the common room"
+    ],
+    "Who runs it": [
+     "edificio/p2/suite-de-thurbrand-sala",
+     "Thurbrand's suite"
+    ]
+   },
+   "salas_antes_de": "Prices and services"
+  }
+ },
+ "arabel-elhazir": {
+  "nombre": "Elhazir's Exotica",
+  "articulo": "Geografía/Establecimientos/Arabel/Tiendas y oficios/Elhazir's Exotica",
+  "antes_de": "El local y su oficio",
+  "titulo": "Elhazir's Exotica por dentro",
+  "nota": "Están documentadas las vitrinas, las alfombras, las seis hijas que atienden, varias de las piezas y la trastienda cerrada, pero no la planta del edificio ni dónde vive la familia. El dibujo, las medidas, la vivienda y el reparto de las salas son una reconstrucción.",
+  "inicio": "#/arabel/elhazir",
+  "ciudad": {
+   "plano": "arabel",
+   "nombre": "Arabel",
+   "articulo": "Geografía/Ciudades/Arabel",
+   "marca": [
+    3169,
+    2499
+   ],
+   "metros": 50
+  },
+  "rutas": {
+   "El local y su oficio": [
+    "edificio/pb/tienda",
+    "la tienda"
+   ],
+   "Quién lo lleva": [
+    "edificio/p2/sala-de-las-hermanas",
+    "la sala de las hermanas"
+   ],
+   "Clientela": [
+    "edificio/pb/oficina-de-tasacion",
+    "la oficina de tasación"
+   ],
+   "Rumores": [
+    "edificio/pb/trastienda",
+    "la trastienda"
+   ]
+  },
+  "salas_antes_de": "Quién lo lleva",
+  "en": {
+   "nombre": "Elhazir's Exotica",
+   "articulo": "Geography/Establishments/Arabel/Shops and Trades/Elhazir's Exotica",
+   "antes_de": "The shop and its trade",
+   "titulo": "Inside Elhazir's Exotica",
+   "nota": "The display cases, the carpets, the six daughters who run the shop, several of the pieces and the locked back room are documented, but the floor plan of the building and where the family lives are not. The drawing, the measurements, the living quarters and the layout of the rooms are a reconstruction.",
+   "ciudad": {
+    "articulo": "Geography/Cities/Arabel"
+   },
+   "rutas": {
+    "The shop and its trade": [
+     "edificio/pb/tienda",
+     "the shop"
+    ],
+    "Who runs it": [
+     "edificio/p2/sala-de-las-hermanas",
+     "the sisters' sitting room"
+    ],
+    "Clientele": [
+     "edificio/pb/oficina-de-tasacion",
+     "the appraisal office"
+    ],
+    "Rumors": [
+     "edificio/pb/trastienda",
+     "the back room"
+    ]
+   },
+   "salas_antes_de": "Who runs it"
+  }
  }
 }
