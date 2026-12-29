@@ -1499,5 +1499,215 @@
    },
    "salas_antes_de": "Prices and services"
   }
+ },
+ "arabel-lliira": {
+  "nombre": "Santuario de Lliira",
+  "articulo": "Geografía/Establecimientos/Arabel/Templos/Shrine to Lliira (Arabel)",
+  "antes_de": "Armas bajo las flores",
+  "titulo": "El santuario de Lliira por dentro",
+  "nota": "Está documentado que el santuario existe, dónde queda y que ardió en 1371 DR, pero no cómo es por dentro. El dibujo, las medidas, las salas, el terreno y la gente son una reconstrucción, a partir de cómo se honra a Lliira en otras partes.",
+  "inicio": "#/arabel/lliira",
+  "ciudad": {
+   "plano": "arabel",
+   "nombre": "Arabel",
+   "articulo": "Geografía/Ciudades/Arabel",
+   "marca": [
+    2747,
+    1889
+   ],
+   "metros": 64
+  },
+  "rutas": {
+   "Armas bajo las flores": [
+    "edificio/pb/sala-de-baile",
+    "la sala de baile"
+   ]
+  },
+  "salas_antes_de": "El fuego de 1371",
+  "en": {
+   "nombre": "Shrine to Lliira",
+   "articulo": "Geography/Establishments/Arabel/Temples/Shrine to Lliira (Arabel)",
+   "antes_de": "Weapons beneath the flowers",
+   "titulo": "Inside the shrine to Lliira",
+   "nota": "It is documented that the shrine exists, where it stands and that it burned in 1371 DR, but not what it looks like inside. The drawing, the measurements, the rooms, the grounds and the people are a reconstruction, based on how Lliira is honored elsewhere.",
+   "ciudad": {
+    "articulo": "Geography/Cities/Arabel"
+   },
+   "rutas": {
+    "Weapons beneath the flowers": [
+     "edificio/pb/sala-de-baile",
+     "the dance hall"
+    ]
+   },
+   "salas_antes_de": "The fire of 1371"
+  }
+ },
+ "arabel-helm": {
+  "nombre": "Santuario de Helm",
+  "articulo": "Geografía/Establecimientos/Arabel/Templos/Shrine to Helm (Arabel)",
+  "antes_de": "El arma en el aire",
+  "titulo": "El santuario de Helm por dentro",
+  "nota": "Está documentado que el santuario existe, dónde queda y que ardió en 1371 DR, pero no cómo es por dentro. El dibujo, las medidas, las salas, el terreno y la gente son una reconstrucción, a partir de cómo se honra a Helm en otras partes.",
+  "inicio": "#/arabel/helm",
+  "ciudad": {
+   "plano": "arabel",
+   "nombre": "Arabel",
+   "articulo": "Geografía/Ciudades/Arabel",
+   "marca": [
+    3598,
+    2210
+   ],
+   "metros": 64
+  },
+  "rutas": {
+   "El arma en el aire": [
+    "edificio/pb/sala-del-altar",
+    "la sala del altar"
+   ]
+  },
+  "salas_antes_de": "El fuego de 1371",
+  "en": {
+   "nombre": "Shrine to Helm",
+   "articulo": "Geography/Establishments/Arabel/Temples/Shrine to Helm (Arabel)",
+   "antes_de": "The weapon in the air",
+   "titulo": "Inside the shrine to Helm",
+   "nota": "It is documented that the shrine exists, where it stands and that it burned in 1371 DR, but not what it looks like inside. The drawing, the measurements, the rooms, the grounds and the people are a reconstruction, based on how Helm is honored elsewhere.",
+   "ciudad": {
+    "articulo": "Geography/Cities/Arabel"
+   },
+   "rutas": {
+    "The weapon in the air": [
+     "edificio/pb/sala-del-altar",
+     "the altar hall"
+    ]
+   },
+   "salas_antes_de": "The fire of 1371"
+  }
+ },
+ "arabel-milil": {
+  "nombre": "Santuario de Milil",
+  "articulo": "Geografía/Establecimientos/Arabel/Templos/Shrine to Milil (Arabel)",
+  "antes_de": "Coros y laúdes",
+  "titulo": "El santuario de Milil por dentro",
+  "nota": "Está documentado que el santuario existe, dónde queda, pero no cómo es por dentro. El dibujo, las medidas, las salas, el terreno y la gente son una reconstrucción, a partir de cómo se honra a Milil en otras partes.",
+  "inicio": "#/arabel/milil",
+  "ciudad": {
+   "plano": "arabel",
+   "nombre": "Arabel",
+   "articulo": "Geografía/Ciudades/Arabel",
+   "marca": [
+    2690,
+    2071
+   ],
+   "metros": 64
+  },
+  "rutas": {
+   "Coros y laúdes": [
+    "edificio/pb/sala-del-coro",
+    "la sala del coro"
+   ]
+  },
+  "salas_antes_de": "La lista de 1371",
+  "en": {
+   "nombre": "Shrine to Milil",
+   "articulo": "Geography/Establishments/Arabel/Temples/Shrine to Milil (Arabel)",
+   "antes_de": "Choirs and lutes",
+   "titulo": "Inside the shrine to Milil",
+   "nota": "It is documented that the shrine exists and where it stands, but not what it looks like inside. The drawing, the measurements, the rooms, the grounds and the people are a reconstruction, based on how Milil is honored elsewhere.",
+   "ciudad": {
+    "articulo": "Geography/Cities/Arabel"
+   },
+   "rutas": {
+    "Choirs and lutes": [
+     "edificio/pb/sala-del-coro",
+     "the choir hall"
+    ]
+   },
+   "salas_antes_de": "The list of 1371"
+  }
+ },
+ "arabel-deneir": {
+  "nombre": "Santuario de Deneir",
+  "articulo": "Geografía/Establecimientos/Arabel/Templos/Shrine to Deneir (Arabel)",
+  "antes_de": "Una carta para quien no sabe escribir",
+  "titulo": "El santuario de Deneir por dentro",
+  "nota": "Está documentado que el santuario existe, dónde queda y que ardió en 1371 DR, pero no cómo es por dentro. El dibujo, las medidas, las salas, el terreno y la gente son una reconstrucción, a partir de cómo se honra a Deneir en otras partes.",
+  "inicio": "#/arabel/deneir",
+  "ciudad": {
+   "plano": "arabel",
+   "nombre": "Arabel",
+   "articulo": "Geografía/Ciudades/Arabel",
+   "marca": [
+    3642,
+    2215
+   ],
+   "metros": 64
+  },
+  "rutas": {
+   "Una carta para quien no sabe escribir": [
+    "edificio/pb/sala-de-lectura",
+    "la sala de lectura"
+   ]
+  },
+  "salas_antes_de": "El fuego de 1371",
+  "en": {
+   "nombre": "Shrine to Deneir",
+   "articulo": "Geography/Establishments/Arabel/Temples/Shrine to Deneir (Arabel)",
+   "antes_de": "A letter for those who cannot write",
+   "titulo": "Inside the shrine to Deneir",
+   "nota": "It is documented that the shrine exists, where it stands and that it burned in 1371 DR, but not what it looks like inside. The drawing, the measurements, the rooms, the grounds and the people are a reconstruction, based on how Deneir is honored elsewhere.",
+   "ciudad": {
+    "articulo": "Geography/Cities/Arabel"
+   },
+   "rutas": {
+    "A letter for those who cannot write": [
+     "edificio/pb/sala-de-lectura",
+     "the reading room"
+    ]
+   },
+   "salas_antes_de": "The fire of 1371"
+  }
+ },
+ "arabel-chauntea": {
+  "nombre": "The Harvest Altar",
+  "articulo": "Geografía/Establecimientos/Arabel/Templos/The Harvest Altar",
+  "antes_de": "Los granjeros de afuera",
+  "titulo": "The Harvest Altar por dentro",
+  "nota": "Está documentado que el santuario existe, dónde queda y que ardió en 1371 DR, pero no cómo es por dentro. El dibujo, las medidas, las salas, el terreno y la gente son una reconstrucción, a partir de cómo se honra a Chauntea en otras partes.",
+  "inicio": "#/arabel/chauntea",
+  "ciudad": {
+   "plano": "arabel",
+   "nombre": "Arabel",
+   "articulo": "Geografía/Ciudades/Arabel",
+   "marca": [
+    3735,
+    2016
+   ],
+   "metros": 64
+  },
+  "rutas": {
+   "Los granjeros de afuera": [
+    "edificio/pb/jardin-del-altar",
+    "el jardín del altar"
+   ]
+  },
+  "salas_antes_de": "El fuego de 1371",
+  "en": {
+   "nombre": "The Harvest Altar",
+   "articulo": "Geography/Establishments/Arabel/Temples/The Harvest Altar",
+   "antes_de": "The farmers beyond the walls",
+   "titulo": "Inside The Harvest Altar",
+   "nota": "It is documented that the shrine exists, where it stands and that it burned in 1371 DR, but not what it looks like inside. The drawing, the measurements, the rooms, the grounds and the people are a reconstruction, based on how Chauntea is honored elsewhere.",
+   "ciudad": {
+    "articulo": "Geography/Cities/Arabel"
+   },
+   "rutas": {
+    "The farmers beyond the walls": [
+     "edificio/pb/jardin-del-altar",
+     "the altar garden"
+    ]
+   },
+   "salas_antes_de": "The fire of 1371"
+  }
  }
 }
