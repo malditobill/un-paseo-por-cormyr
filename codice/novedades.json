@@ -1,0 +1,5567 @@
+{
+"casas-nobles/casa-real/casa-obarskyr": {
+"alta": "2026-11-14T17:35-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "324b0b51def4"
+},
+"casas-nobles/casa-real/index": {
+"alta": "2026-11-14T17:35-03:00",
+"fecha": "2026-11-14T17:35-03:00",
+"huella": "4aebaed46b21"
+},
+"casas-nobles/casas-extintas/casa-aurubaen": {
+"alta": "2026-11-14T17:35-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "f1e2cc1ddf0d"
+},
+"casas-nobles/casas-extintas/casa-goldfeather": {
+"alta": "2026-11-14T17:35-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "6ea84bb021d8"
+},
+"casas-nobles/casas-extintas/casa-hornshield": {
+"alta": "2026-11-14T17:35-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "670c12e6201a"
+},
+"casas-nobles/casas-extintas/casa-illance-(rama-exiliada)": {
+"alta": "2026-11-14T17:35-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "502f3e43ca1f"
+},
+"casas-nobles/casas-extintas/casa-janthrin": {
+"alta": "2026-11-14T17:35-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "2d4322f7acdd"
+},
+"casas-nobles/casas-extintas/casa-kirinar": {
+"alta": "2026-11-14T17:35-03:00",
+"fecha": "2026-12-13T21:44-03:00",
+"huella": "e9be7cb8c249"
+},
+"casas-nobles/casas-extintas/casa-lagarr": {
+"alta": "2026-12-22T19:29-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "fd233d089b79"
+},
+"casas-nobles/casas-extintas/casa-theresparin": {
+"alta": "2026-12-22T19:29-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "052ddf432765"
+},
+"casas-nobles/casas-extintas/index": {
+"alta": "2026-12-22T19:29-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "c0595e602285"
+},
+"casas-nobles/casas-mayores/casa-bleth": {
+"alta": "2026-11-14T17:35-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "efb7c24949c0"
+},
+"casas-nobles/casas-mayores/casa-cormaeril": {
+"alta": "2026-11-14T17:35-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "24548ea698ef"
+},
+"casas-nobles/casas-mayores/casa-dauntinghorn": {
+"alta": "2026-11-14T17:35-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "d8834f363b2d"
+},
+"casas-nobles/casas-mayores/casa-dracohorn": {
+"alta": "2026-11-14T17:35-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "e19a689a90bb"
+},
+"casas-nobles/casas-mayores/casa-emmarask": {
+"alta": "2026-11-14T17:35-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "03029dbee98f"
+},
+"casas-nobles/casas-mayores/casa-hawklin": {
+"alta": "2026-11-14T17:35-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "ad872bdb1a93"
+},
+"casas-nobles/casas-mayores/casa-huntcrown": {
+"alta": "2026-11-14T17:35-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "e43e7cf8b1a4"
+},
+"casas-nobles/casas-mayores/casa-illance": {
+"alta": "2026-11-14T17:35-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "b1e1f24075de"
+},
+"casas-nobles/casas-mayores/casa-marliir": {
+"alta": "2026-11-14T17:35-03:00",
+"fecha": "2026-12-27T02:04-03:00",
+"huella": "7908b09bd27b"
+},
+"casas-nobles/casas-mayores/casa-rowanmantle": {
+"alta": "2026-11-14T17:35-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "435b5ae89d4c"
+},
+"casas-nobles/casas-mayores/casa-wyvernspur": {
+"alta": "2026-11-14T17:35-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "8ae1e2e12545"
+},
+"casas-nobles/casas-mayores/index": {
+"alta": "2026-11-14T17:35-03:00",
+"fecha": "2026-11-14T17:35-03:00",
+"huella": "c9f0d5f16633"
+},
+"casas-nobles/casas-menores/casa-alamber": {
+"alta": "2026-11-14T17:35-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "4d34753932ff"
+},
+"casas-nobles/casas-menores/casa-ambershields": {
+"alta": "2026-11-14T17:35-03:00",
+"fecha": "2026-12-13T21:44-03:00",
+"huella": "6f8fcff4beb2"
+},
+"casas-nobles/casas-menores/casa-aris": {
+"alta": "2026-12-22T19:29-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "ce4a37b4bc75"
+},
+"casas-nobles/casas-menores/casa-aunkspear": {
+"alta": "2026-11-14T17:35-03:00",
+"fecha": "2026-12-13T21:44-03:00",
+"huella": "bb6a18455005"
+},
+"casas-nobles/casas-menores/casa-bogbrook": {
+"alta": "2026-11-14T17:35-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "968b6b9fff00"
+},
+"casas-nobles/casas-menores/casa-braerwinter": {
+"alta": "2026-11-14T17:35-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "1b92850e04ba"
+},
+"casas-nobles/casas-menores/casa-calantar": {
+"alta": "2026-11-14T17:35-03:00",
+"fecha": "2026-12-13T21:44-03:00",
+"huella": "76c2aa161379"
+},
+"casas-nobles/casas-menores/casa-dawninghunt": {
+"alta": "2026-11-14T17:35-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "be3fa8d3e63a"
+},
+"casas-nobles/casas-menores/casa-dheolur": {
+"alta": "2026-11-14T17:35-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "eba99ffa56c8"
+},
+"casas-nobles/casas-menores/casa-ebonhawk": {
+"alta": "2026-12-22T19:29-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "9c6be0a5efc9"
+},
+"casas-nobles/casas-menores/casa-eldroon": {
+"alta": "2026-11-14T17:35-03:00",
+"fecha": "2026-12-13T21:44-03:00",
+"huella": "d43a970a9308"
+},
+"casas-nobles/casas-menores/casa-everet": {
+"alta": "2026-12-22T19:29-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "626d8a273a3a"
+},
+"casas-nobles/casas-menores/casa-goldsword": {
+"alta": "2026-12-22T19:29-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "1620661fc04c"
+},
+"casas-nobles/casas-menores/casa-greatgaunt": {
+"alta": "2026-11-14T17:35-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "51f4611ccbdc"
+},
+"casas-nobles/casas-menores/casa-greenmantle": {
+"alta": "2026-11-14T17:35-03:00",
+"fecha": "2026-12-13T21:44-03:00",
+"huella": "4ce53ef3e0b0"
+},
+"casas-nobles/casas-menores/casa-gyrlond": {
+"alta": "2026-11-14T17:35-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "d469e172b854"
+},
+"casas-nobles/casas-menores/casa-hardcastle": {
+"alta": "2026-11-14T17:35-03:00",
+"fecha": "2026-12-13T21:44-03:00",
+"huella": "3f604d1dd55a"
+},
+"casas-nobles/casas-menores/casa-hornhold": {
+"alta": "2026-11-14T17:35-03:00",
+"fecha": "2026-12-16T17:19-03:00",
+"huella": "b0c7d74c17e7"
+},
+"casas-nobles/casas-menores/casa-huntinghorn": {
+"alta": "2026-12-22T19:29-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "27f224d9475d"
+},
+"casas-nobles/casas-menores/casa-imbranneth": {
+"alta": "2026-11-14T17:35-03:00",
+"fecha": "2026-12-13T21:44-03:00",
+"huella": "b76d5e392f08"
+},
+"casas-nobles/casas-menores/casa-immerdusk": {
+"alta": "2026-11-14T17:35-03:00",
+"fecha": "2026-12-16T17:19-03:00",
+"huella": "e0f76ea189cc"
+},
+"casas-nobles/casas-menores/casa-indesm": {
+"alta": "2026-11-14T17:35-03:00",
+"fecha": "2026-12-16T17:19-03:00",
+"huella": "698e9be2e254"
+},
+"casas-nobles/casas-menores/casa-indimber": {
+"alta": "2026-11-14T17:35-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "2ea2719b2f6a"
+},
+"casas-nobles/casas-menores/casa-lhal": {
+"alta": "2026-11-14T17:35-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "c22f194cb9c0"
+},
+"casas-nobles/casas-menores/casa-longbrooke": {
+"alta": "2026-11-14T17:35-03:00",
+"fecha": "2026-12-13T21:44-03:00",
+"huella": "6f63f96e2627"
+},
+"casas-nobles/casas-menores/casa-merendil": {
+"alta": "2026-11-14T17:35-03:00",
+"fecha": "2026-12-13T21:44-03:00",
+"huella": "078aafeb5f9a"
+},
+"casas-nobles/casas-menores/casa-morler": {
+"alta": "2026-11-14T17:35-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "c07403e55396"
+},
+"casas-nobles/casas-menores/casa-orthwood": {
+"alta": "2026-12-22T19:29-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "f8eeb4adf89d"
+},
+"casas-nobles/casas-menores/casa-pursenose": {
+"alta": "2026-11-14T17:35-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "513147a483c2"
+},
+"casas-nobles/casas-menores/casa-rallyhorn": {
+"alta": "2026-11-14T17:35-03:00",
+"fecha": "2026-12-13T21:44-03:00",
+"huella": "d0a1e40037b9"
+},
+"casas-nobles/casas-menores/casa-rayburton": {
+"alta": "2026-11-14T17:35-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "e47d50af66b8"
+},
+"casas-nobles/casas-menores/casa-redbow": {
+"alta": "2026-11-14T17:35-03:00",
+"fecha": "2026-12-13T21:44-03:00",
+"huella": "cfb1eee20b8f"
+},
+"casas-nobles/casas-menores/casa-roaringhorn": {
+"alta": "2026-11-14T17:35-03:00",
+"fecha": "2026-12-13T21:44-03:00",
+"huella": "8819fbc36ced"
+},
+"casas-nobles/casas-menores/casa-scatterstars": {
+"alta": "2026-12-27T01:17-03:00",
+"fecha": "2026-12-27T01:17-03:00",
+"huella": "d34a40595e6e"
+},
+"casas-nobles/casas-menores/casa-scoril": {
+"alta": "2026-11-14T17:35-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "0e6bd66b47ad"
+},
+"casas-nobles/casas-menores/casa-silverhorn": {
+"alta": "2026-11-14T17:35-03:00",
+"fecha": "2026-12-13T21:44-03:00",
+"huella": "deb53795564d"
+},
+"casas-nobles/casas-menores/casa-silversword": {
+"alta": "2026-11-14T17:35-03:00",
+"fecha": "2026-12-13T21:44-03:00",
+"huella": "8d7f6ef674d6"
+},
+"casas-nobles/casas-menores/casa-skatterhawk": {
+"alta": "2026-11-14T17:35-03:00",
+"fecha": "2026-12-18T07:21-03:00",
+"huella": "7fa41c06cb2d"
+},
+"casas-nobles/casas-menores/casa-spurbright": {
+"alta": "2026-11-14T17:35-03:00",
+"fecha": "2026-12-13T21:44-03:00",
+"huella": "fd4d8adf3cd2"
+},
+"casas-nobles/casas-menores/casa-tammarast": {
+"alta": "2026-12-22T19:29-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "ac88da5a960c"
+},
+"casas-nobles/casas-menores/casa-tathcrown": {
+"alta": "2026-12-27T01:17-03:00",
+"fecha": "2026-12-27T01:17-03:00",
+"huella": "71c68c0241b4"
+},
+"casas-nobles/casas-menores/casa-tavernant": {
+"alta": "2026-11-14T17:35-03:00",
+"fecha": "2026-12-13T21:44-03:00",
+"huella": "99e84b43f4e9"
+},
+"casas-nobles/casas-menores/casa-thistle": {
+"alta": "2026-12-22T19:29-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "43094a12731e"
+},
+"casas-nobles/casas-menores/casa-thundersword": {
+"alta": "2026-11-14T17:35-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "70daba497360"
+},
+"casas-nobles/casas-menores/casa-tolon": {
+"alta": "2026-11-14T17:35-03:00",
+"fecha": "2026-12-13T21:44-03:00",
+"huella": "f8d883475b2d"
+},
+"casas-nobles/casas-menores/casa-torchtower": {
+"alta": "2026-11-14T17:35-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "3d8d1aeca652"
+},
+"casas-nobles/casas-menores/casa-turcassan": {
+"alta": "2026-11-14T17:35-03:00",
+"fecha": "2026-12-13T21:44-03:00",
+"huella": "324be717dd74"
+},
+"casas-nobles/casas-menores/casa-wintersun": {
+"alta": "2026-11-14T17:35-03:00",
+"fecha": "2026-12-13T21:44-03:00",
+"huella": "f43924bd6673"
+},
+"casas-nobles/casas-mercantes/casa-baerlear": {
+"alta": "2026-11-14T17:35-03:00",
+"fecha": "2026-12-27T10:03-03:00",
+"huella": "8aa9bde86034"
+},
+"casas-nobles/casas-mercantes/casa-bhela": {
+"alta": "2026-11-14T17:35-03:00",
+"fecha": "2026-12-30T15:43-03:00",
+"huella": "bb9ecb276753"
+},
+"casas-nobles/casas-mercantes/casa-gelzunduth": {
+"alta": "2026-11-14T17:35-03:00",
+"fecha": "2026-12-30T15:43-03:00",
+"huella": "699f1bc5cc4f"
+},
+"casas-nobles/casas-mercantes/casa-hiloar": {
+"alta": "2026-12-22T19:29-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "40bca0695a42"
+},
+"casas-nobles/casas-mercantes/casa-kraliqh": {
+"alta": "2026-11-14T17:35-03:00",
+"fecha": "2026-12-30T15:43-03:00",
+"huella": "bf8435e24569"
+},
+"casas-nobles/casas-mercantes/casa-misrim": {
+"alta": "2026-11-14T17:35-03:00",
+"fecha": "2026-12-27T10:03-03:00",
+"huella": "5a482e1e534f"
+},
+"casas-nobles/casas-mercantes/casa-nyaril": {
+"alta": "2026-11-14T17:35-03:00",
+"fecha": "2026-12-28T14:08-03:00",
+"huella": "f1db4aa969d4"
+},
+"casas-nobles/casas-mercantes/casa-thond": {
+"alta": "2026-11-14T17:35-03:00",
+"fecha": "2026-12-30T15:43-03:00",
+"huella": "2ace485cab93"
+},
+"casas-nobles/casas-mercantes/dragoneye-dealing-coster": {
+"alta": "2026-11-14T17:35-03:00",
+"fecha": "2026-12-27T17:14-03:00",
+"huella": "a63fa8b0dfbd"
+},
+"casas-nobles/casas-mercantes/index": {
+"alta": "2026-12-22T19:29-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "edff013c08ac"
+},
+"casas-nobles/index": {
+"alta": "2026-11-14T17:35-03:00",
+"fecha": "2026-11-14T17:35-03:00",
+"huella": "80956032cf47"
+},
+"casas-nobles/sangre-real/casa-crownsilver": {
+"alta": "2026-11-14T17:35-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "f2e13e1e5175"
+},
+"casas-nobles/sangre-real/casa-huntsilver": {
+"alta": "2026-11-14T17:35-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "02adaf9f59f1"
+},
+"casas-nobles/sangre-real/casa-truesilver": {
+"alta": "2026-11-14T17:35-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "c5ba72ce5b5c"
+},
+"casas-nobles/sangre-real/index": {
+"alta": "2026-11-14T17:35-03:00",
+"fecha": "2026-11-14T17:35-03:00",
+"huella": "baaba13ce278"
+},
+"criaturas-y-objetos/bestiario/abeja-gigante": {
+"alta": "2026-11-25T23:58-03:00",
+"fecha": "2026-11-25T23:58-03:00",
+"huella": "ef23b8e4078f"
+},
+"criaturas-y-objetos/bestiario/aberraciones/athach": {
+"alta": "2026-11-26T22:33-03:00",
+"fecha": "2026-11-26T22:33-03:00",
+"huella": "3a4052b8c0b6"
+},
+"criaturas-y-objetos/bestiario/aberraciones/bocón-barbotante": {
+"alta": "2026-11-26T22:33-03:00",
+"fecha": "2026-11-26T22:33-03:00",
+"huella": "790a210fae26"
+},
+"criaturas-y-objetos/bestiario/aberraciones/chuul": {
+"alta": "2026-11-26T22:33-03:00",
+"fecha": "2026-11-26T22:33-03:00",
+"huella": "e56e5284bea4"
+},
+"criaturas-y-objetos/bestiario/aberraciones/ettercap": {
+"alta": "2026-11-26T22:33-03:00",
+"fecha": "2026-11-26T22:33-03:00",
+"huella": "4fae0c038048"
+},
+"criaturas-y-objetos/bestiario/aberraciones/monstruo-corrosivo": {
+"alta": "2026-11-26T22:33-03:00",
+"fecha": "2026-11-26T22:33-03:00",
+"huella": "2abe7a6a4e1e"
+},
+"criaturas-y-objetos/bestiario/aberraciones/mímico": {
+"alta": "2026-11-26T22:33-03:00",
+"fecha": "2026-11-26T22:33-03:00",
+"huella": "13b201219b0e"
+},
+"criaturas-y-objetos/bestiario/aberraciones/naga-acuática": {
+"alta": "2026-11-26T22:33-03:00",
+"fecha": "2026-11-26T22:33-03:00",
+"huella": "9ee3d9f17f61"
+},
+"criaturas-y-objetos/bestiario/aberraciones/naga-espiritual": {
+"alta": "2026-11-26T22:33-03:00",
+"fecha": "2026-11-26T22:33-03:00",
+"huella": "74b3e2347c8a"
+},
+"criaturas-y-objetos/bestiario/aberraciones/naga-guardiana": {
+"alta": "2026-11-26T22:33-03:00",
+"fecha": "2026-11-26T22:33-03:00",
+"huella": "6d6b428e1a49"
+},
+"criaturas-y-objetos/bestiario/aberraciones/naga-oscura": {
+"alta": "2026-11-26T22:33-03:00",
+"fecha": "2026-11-26T22:33-03:00",
+"huella": "8f8fd72c866b"
+},
+"criaturas-y-objetos/bestiario/acechador-invisible": {
+"alta": "2026-11-25T23:58-03:00",
+"fecha": "2026-11-25T23:58-03:00",
+"huella": "58bcefa6dabc"
+},
+"criaturas-y-objetos/bestiario/achaierai": {
+"alta": "2026-11-25T23:58-03:00",
+"fecha": "2026-11-25T23:58-03:00",
+"huella": "f64296b8c2a1"
+},
+"criaturas-y-objetos/bestiario/ajenos/achaierai": {
+"alta": "2026-11-26T22:33-03:00",
+"fecha": "2026-11-26T22:33-03:00",
+"huella": "f64296b8c2a1"
+},
+"criaturas-y-objetos/bestiario/ajenos/barghest": {
+"alta": "2026-11-26T22:33-03:00",
+"fecha": "2026-11-26T22:33-03:00",
+"huella": "6ece8d29916d"
+},
+"criaturas-y-objetos/bestiario/ajenos/can-infernal": {
+"alta": "2026-11-26T22:33-03:00",
+"fecha": "2026-11-26T22:33-03:00",
+"huella": "84d311406527"
+},
+"criaturas-y-objetos/bestiario/ajenos/couatl": {
+"alta": "2026-11-26T22:33-03:00",
+"fecha": "2026-11-26T22:33-03:00",
+"huella": "caaa1177f36d"
+},
+"criaturas-y-objetos/bestiario/ajenos/djinn": {
+"alta": "2026-11-26T22:33-03:00",
+"fecha": "2026-11-26T22:33-03:00",
+"huella": "2062f9bc1d30"
+},
+"criaturas-y-objetos/bestiario/ajenos/rakshasa": {
+"alta": "2026-11-26T22:33-03:00",
+"fecha": "2026-11-26T22:33-03:00",
+"huella": "0c44c0cce8e9"
+},
+"criaturas-y-objetos/bestiario/ajenos/saga-nocturna": {
+"alta": "2026-11-26T22:33-03:00",
+"fecha": "2026-11-26T22:33-03:00",
+"huella": "d2cefb37f24d"
+},
+"criaturas-y-objetos/bestiario/ajenos/salamandra": {
+"alta": "2026-11-26T22:33-03:00",
+"fecha": "2026-11-26T22:33-03:00",
+"huella": "52c9ed28931c"
+},
+"criaturas-y-objetos/bestiario/ajenos/salamandra-noble": {
+"alta": "2026-11-26T22:33-03:00",
+"fecha": "2026-11-26T22:33-03:00",
+"huella": "d38312c60213"
+},
+"criaturas-y-objetos/bestiario/ajenos/titán": {
+"alta": "2026-11-26T22:33-03:00",
+"fecha": "2026-11-26T22:33-03:00",
+"huella": "1b976745d9d5"
+},
+"criaturas-y-objetos/bestiario/ajenos/xorn": {
+"alta": "2026-11-26T22:33-03:00",
+"fecha": "2026-11-26T22:33-03:00",
+"huella": "59998ccdab7f"
+},
+"criaturas-y-objetos/bestiario/ajenos/xorn-corriente": {
+"alta": "2026-11-26T22:33-03:00",
+"fecha": "2026-11-26T22:33-03:00",
+"huella": "225b19e151b3"
+},
+"criaturas-y-objetos/bestiario/allip": {
+"alta": "2026-11-25T23:58-03:00",
+"fecha": "2026-11-25T23:58-03:00",
+"huella": "e7f316e46d01"
+},
+"criaturas-y-objetos/bestiario/animales/bisonte": {
+"alta": "2026-11-26T22:33-03:00",
+"fecha": "2026-11-26T22:33-03:00",
+"huella": "fa5d647808e1"
+},
+"criaturas-y-objetos/bestiario/animales/búho": {
+"alta": "2026-11-26T22:33-03:00",
+"fecha": "2026-11-26T22:33-03:00",
+"huella": "f711e046daea"
+},
+"criaturas-y-objetos/bestiario/animales/caballo-ligero": {
+"alta": "2026-11-26T22:33-03:00",
+"fecha": "2026-11-26T22:33-03:00",
+"huella": "36082c102a68"
+},
+"criaturas-y-objetos/bestiario/animales/camello": {
+"alta": "2026-11-26T22:33-03:00",
+"fecha": "2026-11-26T22:33-03:00",
+"huella": "444ce7d8b6e7"
+},
+"criaturas-y-objetos/bestiario/animales/cocodrilo-gigante": {
+"alta": "2026-11-26T22:33-03:00",
+"fecha": "2026-11-26T22:33-03:00",
+"huella": "a48a1e1e5763"
+},
+"criaturas-y-objetos/bestiario/animales/comadreja": {
+"alta": "2026-11-26T22:33-03:00",
+"fecha": "2026-11-26T22:33-03:00",
+"huella": "3329309437d9"
+},
+"criaturas-y-objetos/bestiario/animales/comadreja-terrible": {
+"alta": "2026-11-26T22:33-03:00",
+"fecha": "2026-11-26T22:33-03:00",
+"huella": "90413f60949e"
+},
+"criaturas-y-objetos/bestiario/animales/cuervo": {
+"alta": "2026-11-26T22:33-03:00",
+"fecha": "2026-11-26T22:33-03:00",
+"huella": "2eba460556c2"
+},
+"criaturas-y-objetos/bestiario/animales/enjambre-de-murciélagos": {
+"alta": "2026-11-26T22:33-03:00",
+"fecha": "2026-11-26T22:33-03:00",
+"huella": "f0c4d447b555"
+},
+"criaturas-y-objetos/bestiario/animales/enjambre-de-ratas": {
+"alta": "2026-11-26T22:33-03:00",
+"fecha": "2026-11-26T22:33-03:00",
+"huella": "aa12c27584ad"
+},
+"criaturas-y-objetos/bestiario/animales/gato": {
+"alta": "2026-11-26T22:33-03:00",
+"fecha": "2026-11-26T22:33-03:00",
+"huella": "72f378f5daf3"
+},
+"criaturas-y-objetos/bestiario/animales/glotón": {
+"alta": "2026-11-26T22:33-03:00",
+"fecha": "2026-11-26T22:33-03:00",
+"huella": "27287c83b3c9"
+},
+"criaturas-y-objetos/bestiario/animales/glotón-terrible": {
+"alta": "2026-11-26T22:33-03:00",
+"fecha": "2026-11-26T22:33-03:00",
+"huella": "1113dc27ab90"
+},
+"criaturas-y-objetos/bestiario/animales/halcón": {
+"alta": "2026-11-26T22:33-03:00",
+"fecha": "2026-11-26T22:33-03:00",
+"huella": "e992ad5a79bd"
+},
+"criaturas-y-objetos/bestiario/animales/jabalí": {
+"alta": "2026-11-26T22:33-03:00",
+"fecha": "2026-11-26T22:33-03:00",
+"huella": "b8eafc2a9989"
+},
+"criaturas-y-objetos/bestiario/animales/jabalí-terrible": {
+"alta": "2026-11-26T22:33-03:00",
+"fecha": "2026-11-26T22:33-03:00",
+"huella": "6ebadc1f6f82"
+},
+"criaturas-y-objetos/bestiario/animales/leopardo": {
+"alta": "2026-11-26T22:33-03:00",
+"fecha": "2026-11-26T22:33-03:00",
+"huella": "27561efe7e27"
+},
+"criaturas-y-objetos/bestiario/animales/león-terrible": {
+"alta": "2026-11-26T22:33-03:00",
+"fecha": "2026-11-26T22:33-03:00",
+"huella": "1bb714625d49"
+},
+"criaturas-y-objetos/bestiario/animales/lobo": {
+"alta": "2026-11-26T22:33-03:00",
+"fecha": "2026-11-26T22:33-03:00",
+"huella": "abcdb5ef442e"
+},
+"criaturas-y-objetos/bestiario/animales/lobo-terrible": {
+"alta": "2026-11-26T22:33-03:00",
+"fecha": "2026-11-26T22:33-03:00",
+"huella": "bac78141985d"
+},
+"criaturas-y-objetos/bestiario/animales/murciélago": {
+"alta": "2026-11-26T22:33-03:00",
+"fecha": "2026-11-26T22:33-03:00",
+"huella": "795f380c2e6f"
+},
+"criaturas-y-objetos/bestiario/animales/murciélago-terrible": {
+"alta": "2026-11-26T22:33-03:00",
+"fecha": "2026-11-26T22:33-03:00",
+"huella": "d02d0a6dae36"
+},
+"criaturas-y-objetos/bestiario/animales/oso-negro": {
+"alta": "2026-11-26T22:33-03:00",
+"fecha": "2026-11-26T22:33-03:00",
+"huella": "b4dff118223e"
+},
+"criaturas-y-objetos/bestiario/animales/oso-pardo": {
+"alta": "2026-11-26T22:33-03:00",
+"fecha": "2026-11-26T22:33-03:00",
+"huella": "2caaaf90dfb4"
+},
+"criaturas-y-objetos/bestiario/animales/oso-terrible": {
+"alta": "2026-11-26T22:33-03:00",
+"fecha": "2026-11-26T22:33-03:00",
+"huella": "e288b2fd679d"
+},
+"criaturas-y-objetos/bestiario/animales/perro-de-guerra": {
+"alta": "2026-11-26T22:33-03:00",
+"fecha": "2026-11-26T22:33-03:00",
+"huella": "25c2cbda92e5"
+},
+"criaturas-y-objetos/bestiario/animales/perro-de-monta": {
+"alta": "2026-11-26T22:33-03:00",
+"fecha": "2026-11-26T22:33-03:00",
+"huella": "65f5597f7119"
+},
+"criaturas-y-objetos/bestiario/animales/rata": {
+"alta": "2026-11-26T22:33-03:00",
+"fecha": "2026-11-26T22:33-03:00",
+"huella": "9c4ea8d1515d"
+},
+"criaturas-y-objetos/bestiario/animales/rata-terrible": {
+"alta": "2026-11-26T22:33-03:00",
+"fecha": "2026-11-26T22:33-03:00",
+"huella": "fe5e0a1dadf7"
+},
+"criaturas-y-objetos/bestiario/animales/roc": {
+"alta": "2026-11-26T22:33-03:00",
+"fecha": "2026-11-26T22:33-03:00",
+"huella": "5790606ce450"
+},
+"criaturas-y-objetos/bestiario/animales/tejón": {
+"alta": "2026-11-26T22:33-03:00",
+"fecha": "2026-11-26T22:33-03:00",
+"huella": "901404a2180c"
+},
+"criaturas-y-objetos/bestiario/animales/tejón-terrible": {
+"alta": "2026-11-26T22:33-03:00",
+"fecha": "2026-11-26T22:33-03:00",
+"huella": "4686547170e6"
+},
+"criaturas-y-objetos/bestiario/animales/tigre": {
+"alta": "2026-11-26T22:33-03:00",
+"fecha": "2026-11-26T22:33-03:00",
+"huella": "d67ebcf662d3"
+},
+"criaturas-y-objetos/bestiario/animales/tigre-terrible": {
+"alta": "2026-11-26T22:33-03:00",
+"fecha": "2026-11-26T22:33-03:00",
+"huella": "4d129dc003e4"
+},
+"criaturas-y-objetos/bestiario/animales/víbora-mediana": {
+"alta": "2026-11-26T22:33-03:00",
+"fecha": "2026-11-26T22:33-03:00",
+"huella": "6e04b1f68375"
+},
+"criaturas-y-objetos/bestiario/animales/águila": {
+"alta": "2026-11-26T22:33-03:00",
+"fecha": "2026-11-26T22:33-03:00",
+"huella": "7832bdb80c93"
+},
+"criaturas-y-objetos/bestiario/ankheg": {
+"alta": "2026-11-25T23:58-03:00",
+"fecha": "2026-11-25T23:58-03:00",
+"huella": "97bf55350940"
+},
+"criaturas-y-objetos/bestiario/aranea": {
+"alta": "2026-11-25T23:58-03:00",
+"fecha": "2026-11-25T23:58-03:00",
+"huella": "229d317ed837"
+},
+"criaturas-y-objetos/bestiario/araña-de-fase": {
+"alta": "2026-11-25T23:58-03:00",
+"fecha": "2026-11-25T23:58-03:00",
+"huella": "5c510b9239d7"
+},
+"criaturas-y-objetos/bestiario/araña-monstruosa": {
+"alta": "2026-11-25T23:58-03:00",
+"fecha": "2026-11-25T23:58-03:00",
+"huella": "3e04f2b812c8"
+},
+"criaturas-y-objetos/bestiario/araña-monstruosa-colosal": {
+"alta": "2026-11-25T23:58-03:00",
+"fecha": "2026-11-25T23:58-03:00",
+"huella": "6bcbd9746abc"
+},
+"criaturas-y-objetos/bestiario/araña-monstruosa-enorme": {
+"alta": "2026-11-25T23:58-03:00",
+"fecha": "2026-11-25T23:58-03:00",
+"huella": "e3a7a8e8f506"
+},
+"criaturas-y-objetos/bestiario/araña-monstruosa-gigantesca": {
+"alta": "2026-11-25T23:58-03:00",
+"fecha": "2026-11-25T23:58-03:00",
+"huella": "0f26c612b821"
+},
+"criaturas-y-objetos/bestiario/araña-monstruosa-grande": {
+"alta": "2026-11-25T23:58-03:00",
+"fecha": "2026-11-25T23:58-03:00",
+"huella": "966517e2f248"
+},
+"criaturas-y-objetos/bestiario/arpía": {
+"alta": "2026-11-25T23:58-03:00",
+"fecha": "2026-11-25T23:58-03:00",
+"huella": "9739f50b75a9"
+},
+"criaturas-y-objetos/bestiario/athach": {
+"alta": "2026-11-25T23:58-03:00",
+"fecha": "2026-11-25T23:58-03:00",
+"huella": "3a4052b8c0b6"
+},
+"criaturas-y-objetos/bestiario/avispa-gigante": {
+"alta": "2026-11-25T23:58-03:00",
+"fecha": "2026-11-25T23:58-03:00",
+"huella": "ebafc253285a"
+},
+"criaturas-y-objetos/bestiario/barghest": {
+"alta": "2026-11-25T23:58-03:00",
+"fecha": "2026-11-25T23:58-03:00",
+"huella": "6ece8d29916d"
+},
+"criaturas-y-objetos/bestiario/basilisco": {
+"alta": "2026-11-25T23:58-03:00",
+"fecha": "2026-11-25T23:58-03:00",
+"huella": "6fced89eaa42"
+},
+"criaturas-y-objetos/bestiario/behir": {
+"alta": "2026-11-25T23:58-03:00",
+"fecha": "2026-11-25T23:58-03:00",
+"huella": "864298155478"
+},
+"criaturas-y-objetos/bestiario/bestias-mágicas/ankheg": {
+"alta": "2026-11-26T22:33-03:00",
+"fecha": "2026-11-26T22:33-03:00",
+"huella": "97bf55350940"
+},
+"criaturas-y-objetos/bestiario/bestias-mágicas/aranea": {
+"alta": "2026-11-26T22:33-03:00",
+"fecha": "2026-11-26T22:33-03:00",
+"huella": "229d317ed837"
+},
+"criaturas-y-objetos/bestiario/bestias-mágicas/araña-de-fase": {
+"alta": "2026-11-26T22:33-03:00",
+"fecha": "2026-11-26T22:33-03:00",
+"huella": "5c510b9239d7"
+},
+"criaturas-y-objetos/bestiario/bestias-mágicas/basilisco": {
+"alta": "2026-11-26T22:33-03:00",
+"fecha": "2026-11-26T22:33-03:00",
+"huella": "6fced89eaa42"
+},
+"criaturas-y-objetos/bestiario/bestias-mágicas/behir": {
+"alta": "2026-11-26T22:33-03:00",
+"fecha": "2026-11-26T22:33-03:00",
+"huella": "864298155478"
+},
+"criaturas-y-objetos/bestiario/bestias-mágicas/búho-gigante": {
+"alta": "2026-11-26T22:33-03:00",
+"fecha": "2026-11-26T22:33-03:00",
+"huella": "c87a2d1a73a7"
+},
+"criaturas-y-objetos/bestiario/bestias-mágicas/cocatriz": {
+"alta": "2026-11-26T22:33-03:00",
+"fecha": "2026-11-26T22:33-03:00",
+"huella": "2296f48271c7"
+},
+"criaturas-y-objetos/bestiario/bestias-mágicas/desgarrador-gris": {
+"alta": "2026-11-26T22:33-03:00",
+"fecha": "2026-11-26T22:33-03:00",
+"huella": "52fd320e47fa"
+},
+"criaturas-y-objetos/bestiario/bestias-mágicas/digestor": {
+"alta": "2026-11-26T22:33-03:00",
+"fecha": "2026-11-26T22:33-03:00",
+"huella": "b17fdbdab9ef"
+},
+"criaturas-y-objetos/bestiario/bestias-mágicas/dragón-leonino": {
+"alta": "2026-11-26T22:33-03:00",
+"fecha": "2026-11-26T22:33-03:00",
+"huella": "9d3697a01991"
+},
+"criaturas-y-objetos/bestiario/bestias-mágicas/estirge": {
+"alta": "2026-11-26T22:33-03:00",
+"fecha": "2026-11-26T22:33-03:00",
+"huella": "4ad6031c67fc"
+},
+"criaturas-y-objetos/bestiario/bestias-mágicas/gorgón": {
+"alta": "2026-11-26T22:33-03:00",
+"fecha": "2026-11-26T22:33-03:00",
+"huella": "69d8f2c7e05e"
+},
+"criaturas-y-objetos/bestiario/bestias-mágicas/grifo": {
+"alta": "2026-11-26T22:33-03:00",
+"fecha": "2026-11-26T22:33-03:00",
+"huella": "3a1033429542"
+},
+"criaturas-y-objetos/bestiario/bestias-mágicas/hidra-de-cinco-cabezas": {
+"alta": "2026-11-26T22:33-03:00",
+"fecha": "2026-11-26T22:33-03:00",
+"huella": "60d7689380ec"
+},
+"criaturas-y-objetos/bestiario/bestias-mágicas/hidra-de-diez-cabezas": {
+"alta": "2026-11-26T22:33-03:00",
+"fecha": "2026-11-26T22:33-03:00",
+"huella": "0d150b3ed96c"
+},
+"criaturas-y-objetos/bestiario/bestias-mágicas/hidra-de-ocho-cabezas": {
+"alta": "2026-11-26T22:33-03:00",
+"fecha": "2026-11-26T22:33-03:00",
+"huella": "066d8b45a91d"
+},
+"criaturas-y-objetos/bestiario/bestias-mágicas/hidra-de-once-cabezas": {
+"alta": "2026-11-26T22:33-03:00",
+"fecha": "2026-11-26T22:33-03:00",
+"huella": "865f4cbd10fc"
+},
+"criaturas-y-objetos/bestiario/bestias-mágicas/hidra-de-siete-cabezas": {
+"alta": "2026-11-26T22:33-03:00",
+"fecha": "2026-11-26T22:33-03:00",
+"huella": "644c71594c01"
+},
+"criaturas-y-objetos/bestiario/bestias-mágicas/hipogrifo": {
+"alta": "2026-11-26T22:33-03:00",
+"fecha": "2026-11-26T22:33-03:00",
+"huella": "a9f746604c27"
+},
+"criaturas-y-objetos/bestiario/bestias-mágicas/huargo": {
+"alta": "2026-11-26T22:33-03:00",
+"fecha": "2026-11-26T22:33-03:00",
+"huella": "e21cbae8992d"
+},
+"criaturas-y-objetos/bestiario/bestias-mágicas/lamia": {
+"alta": "2026-11-26T22:33-03:00",
+"fecha": "2026-11-26T22:33-03:00",
+"huella": "540a8c715761"
+},
+"criaturas-y-objetos/bestiario/bestias-mágicas/mantícora": {
+"alta": "2026-11-26T22:33-03:00",
+"fecha": "2026-11-26T22:33-03:00",
+"huella": "1aa993ba54fa"
+},
+"criaturas-y-objetos/bestiario/bestias-mágicas/oso-lechuza": {
+"alta": "2026-11-26T22:33-03:00",
+"fecha": "2026-11-26T22:33-03:00",
+"huella": "dff831ad07dd"
+},
+"criaturas-y-objetos/bestiario/bestias-mágicas/pegaso": {
+"alta": "2026-11-26T22:33-03:00",
+"fecha": "2026-11-26T22:33-03:00",
+"huella": "48795483a3ef"
+},
+"criaturas-y-objetos/bestiario/bestias-mágicas/perro-intermitente": {
+"alta": "2026-11-26T22:33-03:00",
+"fecha": "2026-11-26T22:33-03:00",
+"huella": "b322df853118"
+},
+"criaturas-y-objetos/bestiario/bestias-mágicas/quimera": {
+"alta": "2026-11-26T22:33-03:00",
+"fecha": "2026-12-28T14:08-03:00",
+"huella": "c0aea5fa480a"
+},
+"criaturas-y-objetos/bestiario/bestias-mágicas/unicornio": {
+"alta": "2026-11-26T22:33-03:00",
+"fecha": "2026-11-26T22:33-03:00",
+"huella": "86532d4a17e9"
+},
+"criaturas-y-objetos/bestiario/bestias-mágicas/águila-gigante": {
+"alta": "2026-11-26T22:33-03:00",
+"fecha": "2026-11-26T22:33-03:00",
+"huella": "62b529dfd9de"
+},
+"criaturas-y-objetos/bestiario/bisonte": {
+"alta": "2026-11-25T23:58-03:00",
+"fecha": "2026-11-25T23:58-03:00",
+"huella": "fa5d647808e1"
+},
+"criaturas-y-objetos/bestiario/bocón-barbotante": {
+"alta": "2026-11-25T23:58-03:00",
+"fecha": "2026-11-25T23:58-03:00",
+"huella": "790a210fae26"
+},
+"criaturas-y-objetos/bestiario/bodak": {
+"alta": "2026-11-25T23:58-03:00",
+"fecha": "2026-11-25T23:58-03:00",
+"huella": "65869d404469"
+},
+"criaturas-y-objetos/bestiario/búho": {
+"alta": "2026-11-25T23:58-03:00",
+"fecha": "2026-11-25T23:58-03:00",
+"huella": "f711e046daea"
+},
+"criaturas-y-objetos/bestiario/búho-gigante": {
+"alta": "2026-11-25T23:58-03:00",
+"fecha": "2026-11-25T23:58-03:00",
+"huella": "c87a2d1a73a7"
+},
+"criaturas-y-objetos/bestiario/caballo-ligero": {
+"alta": "2026-11-25T23:58-03:00",
+"fecha": "2026-11-25T23:58-03:00",
+"huella": "36082c102a68"
+},
+"criaturas-y-objetos/bestiario/camello": {
+"alta": "2026-11-25T23:58-03:00",
+"fecha": "2026-11-25T23:58-03:00",
+"huella": "444ce7d8b6e7"
+},
+"criaturas-y-objetos/bestiario/can-infernal": {
+"alta": "2026-11-25T23:58-03:00",
+"fecha": "2026-11-25T23:58-03:00",
+"huella": "84d311406527"
+},
+"criaturas-y-objetos/bestiario/centauro": {
+"alta": "2026-11-25T23:58-03:00",
+"fecha": "2026-11-25T23:58-03:00",
+"huella": "a67fb0822a84"
+},
+"criaturas-y-objetos/bestiario/chuul": {
+"alta": "2026-11-25T23:58-03:00",
+"fecha": "2026-11-25T23:58-03:00",
+"huella": "e56e5284bea4"
+},
+"criaturas-y-objetos/bestiario/ciempiés-monstruoso": {
+"alta": "2026-11-25T23:58-03:00",
+"fecha": "2026-11-25T23:58-03:00",
+"huella": "a974bfb1ce5b"
+},
+"criaturas-y-objetos/bestiario/ciempiés-monstruoso-colosal": {
+"alta": "2026-11-25T23:58-03:00",
+"fecha": "2026-11-25T23:58-03:00",
+"huella": "1e7302326776"
+},
+"criaturas-y-objetos/bestiario/ciempiés-monstruoso-enorme": {
+"alta": "2026-11-25T23:58-03:00",
+"fecha": "2026-11-25T23:58-03:00",
+"huella": "2ec72b9bc56c"
+},
+"criaturas-y-objetos/bestiario/ciempiés-monstruoso-gigantesco": {
+"alta": "2026-11-25T23:58-03:00",
+"fecha": "2026-11-25T23:58-03:00",
+"huella": "75d5625d0edc"
+},
+"criaturas-y-objetos/bestiario/ciempiés-monstruoso-mediano": {
+"alta": "2026-11-25T23:58-03:00",
+"fecha": "2026-11-25T23:58-03:00",
+"huella": "6d3151df9d82"
+},
+"criaturas-y-objetos/bestiario/cienos/pudín-negro": {
+"alta": "2026-11-26T22:33-03:00",
+"fecha": "2026-11-26T22:33-03:00",
+"huella": "d18589c5b684"
+},
+"criaturas-y-objetos/bestiario/cocatriz": {
+"alta": "2026-11-25T23:58-03:00",
+"fecha": "2026-11-25T23:58-03:00",
+"huella": "2296f48271c7"
+},
+"criaturas-y-objetos/bestiario/cocodrilo-gigante": {
+"alta": "2026-11-25T23:58-03:00",
+"fecha": "2026-11-25T23:58-03:00",
+"huella": "a48a1e1e5763"
+},
+"criaturas-y-objetos/bestiario/comadreja": {
+"alta": "2026-11-25T23:58-03:00",
+"fecha": "2026-11-25T23:58-03:00",
+"huella": "3329309437d9"
+},
+"criaturas-y-objetos/bestiario/comadreja-terrible": {
+"alta": "2026-11-25T23:58-03:00",
+"fecha": "2026-11-25T23:58-03:00",
+"huella": "90413f60949e"
+},
+"criaturas-y-objetos/bestiario/constructos/gólem-de-piedra": {
+"alta": "2026-11-26T22:33-03:00",
+"fecha": "2026-11-26T22:33-03:00",
+"huella": "6cb11495c7cb"
+},
+"criaturas-y-objetos/bestiario/constructos/homúnculo": {
+"alta": "2026-11-26T22:33-03:00",
+"fecha": "2026-11-26T22:33-03:00",
+"huella": "73923fb1b04f"
+},
+"criaturas-y-objetos/bestiario/couatl": {
+"alta": "2026-11-25T23:58-03:00",
+"fecha": "2026-11-25T23:58-03:00",
+"huella": "caaa1177f36d"
+},
+"criaturas-y-objetos/bestiario/cuervo": {
+"alta": "2026-11-25T23:58-03:00",
+"fecha": "2026-11-25T23:58-03:00",
+"huella": "2eba460556c2"
+},
+"criaturas-y-objetos/bestiario/desgarrador-gris": {
+"alta": "2026-11-25T23:58-03:00",
+"fecha": "2026-11-25T23:58-03:00",
+"huella": "52fd320e47fa"
+},
+"criaturas-y-objetos/bestiario/digestor": {
+"alta": "2026-11-25T23:58-03:00",
+"fecha": "2026-11-25T23:58-03:00",
+"huella": "b17fdbdab9ef"
+},
+"criaturas-y-objetos/bestiario/djinn": {
+"alta": "2026-11-25T23:58-03:00",
+"fecha": "2026-11-25T23:58-03:00",
+"huella": "2062f9bc1d30"
+},
+"criaturas-y-objetos/bestiario/doppelgánger": {
+"alta": "2026-11-25T23:58-03:00",
+"fecha": "2026-11-25T23:58-03:00",
+"huella": "95a55da9b3bf"
+},
+"criaturas-y-objetos/bestiario/dragones/guiverno": {
+"alta": "2026-11-26T22:33-03:00",
+"fecha": "2026-11-26T22:33-03:00",
+"huella": "a90f4482b189"
+},
+"criaturas-y-objetos/bestiario/dragón-leonino": {
+"alta": "2026-11-25T23:58-03:00",
+"fecha": "2026-11-25T23:58-03:00",
+"huella": "9d3697a01991"
+},
+"criaturas-y-objetos/bestiario/dríade": {
+"alta": "2026-11-25T23:58-03:00",
+"fecha": "2026-11-25T23:58-03:00",
+"huella": "48d66e98073c"
+},
+"criaturas-y-objetos/bestiario/elemental-de-agua": {
+"alta": "2026-11-25T23:58-03:00",
+"fecha": "2026-11-25T23:58-03:00",
+"huella": "5803a974b0c3"
+},
+"criaturas-y-objetos/bestiario/elemental-de-aire": {
+"alta": "2026-11-25T23:58-03:00",
+"fecha": "2026-11-25T23:58-03:00",
+"huella": "6220eb51838f"
+},
+"criaturas-y-objetos/bestiario/elemental-de-fuego": {
+"alta": "2026-11-25T23:58-03:00",
+"fecha": "2026-11-25T23:58-03:00",
+"huella": "a91e5beed35b"
+},
+"criaturas-y-objetos/bestiario/elemental-de-tierra": {
+"alta": "2026-11-25T23:58-03:00",
+"fecha": "2026-11-25T23:58-03:00",
+"huella": "eac2a6d3009e"
+},
+"criaturas-y-objetos/bestiario/elemental-de-tierra-enorme": {
+"alta": "2026-11-25T23:58-03:00",
+"fecha": "2026-11-25T23:58-03:00",
+"huella": "76b3adcb1526"
+},
+"criaturas-y-objetos/bestiario/elementales/acechador-invisible": {
+"alta": "2026-11-26T22:33-03:00",
+"fecha": "2026-11-26T22:33-03:00",
+"huella": "58bcefa6dabc"
+},
+"criaturas-y-objetos/bestiario/elementales/elemental-de-agua": {
+"alta": "2026-11-26T22:33-03:00",
+"fecha": "2026-11-26T22:33-03:00",
+"huella": "5803a974b0c3"
+},
+"criaturas-y-objetos/bestiario/elementales/elemental-de-aire": {
+"alta": "2026-11-26T22:33-03:00",
+"fecha": "2026-11-26T22:33-03:00",
+"huella": "6220eb51838f"
+},
+"criaturas-y-objetos/bestiario/elementales/elemental-de-fuego": {
+"alta": "2026-11-26T22:33-03:00",
+"fecha": "2026-11-26T22:33-03:00",
+"huella": "a91e5beed35b"
+},
+"criaturas-y-objetos/bestiario/elementales/elemental-de-tierra": {
+"alta": "2026-11-26T22:33-03:00",
+"fecha": "2026-11-26T22:33-03:00",
+"huella": "eac2a6d3009e"
+},
+"criaturas-y-objetos/bestiario/elementales/elemental-de-tierra-enorme": {
+"alta": "2026-11-26T22:33-03:00",
+"fecha": "2026-11-26T22:33-03:00",
+"huella": "76b3adcb1526"
+},
+"criaturas-y-objetos/bestiario/enano-de-las-montañas": {
+"alta": "2026-11-25T23:58-03:00",
+"fecha": "2026-11-25T23:58-03:00",
+"huella": "0eb0e87adaa7"
+},
+"criaturas-y-objetos/bestiario/engendro-vampírico": {
+"alta": "2026-11-25T23:58-03:00",
+"fecha": "2026-11-25T23:58-03:00",
+"huella": "f510b6fae4b0"
+},
+"criaturas-y-objetos/bestiario/enjambre-de-langostas": {
+"alta": "2026-11-25T23:58-03:00",
+"fecha": "2026-11-25T23:58-03:00",
+"huella": "3901a5fcff54"
+},
+"criaturas-y-objetos/bestiario/enjambre-de-murciélagos": {
+"alta": "2026-11-25T23:58-03:00",
+"fecha": "2026-11-25T23:58-03:00",
+"huella": "f0c4d447b555"
+},
+"criaturas-y-objetos/bestiario/enjambre-de-ratas": {
+"alta": "2026-11-25T23:58-03:00",
+"fecha": "2026-11-25T23:58-03:00",
+"huella": "aa12c27584ad"
+},
+"criaturas-y-objetos/bestiario/enredadera-asesina": {
+"alta": "2026-11-25T23:58-03:00",
+"fecha": "2026-11-25T23:58-03:00",
+"huella": "3e6514b96c2d"
+},
+"criaturas-y-objetos/bestiario/ent": {
+"alta": "2026-11-25T23:58-03:00",
+"fecha": "2026-11-25T23:58-03:00",
+"huella": "6d68c6037552"
+},
+"criaturas-y-objetos/bestiario/escorpión-monstruoso": {
+"alta": "2026-11-25T23:58-03:00",
+"fecha": "2026-11-25T23:58-03:00",
+"huella": "e78c9c54d118"
+},
+"criaturas-y-objetos/bestiario/espectro": {
+"alta": "2026-11-25T23:58-03:00",
+"fecha": "2026-11-25T23:58-03:00",
+"huella": "6766ca8fb11b"
+},
+"criaturas-y-objetos/bestiario/esqueleto-humano-mediano": {
+"alta": "2026-11-25T23:58-03:00",
+"fecha": "2026-11-25T23:58-03:00",
+"huella": "0c41154097ea"
+},
+"criaturas-y-objetos/bestiario/estirge": {
+"alta": "2026-11-25T23:58-03:00",
+"fecha": "2026-11-25T23:58-03:00",
+"huella": "4ad6031c67fc"
+},
+"criaturas-y-objetos/bestiario/ettercap": {
+"alta": "2026-11-25T23:58-03:00",
+"fecha": "2026-11-25T23:58-03:00",
+"huella": "4fae0c038048"
+},
+"criaturas-y-objetos/bestiario/ettin": {
+"alta": "2026-11-25T23:58-03:00",
+"fecha": "2026-11-25T23:58-03:00",
+"huella": "0f5303aff985"
+},
+"criaturas-y-objetos/bestiario/feéricos/dríade": {
+"alta": "2026-11-26T22:33-03:00",
+"fecha": "2026-11-26T22:33-03:00",
+"huella": "48d66e98073c"
+},
+"criaturas-y-objetos/bestiario/feéricos/grig": {
+"alta": "2026-11-26T22:33-03:00",
+"fecha": "2026-11-26T22:33-03:00",
+"huella": "25aa2d1f9e0b"
+},
+"criaturas-y-objetos/bestiario/feéricos/ninfa": {
+"alta": "2026-11-26T22:33-03:00",
+"fecha": "2026-11-26T22:33-03:00",
+"huella": "50e6864cbd8b"
+},
+"criaturas-y-objetos/bestiario/feéricos/nixie": {
+"alta": "2026-11-26T22:33-03:00",
+"fecha": "2026-11-26T22:33-03:00",
+"huella": "b2cb70cac5f5"
+},
+"criaturas-y-objetos/bestiario/feéricos/pixie": {
+"alta": "2026-11-26T22:33-03:00",
+"fecha": "2026-11-26T22:33-03:00",
+"huella": "a0ee74aa2d9d"
+},
+"criaturas-y-objetos/bestiario/feéricos/sátiro": {
+"alta": "2026-11-26T22:33-03:00",
+"fecha": "2026-11-26T22:33-03:00",
+"huella": "99ce7f457463"
+},
+"criaturas-y-objetos/bestiario/gato": {
+"alta": "2026-11-25T23:58-03:00",
+"fecha": "2026-11-25T23:58-03:00",
+"huella": "72f378f5daf3"
+},
+"criaturas-y-objetos/bestiario/ghast": {
+"alta": "2026-11-25T23:58-03:00",
+"fecha": "2026-11-25T23:58-03:00",
+"huella": "b560e4275b74"
+},
+"criaturas-y-objetos/bestiario/gigante-de-fuego": {
+"alta": "2026-11-25T23:58-03:00",
+"fecha": "2026-11-25T23:58-03:00",
+"huella": "0f9406ecd020"
+},
+"criaturas-y-objetos/bestiario/gigante-de-las-colinas": {
+"alta": "2026-11-25T23:58-03:00",
+"fecha": "2026-11-25T23:58-03:00",
+"huella": "15e6f1b03413"
+},
+"criaturas-y-objetos/bestiario/gigantes/ettin": {
+"alta": "2026-11-26T22:33-03:00",
+"fecha": "2026-11-26T22:33-03:00",
+"huella": "0f5303aff985"
+},
+"criaturas-y-objetos/bestiario/gigantes/gigante-de-fuego": {
+"alta": "2026-11-26T22:33-03:00",
+"fecha": "2026-11-26T22:33-03:00",
+"huella": "0f9406ecd020"
+},
+"criaturas-y-objetos/bestiario/gigantes/gigante-de-las-colinas": {
+"alta": "2026-11-26T22:33-03:00",
+"fecha": "2026-11-26T22:33-03:00",
+"huella": "15e6f1b03413"
+},
+"criaturas-y-objetos/bestiario/gigantes/ogro": {
+"alta": "2026-11-26T22:33-03:00",
+"fecha": "2026-11-26T22:33-03:00",
+"huella": "c4709a426c4c"
+},
+"criaturas-y-objetos/bestiario/gigantes/ogro-mago": {
+"alta": "2026-11-26T22:33-03:00",
+"fecha": "2026-11-26T22:33-03:00",
+"huella": "931366ba542e"
+},
+"criaturas-y-objetos/bestiario/gigantes/trol": {
+"alta": "2026-11-26T22:33-03:00",
+"fecha": "2026-11-26T22:33-03:00",
+"huella": "bce2dc586405"
+},
+"criaturas-y-objetos/bestiario/glotón": {
+"alta": "2026-11-25T23:58-03:00",
+"fecha": "2026-11-25T23:58-03:00",
+"huella": "27287c83b3c9"
+},
+"criaturas-y-objetos/bestiario/glotón-terrible": {
+"alta": "2026-11-25T23:58-03:00",
+"fecha": "2026-11-25T23:58-03:00",
+"huella": "1113dc27ab90"
+},
+"criaturas-y-objetos/bestiario/gnoll": {
+"alta": "2026-11-25T23:58-03:00",
+"fecha": "2026-11-25T23:58-03:00",
+"huella": "031d7c4bcdad"
+},
+"criaturas-y-objetos/bestiario/goblin": {
+"alta": "2026-11-25T23:58-03:00",
+"fecha": "2026-11-25T23:58-03:00",
+"huella": "cc76cb30ac1d"
+},
+"criaturas-y-objetos/bestiario/gorgón": {
+"alta": "2026-11-25T23:58-03:00",
+"fecha": "2026-11-25T23:58-03:00",
+"huella": "69d8f2c7e05e"
+},
+"criaturas-y-objetos/bestiario/grifo": {
+"alta": "2026-11-25T23:58-03:00",
+"fecha": "2026-11-25T23:58-03:00",
+"huella": "3a1033429542"
+},
+"criaturas-y-objetos/bestiario/grig": {
+"alta": "2026-11-25T23:58-03:00",
+"fecha": "2026-11-25T23:58-03:00",
+"huella": "25aa2d1f9e0b"
+},
+"criaturas-y-objetos/bestiario/guiverno": {
+"alta": "2026-11-25T23:58-03:00",
+"fecha": "2026-11-25T23:58-03:00",
+"huella": "a90f4482b189"
+},
+"criaturas-y-objetos/bestiario/gárgola": {
+"alta": "2026-11-25T23:58-03:00",
+"fecha": "2026-11-25T23:58-03:00",
+"huella": "68881cc12384"
+},
+"criaturas-y-objetos/bestiario/gólem-de-piedra": {
+"alta": "2026-11-25T23:58-03:00",
+"fecha": "2026-11-25T23:58-03:00",
+"huella": "6cb11495c7cb"
+},
+"criaturas-y-objetos/bestiario/halcón": {
+"alta": "2026-11-25T23:58-03:00",
+"fecha": "2026-11-25T23:58-03:00",
+"huella": "e992ad5a79bd"
+},
+"criaturas-y-objetos/bestiario/hidra-de-cinco-cabezas": {
+"alta": "2026-11-25T23:58-03:00",
+"fecha": "2026-11-25T23:58-03:00",
+"huella": "60d7689380ec"
+},
+"criaturas-y-objetos/bestiario/hidra-de-diez-cabezas": {
+"alta": "2026-11-25T23:58-03:00",
+"fecha": "2026-11-25T23:58-03:00",
+"huella": "0d150b3ed96c"
+},
+"criaturas-y-objetos/bestiario/hidra-de-ocho-cabezas": {
+"alta": "2026-11-25T23:58-03:00",
+"fecha": "2026-11-25T23:58-03:00",
+"huella": "066d8b45a91d"
+},
+"criaturas-y-objetos/bestiario/hidra-de-once-cabezas": {
+"alta": "2026-11-25T23:58-03:00",
+"fecha": "2026-11-25T23:58-03:00",
+"huella": "865f4cbd10fc"
+},
+"criaturas-y-objetos/bestiario/hidra-de-siete-cabezas": {
+"alta": "2026-11-25T23:58-03:00",
+"fecha": "2026-11-25T23:58-03:00",
+"huella": "644c71594c01"
+},
+"criaturas-y-objetos/bestiario/hipogrifo": {
+"alta": "2026-11-25T23:58-03:00",
+"fecha": "2026-11-25T23:58-03:00",
+"huella": "a9f746604c27"
+},
+"criaturas-y-objetos/bestiario/hobgoblin": {
+"alta": "2026-11-25T23:58-03:00",
+"fecha": "2026-11-25T23:58-03:00",
+"huella": "bee84cd8bee9"
+},
+"criaturas-y-objetos/bestiario/hombre-lagarto": {
+"alta": "2026-11-25T23:58-03:00",
+"fecha": "2026-11-25T23:58-03:00",
+"huella": "301d4ef29d25"
+},
+"criaturas-y-objetos/bestiario/homúnculo": {
+"alta": "2026-11-25T23:58-03:00",
+"fecha": "2026-11-25T23:58-03:00",
+"huella": "73923fb1b04f"
+},
+"criaturas-y-objetos/bestiario/hormiga-gigante-obrera": {
+"alta": "2026-11-25T23:58-03:00",
+"fecha": "2026-11-25T23:58-03:00",
+"huella": "931c18268d90"
+},
+"criaturas-y-objetos/bestiario/huargo": {
+"alta": "2026-11-25T23:58-03:00",
+"fecha": "2026-11-25T23:58-03:00",
+"huella": "e21cbae8992d"
+},
+"criaturas-y-objetos/bestiario/humanoides-monstruosos/arpía": {
+"alta": "2026-11-26T22:33-03:00",
+"fecha": "2026-11-26T22:33-03:00",
+"huella": "9739f50b75a9"
+},
+"criaturas-y-objetos/bestiario/humanoides-monstruosos/centauro": {
+"alta": "2026-11-26T22:33-03:00",
+"fecha": "2026-11-26T22:33-03:00",
+"huella": "a67fb0822a84"
+},
+"criaturas-y-objetos/bestiario/humanoides-monstruosos/doppelgánger": {
+"alta": "2026-11-26T22:33-03:00",
+"fecha": "2026-11-26T22:33-03:00",
+"huella": "95a55da9b3bf"
+},
+"criaturas-y-objetos/bestiario/humanoides-monstruosos/gárgola": {
+"alta": "2026-11-26T22:33-03:00",
+"fecha": "2026-11-26T22:33-03:00",
+"huella": "68881cc12384"
+},
+"criaturas-y-objetos/bestiario/humanoides-monstruosos/medusa": {
+"alta": "2026-11-26T22:33-03:00",
+"fecha": "2026-11-26T22:33-03:00",
+"huella": "601b60246de4"
+},
+"criaturas-y-objetos/bestiario/humanoides-monstruosos/saga-annis": {
+"alta": "2026-11-26T22:33-03:00",
+"fecha": "2026-11-26T22:33-03:00",
+"huella": "5f1d4280e53c"
+},
+"criaturas-y-objetos/bestiario/humanoides-monstruosos/saga-verde": {
+"alta": "2026-11-26T22:33-03:00",
+"fecha": "2026-11-26T22:33-03:00",
+"huella": "f105c9bb2a4a"
+},
+"criaturas-y-objetos/bestiario/humanoides/enano-de-las-montañas": {
+"alta": "2026-11-26T22:33-03:00",
+"fecha": "2026-11-26T22:33-03:00",
+"huella": "0eb0e87adaa7"
+},
+"criaturas-y-objetos/bestiario/humanoides/gnoll": {
+"alta": "2026-11-26T22:33-03:00",
+"fecha": "2026-11-26T22:33-03:00",
+"huella": "031d7c4bcdad"
+},
+"criaturas-y-objetos/bestiario/humanoides/goblin": {
+"alta": "2026-11-26T22:33-03:00",
+"fecha": "2026-11-26T22:33-03:00",
+"huella": "cc76cb30ac1d"
+},
+"criaturas-y-objetos/bestiario/humanoides/hobgoblin": {
+"alta": "2026-11-26T22:33-03:00",
+"fecha": "2026-11-26T22:33-03:00",
+"huella": "bee84cd8bee9"
+},
+"criaturas-y-objetos/bestiario/humanoides/hombre-lagarto": {
+"alta": "2026-11-26T22:33-03:00",
+"fecha": "2026-11-26T22:33-03:00",
+"huella": "717c6a769941"
+},
+"criaturas-y-objetos/bestiario/humanoides/kóbold": {
+"alta": "2026-11-26T22:33-03:00",
+"fecha": "2026-11-26T22:33-03:00",
+"huella": "bf9b38137ac5"
+},
+"criaturas-y-objetos/bestiario/humanoides/orco": {
+"alta": "2026-11-26T22:33-03:00",
+"fecha": "2026-11-26T22:33-03:00",
+"huella": "ad1363bff001"
+},
+"criaturas-y-objetos/bestiario/humanoides/troglodita": {
+"alta": "2026-11-26T22:33-03:00",
+"fecha": "2026-11-26T22:33-03:00",
+"huella": "baf44ce183e6"
+},
+"criaturas-y-objetos/bestiario/index": {
+"alta": "2026-11-25T23:58-03:00",
+"fecha": "2026-11-26T22:33-03:00",
+"huella": "2011c16c3e2c"
+},
+"criaturas-y-objetos/bestiario/jabalí": {
+"alta": "2026-11-25T23:58-03:00",
+"fecha": "2026-11-25T23:58-03:00",
+"huella": "b8eafc2a9989"
+},
+"criaturas-y-objetos/bestiario/jabalí-terrible": {
+"alta": "2026-11-25T23:58-03:00",
+"fecha": "2026-11-25T23:58-03:00",
+"huella": "6ebadc1f6f82"
+},
+"criaturas-y-objetos/bestiario/kóbold": {
+"alta": "2026-11-25T23:58-03:00",
+"fecha": "2026-11-25T23:58-03:00",
+"huella": "bf9b38137ac5"
+},
+"criaturas-y-objetos/bestiario/lamia": {
+"alta": "2026-11-25T23:58-03:00",
+"fecha": "2026-11-25T23:58-03:00",
+"huella": "540a8c715761"
+},
+"criaturas-y-objetos/bestiario/leopardo": {
+"alta": "2026-11-25T23:58-03:00",
+"fecha": "2026-11-25T23:58-03:00",
+"huella": "27561efe7e27"
+},
+"criaturas-y-objetos/bestiario/león-terrible": {
+"alta": "2026-11-25T23:58-03:00",
+"fecha": "2026-11-25T23:58-03:00",
+"huella": "1bb714625d49"
+},
+"criaturas-y-objetos/bestiario/lobo": {
+"alta": "2026-11-25T23:58-03:00",
+"fecha": "2026-11-25T23:58-03:00",
+"huella": "abcdb5ef442e"
+},
+"criaturas-y-objetos/bestiario/lobo-terrible": {
+"alta": "2026-11-25T23:58-03:00",
+"fecha": "2026-11-25T23:58-03:00",
+"huella": "bac78141985d"
+},
+"criaturas-y-objetos/bestiario/mantis-religiosa-gigante": {
+"alta": "2026-11-25T23:58-03:00",
+"fecha": "2026-11-25T23:58-03:00",
+"huella": "a67bb5e8e676"
+},
+"criaturas-y-objetos/bestiario/mantícora": {
+"alta": "2026-11-25T23:58-03:00",
+"fecha": "2026-11-25T23:58-03:00",
+"huella": "1aa993ba54fa"
+},
+"criaturas-y-objetos/bestiario/medusa": {
+"alta": "2026-11-25T23:58-03:00",
+"fecha": "2026-11-25T23:58-03:00",
+"huella": "601b60246de4"
+},
+"criaturas-y-objetos/bestiario/momia": {
+"alta": "2026-11-25T23:58-03:00",
+"fecha": "2026-11-25T23:58-03:00",
+"huella": "28e9e2a6e4aa"
+},
+"criaturas-y-objetos/bestiario/monstruo-corrosivo": {
+"alta": "2026-11-25T23:58-03:00",
+"fecha": "2026-11-25T23:58-03:00",
+"huella": "2abe7a6a4e1e"
+},
+"criaturas-y-objetos/bestiario/montículo-tambaleante": {
+"alta": "2026-11-25T23:58-03:00",
+"fecha": "2026-11-25T23:58-03:00",
+"huella": "c504416c5437"
+},
+"criaturas-y-objetos/bestiario/muertos-vivientes/allip": {
+"alta": "2026-11-26T22:33-03:00",
+"fecha": "2026-11-26T22:33-03:00",
+"huella": "e7f316e46d01"
+},
+"criaturas-y-objetos/bestiario/muertos-vivientes/bodak": {
+"alta": "2026-11-26T22:33-03:00",
+"fecha": "2026-11-26T22:33-03:00",
+"huella": "65869d404469"
+},
+"criaturas-y-objetos/bestiario/muertos-vivientes/engendro-vampírico": {
+"alta": "2026-11-26T22:33-03:00",
+"fecha": "2026-11-26T22:33-03:00",
+"huella": "f510b6fae4b0"
+},
+"criaturas-y-objetos/bestiario/muertos-vivientes/espectro": {
+"alta": "2026-11-26T22:33-03:00",
+"fecha": "2026-11-26T22:33-03:00",
+"huella": "6766ca8fb11b"
+},
+"criaturas-y-objetos/bestiario/muertos-vivientes/esqueleto-humano-mediano": {
+"alta": "2026-11-26T22:33-03:00",
+"fecha": "2026-11-26T22:33-03:00",
+"huella": "0c41154097ea"
+},
+"criaturas-y-objetos/bestiario/muertos-vivientes/ghast": {
+"alta": "2026-11-26T22:33-03:00",
+"fecha": "2026-11-26T22:33-03:00",
+"huella": "b560e4275b74"
+},
+"criaturas-y-objetos/bestiario/muertos-vivientes/momia": {
+"alta": "2026-11-26T22:33-03:00",
+"fecha": "2026-11-26T22:33-03:00",
+"huella": "28e9e2a6e4aa"
+},
+"criaturas-y-objetos/bestiario/muertos-vivientes/necrófago": {
+"alta": "2026-11-26T22:33-03:00",
+"fecha": "2026-11-26T22:33-03:00",
+"huella": "2b089e096e1a"
+},
+"criaturas-y-objetos/bestiario/muertos-vivientes/reptador-nocturno": {
+"alta": "2026-11-26T22:33-03:00",
+"fecha": "2026-11-26T22:33-03:00",
+"huella": "46a7a54bc333"
+},
+"criaturas-y-objetos/bestiario/muertos-vivientes/sombra": {
+"alta": "2026-11-26T22:33-03:00",
+"fecha": "2026-11-26T22:33-03:00",
+"huella": "16206fdc5bf3"
+},
+"criaturas-y-objetos/bestiario/muertos-vivientes/tumulario": {
+"alta": "2026-11-26T22:33-03:00",
+"fecha": "2026-11-26T22:33-03:00",
+"huella": "30c56da367e1"
+},
+"criaturas-y-objetos/bestiario/muertos-vivientes/zombi": {
+"alta": "2026-11-26T22:33-03:00",
+"fecha": "2026-11-26T22:33-03:00",
+"huella": "fcbd16393ac1"
+},
+"criaturas-y-objetos/bestiario/murciélago": {
+"alta": "2026-11-25T23:58-03:00",
+"fecha": "2026-11-25T23:58-03:00",
+"huella": "795f380c2e6f"
+},
+"criaturas-y-objetos/bestiario/murciélago-terrible": {
+"alta": "2026-11-25T23:58-03:00",
+"fecha": "2026-11-25T23:58-03:00",
+"huella": "d02d0a6dae36"
+},
+"criaturas-y-objetos/bestiario/mímico": {
+"alta": "2026-11-25T23:58-03:00",
+"fecha": "2026-11-25T23:58-03:00",
+"huella": "13b201219b0e"
+},
+"criaturas-y-objetos/bestiario/naga-acuática": {
+"alta": "2026-11-25T23:58-03:00",
+"fecha": "2026-11-25T23:58-03:00",
+"huella": "9ee3d9f17f61"
+},
+"criaturas-y-objetos/bestiario/naga-espiritual": {
+"alta": "2026-11-25T23:58-03:00",
+"fecha": "2026-11-25T23:58-03:00",
+"huella": "74b3e2347c8a"
+},
+"criaturas-y-objetos/bestiario/naga-guardiana": {
+"alta": "2026-11-25T23:58-03:00",
+"fecha": "2026-11-25T23:58-03:00",
+"huella": "6d6b428e1a49"
+},
+"criaturas-y-objetos/bestiario/naga-oscura": {
+"alta": "2026-11-25T23:58-03:00",
+"fecha": "2026-11-25T23:58-03:00",
+"huella": "8f8fd72c866b"
+},
+"criaturas-y-objetos/bestiario/necrófago": {
+"alta": "2026-11-25T23:58-03:00",
+"fecha": "2026-11-25T23:58-03:00",
+"huella": "2b089e096e1a"
+},
+"criaturas-y-objetos/bestiario/ninfa": {
+"alta": "2026-11-25T23:58-03:00",
+"fecha": "2026-11-25T23:58-03:00",
+"huella": "50e6864cbd8b"
+},
+"criaturas-y-objetos/bestiario/nixie": {
+"alta": "2026-11-25T23:58-03:00",
+"fecha": "2026-11-25T23:58-03:00",
+"huella": "b2cb70cac5f5"
+},
+"criaturas-y-objetos/bestiario/ogro": {
+"alta": "2026-11-25T23:58-03:00",
+"fecha": "2026-11-25T23:58-03:00",
+"huella": "ee04af504cd4"
+},
+"criaturas-y-objetos/bestiario/ogro-mago": {
+"alta": "2026-11-25T23:58-03:00",
+"fecha": "2026-11-25T23:58-03:00",
+"huella": "931366ba542e"
+},
+"criaturas-y-objetos/bestiario/orco": {
+"alta": "2026-11-25T23:58-03:00",
+"fecha": "2026-11-25T23:58-03:00",
+"huella": "ad1363bff001"
+},
+"criaturas-y-objetos/bestiario/oso-lechuza": {
+"alta": "2026-11-25T23:58-03:00",
+"fecha": "2026-11-25T23:58-03:00",
+"huella": "dff831ad07dd"
+},
+"criaturas-y-objetos/bestiario/oso-negro": {
+"alta": "2026-11-25T23:58-03:00",
+"fecha": "2026-11-25T23:58-03:00",
+"huella": "b4dff118223e"
+},
+"criaturas-y-objetos/bestiario/oso-pardo": {
+"alta": "2026-11-25T23:58-03:00",
+"fecha": "2026-11-25T23:58-03:00",
+"huella": "2caaaf90dfb4"
+},
+"criaturas-y-objetos/bestiario/oso-terrible": {
+"alta": "2026-11-25T23:58-03:00",
+"fecha": "2026-11-25T23:58-03:00",
+"huella": "e288b2fd679d"
+},
+"criaturas-y-objetos/bestiario/pegaso": {
+"alta": "2026-11-25T23:58-03:00",
+"fecha": "2026-11-25T23:58-03:00",
+"huella": "48795483a3ef"
+},
+"criaturas-y-objetos/bestiario/perro-de-guerra": {
+"alta": "2026-11-25T23:58-03:00",
+"fecha": "2026-11-25T23:58-03:00",
+"huella": "25c2cbda92e5"
+},
+"criaturas-y-objetos/bestiario/perro-de-monta": {
+"alta": "2026-11-25T23:58-03:00",
+"fecha": "2026-11-25T23:58-03:00",
+"huella": "65f5597f7119"
+},
+"criaturas-y-objetos/bestiario/perro-intermitente": {
+"alta": "2026-11-25T23:58-03:00",
+"fecha": "2026-11-25T23:58-03:00",
+"huella": "b322df853118"
+},
+"criaturas-y-objetos/bestiario/pixie": {
+"alta": "2026-11-25T23:58-03:00",
+"fecha": "2026-11-25T23:58-03:00",
+"huella": "a0ee74aa2d9d"
+},
+"criaturas-y-objetos/bestiario/plantas/enredadera-asesina": {
+"alta": "2026-11-26T22:33-03:00",
+"fecha": "2026-11-26T22:33-03:00",
+"huella": "3e6514b96c2d"
+},
+"criaturas-y-objetos/bestiario/plantas/ent": {
+"alta": "2026-11-26T22:33-03:00",
+"fecha": "2026-11-26T22:33-03:00",
+"huella": "6d68c6037552"
+},
+"criaturas-y-objetos/bestiario/plantas/montículo-tambaleante": {
+"alta": "2026-11-26T22:33-03:00",
+"fecha": "2026-11-26T22:33-03:00",
+"huella": "c504416c5437"
+},
+"criaturas-y-objetos/bestiario/plantas/tendriculos": {
+"alta": "2026-11-26T22:33-03:00",
+"fecha": "2026-11-26T22:33-03:00",
+"huella": "72760de98f51"
+},
+"criaturas-y-objetos/bestiario/pudín-negro": {
+"alta": "2026-11-25T23:58-03:00",
+"fecha": "2026-11-25T23:58-03:00",
+"huella": "d18589c5b684"
+},
+"criaturas-y-objetos/bestiario/quimera": {
+"alta": "2026-11-25T23:58-03:00",
+"fecha": "2026-11-25T23:58-03:00",
+"huella": "220964252176"
+},
+"criaturas-y-objetos/bestiario/rakshasa": {
+"alta": "2026-11-25T23:58-03:00",
+"fecha": "2026-11-25T23:58-03:00",
+"huella": "0c44c0cce8e9"
+},
+"criaturas-y-objetos/bestiario/rata": {
+"alta": "2026-11-25T23:58-03:00",
+"fecha": "2026-11-25T23:58-03:00",
+"huella": "9c4ea8d1515d"
+},
+"criaturas-y-objetos/bestiario/rata-terrible": {
+"alta": "2026-11-25T23:58-03:00",
+"fecha": "2026-11-25T23:58-03:00",
+"huella": "fe5e0a1dadf7"
+},
+"criaturas-y-objetos/bestiario/reptador-nocturno": {
+"alta": "2026-11-25T23:58-03:00",
+"fecha": "2026-11-25T23:58-03:00",
+"huella": "46a7a54bc333"
+},
+"criaturas-y-objetos/bestiario/roc": {
+"alta": "2026-11-25T23:58-03:00",
+"fecha": "2026-11-25T23:58-03:00",
+"huella": "5790606ce450"
+},
+"criaturas-y-objetos/bestiario/sabandijas/abeja-gigante": {
+"alta": "2026-11-26T22:33-03:00",
+"fecha": "2026-11-26T22:33-03:00",
+"huella": "ef23b8e4078f"
+},
+"criaturas-y-objetos/bestiario/sabandijas/araña-monstruosa": {
+"alta": "2026-11-26T22:33-03:00",
+"fecha": "2026-11-26T22:33-03:00",
+"huella": "3e04f2b812c8"
+},
+"criaturas-y-objetos/bestiario/sabandijas/araña-monstruosa-colosal": {
+"alta": "2026-11-26T22:33-03:00",
+"fecha": "2026-11-26T22:33-03:00",
+"huella": "6bcbd9746abc"
+},
+"criaturas-y-objetos/bestiario/sabandijas/araña-monstruosa-enorme": {
+"alta": "2026-11-26T22:33-03:00",
+"fecha": "2026-11-26T22:33-03:00",
+"huella": "e3a7a8e8f506"
+},
+"criaturas-y-objetos/bestiario/sabandijas/araña-monstruosa-gigantesca": {
+"alta": "2026-11-26T22:33-03:00",
+"fecha": "2026-11-26T22:33-03:00",
+"huella": "0f26c612b821"
+},
+"criaturas-y-objetos/bestiario/sabandijas/araña-monstruosa-grande": {
+"alta": "2026-11-26T22:33-03:00",
+"fecha": "2026-11-26T22:33-03:00",
+"huella": "966517e2f248"
+},
+"criaturas-y-objetos/bestiario/sabandijas/avispa-gigante": {
+"alta": "2026-11-26T22:33-03:00",
+"fecha": "2026-11-26T22:33-03:00",
+"huella": "ebafc253285a"
+},
+"criaturas-y-objetos/bestiario/sabandijas/ciempiés-monstruoso": {
+"alta": "2026-11-26T22:33-03:00",
+"fecha": "2026-11-26T22:33-03:00",
+"huella": "a974bfb1ce5b"
+},
+"criaturas-y-objetos/bestiario/sabandijas/ciempiés-monstruoso-colosal": {
+"alta": "2026-11-26T22:33-03:00",
+"fecha": "2026-11-26T22:33-03:00",
+"huella": "1e7302326776"
+},
+"criaturas-y-objetos/bestiario/sabandijas/ciempiés-monstruoso-enorme": {
+"alta": "2026-11-26T22:33-03:00",
+"fecha": "2026-11-26T22:33-03:00",
+"huella": "2ec72b9bc56c"
+},
+"criaturas-y-objetos/bestiario/sabandijas/ciempiés-monstruoso-gigantesco": {
+"alta": "2026-11-26T22:33-03:00",
+"fecha": "2026-11-26T22:33-03:00",
+"huella": "75d5625d0edc"
+},
+"criaturas-y-objetos/bestiario/sabandijas/ciempiés-monstruoso-mediano": {
+"alta": "2026-11-26T22:33-03:00",
+"fecha": "2026-11-26T22:33-03:00",
+"huella": "6d3151df9d82"
+},
+"criaturas-y-objetos/bestiario/sabandijas/enjambre-de-langostas": {
+"alta": "2026-11-26T22:33-03:00",
+"fecha": "2026-11-26T22:33-03:00",
+"huella": "3901a5fcff54"
+},
+"criaturas-y-objetos/bestiario/sabandijas/escorpión-monstruoso": {
+"alta": "2026-11-26T22:33-03:00",
+"fecha": "2026-11-26T22:33-03:00",
+"huella": "e78c9c54d118"
+},
+"criaturas-y-objetos/bestiario/sabandijas/hormiga-gigante-obrera": {
+"alta": "2026-11-26T22:33-03:00",
+"fecha": "2026-11-26T22:33-03:00",
+"huella": "931c18268d90"
+},
+"criaturas-y-objetos/bestiario/sabandijas/mantis-religiosa-gigante": {
+"alta": "2026-11-26T22:33-03:00",
+"fecha": "2026-11-26T22:33-03:00",
+"huella": "a67bb5e8e676"
+},
+"criaturas-y-objetos/bestiario/saga-annis": {
+"alta": "2026-11-25T23:58-03:00",
+"fecha": "2026-11-25T23:58-03:00",
+"huella": "5f1d4280e53c"
+},
+"criaturas-y-objetos/bestiario/saga-nocturna": {
+"alta": "2026-11-25T23:58-03:00",
+"fecha": "2026-11-25T23:58-03:00",
+"huella": "d2cefb37f24d"
+},
+"criaturas-y-objetos/bestiario/saga-verde": {
+"alta": "2026-11-25T23:58-03:00",
+"fecha": "2026-11-25T23:58-03:00",
+"huella": "f105c9bb2a4a"
+},
+"criaturas-y-objetos/bestiario/salamandra": {
+"alta": "2026-11-25T23:58-03:00",
+"fecha": "2026-11-25T23:58-03:00",
+"huella": "52c9ed28931c"
+},
+"criaturas-y-objetos/bestiario/salamandra-noble": {
+"alta": "2026-11-25T23:58-03:00",
+"fecha": "2026-11-25T23:58-03:00",
+"huella": "d38312c60213"
+},
+"criaturas-y-objetos/bestiario/sombra": {
+"alta": "2026-11-25T23:58-03:00",
+"fecha": "2026-11-25T23:58-03:00",
+"huella": "16206fdc5bf3"
+},
+"criaturas-y-objetos/bestiario/sátiro": {
+"alta": "2026-11-25T23:58-03:00",
+"fecha": "2026-11-25T23:58-03:00",
+"huella": "99ce7f457463"
+},
+"criaturas-y-objetos/bestiario/tejón": {
+"alta": "2026-11-25T23:58-03:00",
+"fecha": "2026-11-25T23:58-03:00",
+"huella": "901404a2180c"
+},
+"criaturas-y-objetos/bestiario/tejón-terrible": {
+"alta": "2026-11-25T23:58-03:00",
+"fecha": "2026-11-25T23:58-03:00",
+"huella": "4686547170e6"
+},
+"criaturas-y-objetos/bestiario/tendriculos": {
+"alta": "2026-11-25T23:58-03:00",
+"fecha": "2026-11-25T23:58-03:00",
+"huella": "72760de98f51"
+},
+"criaturas-y-objetos/bestiario/tigre": {
+"alta": "2026-11-25T23:58-03:00",
+"fecha": "2026-11-25T23:58-03:00",
+"huella": "d67ebcf662d3"
+},
+"criaturas-y-objetos/bestiario/tigre-terrible": {
+"alta": "2026-11-25T23:58-03:00",
+"fecha": "2026-11-25T23:58-03:00",
+"huella": "4d129dc003e4"
+},
+"criaturas-y-objetos/bestiario/titán": {
+"alta": "2026-11-25T23:58-03:00",
+"fecha": "2026-11-25T23:58-03:00",
+"huella": "1b976745d9d5"
+},
+"criaturas-y-objetos/bestiario/troglodita": {
+"alta": "2026-11-25T23:58-03:00",
+"fecha": "2026-11-25T23:58-03:00",
+"huella": "baf44ce183e6"
+},
+"criaturas-y-objetos/bestiario/trol": {
+"alta": "2026-11-25T23:58-03:00",
+"fecha": "2026-11-25T23:58-03:00",
+"huella": "d5285dfa6301"
+},
+"criaturas-y-objetos/bestiario/tropas-de-cormyr/index": {
+"alta": "2026-12-03T22:45-03:00",
+"fecha": "2026-12-03T22:45-03:00",
+"huella": "85c4fa320a73"
+},
+"criaturas-y-objetos/bestiario/tropas-de-cormyr/purple-dragons/arquero-montado-de-los-purple-dragons": {
+"alta": "2026-12-03T22:45-03:00",
+"fecha": "2026-12-03T22:45-03:00",
+"huella": "6ae8713c69bd"
+},
+"criaturas-y-objetos/bestiario/tropas-de-cormyr/purple-dragons/firstsword": {
+"alta": "2026-12-03T22:45-03:00",
+"fecha": "2026-12-03T22:45-03:00",
+"huella": "40502cc0a085"
+},
+"criaturas-y-objetos/bestiario/tropas-de-cormyr/purple-dragons/purple-dragon-de-patrulla": {
+"alta": "2026-12-03T22:45-03:00",
+"fecha": "2026-12-03T22:45-03:00",
+"huella": "4284f987d5ed"
+},
+"criaturas-y-objetos/bestiario/tropas-de-cormyr/purple-dragons/purple-dragon-de-ronda": {
+"alta": "2026-12-03T22:45-03:00",
+"fecha": "2026-12-03T22:45-03:00",
+"huella": "5c4126b830e3"
+},
+"criaturas-y-objetos/bestiario/tropas-de-cormyr/purple-dragons/swordcaptain": {
+"alta": "2026-12-03T22:45-03:00",
+"fecha": "2026-12-03T22:45-03:00",
+"huella": "09e4c9d228f5"
+},
+"criaturas-y-objetos/bestiario/tropas-de-cormyr/purple-dragons/telsword": {
+"alta": "2026-12-03T22:45-03:00",
+"fecha": "2026-12-03T22:45-03:00",
+"huella": "66de3f8146b0"
+},
+"criaturas-y-objetos/bestiario/tropas-de-cormyr/war-wizards/war-wizard-de-patrulla": {
+"alta": "2026-12-03T22:45-03:00",
+"fecha": "2026-12-03T22:45-03:00",
+"huella": "f75f4f8ca55f"
+},
+"criaturas-y-objetos/bestiario/tumulario": {
+"alta": "2026-11-25T23:58-03:00",
+"fecha": "2026-11-25T23:58-03:00",
+"huella": "30c56da367e1"
+},
+"criaturas-y-objetos/bestiario/unicornio": {
+"alta": "2026-11-25T23:58-03:00",
+"fecha": "2026-11-25T23:58-03:00",
+"huella": "86532d4a17e9"
+},
+"criaturas-y-objetos/bestiario/víbora-mediana": {
+"alta": "2026-11-25T23:58-03:00",
+"fecha": "2026-11-25T23:58-03:00",
+"huella": "6e04b1f68375"
+},
+"criaturas-y-objetos/bestiario/xorn": {
+"alta": "2026-11-25T23:58-03:00",
+"fecha": "2026-11-25T23:58-03:00",
+"huella": "59998ccdab7f"
+},
+"criaturas-y-objetos/bestiario/xorn-corriente": {
+"alta": "2026-11-25T23:58-03:00",
+"fecha": "2026-11-25T23:58-03:00",
+"huella": "225b19e151b3"
+},
+"criaturas-y-objetos/bestiario/zombi": {
+"alta": "2026-11-25T23:58-03:00",
+"fecha": "2026-11-25T23:58-03:00",
+"huella": "fcbd16393ac1"
+},
+"criaturas-y-objetos/bestiario/águila": {
+"alta": "2026-11-25T23:58-03:00",
+"fecha": "2026-11-25T23:58-03:00",
+"huella": "7832bdb80c93"
+},
+"criaturas-y-objetos/bestiario/águila-gigante": {
+"alta": "2026-11-25T23:58-03:00",
+"fecha": "2026-11-25T23:58-03:00",
+"huella": "62b529dfd9de"
+},
+"criaturas-y-objetos/objetos-mágicos/albruin": {
+"alta": "2026-12-22T19:29-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "72f30bac0e2e"
+},
+"criaturas-y-objetos/objetos-mágicos/ansrivarr": {
+"alta": "2026-12-22T19:29-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "274fc5e28a13"
+},
+"criaturas-y-objetos/objetos-mágicos/battlestar-bracers": {
+"alta": "2026-12-22T19:29-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "de1fb403cd0b"
+},
+"criaturas-y-objetos/objetos-mágicos/baulgroth's-blade": {
+"alta": "2026-12-22T19:29-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "703a681aff10"
+},
+"criaturas-y-objetos/objetos-mágicos/circle-of-fangs": {
+"alta": "2026-12-22T19:29-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "d8946a669769"
+},
+"criaturas-y-objetos/objetos-mágicos/commander's-ring": {
+"alta": "2026-12-22T19:29-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "f44b835487fd"
+},
+"criaturas-y-objetos/objetos-mágicos/cormyrian-goblinthrasher": {
+"alta": "2026-12-22T19:29-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "260ea9cffa49"
+},
+"criaturas-y-objetos/objetos-mágicos/cormyrian-greatshield": {
+"alta": "2026-12-27T01:17-03:00",
+"fecha": "2026-12-27T01:17-03:00",
+"huella": "ee523947346f"
+},
+"criaturas-y-objetos/objetos-mágicos/elminster's-anklet": {
+"alta": "2026-12-27T01:17-03:00",
+"fecha": "2026-12-27T01:17-03:00",
+"huella": "096c056a8ef4"
+},
+"criaturas-y-objetos/objetos-mágicos/emergency-boot-rod-(azoun-iv)": {
+"alta": "2026-12-27T01:17-03:00",
+"fecha": "2026-12-27T01:17-03:00",
+"huella": "dea0fe1b441f"
+},
+"criaturas-y-objetos/objetos-mágicos/four-floating-crowns": {
+"alta": "2026-12-22T19:29-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "1955befa8961"
+},
+"criaturas-y-objetos/objetos-mágicos/four-from-cormyr": {
+"alta": "2026-12-22T19:29-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "fab3280cdaa1"
+},
+"criaturas-y-objetos/objetos-mágicos/harp-of-healing": {
+"alta": "2026-12-22T19:29-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "0fe304a72195"
+},
+"criaturas-y-objetos/objetos-mágicos/hider": {
+"alta": "2026-12-27T01:17-03:00",
+"fecha": "2026-12-27T01:17-03:00",
+"huella": "bb5bd3eef26f"
+},
+"criaturas-y-objetos/objetos-mágicos/ilbratha": {
+"alta": "2026-12-22T19:29-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "6d8e2d114e71"
+},
+"criaturas-y-objetos/objetos-mágicos/index": {
+"alta": "2026-12-22T19:29-03:00",
+"fecha": "2026-12-23T13:04-03:00",
+"huella": "a599f3a116a2"
+},
+"criaturas-y-objetos/objetos-mágicos/iron-helm-of-heroes": {
+"alta": "2026-12-22T19:29-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "12641d33b1e4"
+},
+"criaturas-y-objetos/objetos-mágicos/moonarc": {
+"alta": "2026-12-22T19:29-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "6a660609590e"
+},
+"criaturas-y-objetos/objetos-mágicos/necreme": {
+"alta": "2026-12-22T19:29-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "18e973997e14"
+},
+"criaturas-y-objetos/objetos-mágicos/orbyn": {
+"alta": "2026-12-22T19:29-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "9fcd1a61cf8e"
+},
+"criaturas-y-objetos/objetos-mágicos/passagestone": {
+"alta": "2026-12-22T19:29-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "e3b4607ce3c1"
+},
+"criaturas-y-objetos/objetos-mágicos/peacemaker's-rod": {
+"alta": "2026-12-22T19:29-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "f22b9a37f638"
+},
+"criaturas-y-objetos/objetos-mágicos/purple-dragon-ring": {
+"alta": "2026-12-22T19:29-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "d9c315caf742"
+},
+"criaturas-y-objetos/objetos-mágicos/ring-of-swords": {
+"alta": "2026-12-22T19:29-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "a6195d7fbb24"
+},
+"criaturas-y-objetos/objetos-mágicos/ring-of-teleportation-(azoun-iv)": {
+"alta": "2026-12-22T19:29-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "32c42190a813"
+},
+"criaturas-y-objetos/objetos-mágicos/ring-of-winter": {
+"alta": "2026-12-22T19:29-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "2adfd4f846fd"
+},
+"criaturas-y-objetos/objetos-mágicos/rissar": {
+"alta": "2026-12-22T19:29-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "a98a0e94a781"
+},
+"criaturas-y-objetos/objetos-mágicos/royal-signet-of-the-obarskyrs": {
+"alta": "2026-12-22T19:29-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "e1c72ff78e7c"
+},
+"criaturas-y-objetos/objetos-mágicos/scepter-of-lords": {
+"alta": "2026-12-22T19:29-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "bdd6afaadad3"
+},
+"criaturas-y-objetos/objetos-mágicos/seven-lost-rings-of-mhzentul": {
+"alta": "2026-12-22T19:29-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "e4392b040d3e"
+},
+"criaturas-y-objetos/objetos-mágicos/shadow-shard-(despayr)": {
+"alta": "2026-12-22T19:29-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "f4a9c8bb9785"
+},
+"criaturas-y-objetos/objetos-mágicos/shiningbite": {
+"alta": "2026-12-22T19:29-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "e2369fbd19cc"
+},
+"criaturas-y-objetos/objetos-mágicos/starry-gnosis": {
+"alta": "2026-12-22T19:29-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "e29bcab2c74c"
+},
+"criaturas-y-objetos/objetos-mágicos/symylazarr": {
+"alta": "2026-12-22T19:29-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "fa0a9e0a14fa"
+},
+"criaturas-y-objetos/objetos-mágicos/teleport-gem-(filfaeril)": {
+"alta": "2026-12-22T19:29-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "a4f3447b8de6"
+},
+"criaturas-y-objetos/objetos-mágicos/vigilant-blade": {
+"alta": "2026-12-27T01:17-03:00",
+"fecha": "2026-12-27T01:17-03:00",
+"huella": "27910fea04df"
+},
+"criaturas-y-objetos/objetos-mágicos/war-wizard-cloak": {
+"alta": "2026-12-22T19:29-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "b2f1e313d2ef"
+},
+"criaturas-y-objetos/objetos-mágicos/wyvern's-spur": {
+"alta": "2026-12-22T19:29-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "b869b4331eff"
+},
+"criaturas-y-objetos/objetos-mágicos/wyvern-crown-of-cormyr": {
+"alta": "2026-12-22T19:29-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "214ee0f4e34a"
+},
+"cómo-leer-esta-crónica": {
+"alta": "2026-11-22T23:55-03:00",
+"fecha": "2026-11-22T23:55-03:00",
+"huella": "6876bca5f0df"
+},
+"el-reino/corona-y-gobierno": {
+"alta": "2026-11-18T22:22-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "58609570b7f2"
+},
+"el-reino/economía,-impuestos-y-moneda": {
+"alta": "2026-11-18T22:22-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "61b18c661525"
+},
+"el-reino/ejército-y-defensa": {
+"alta": "2026-11-18T22:22-03:00",
+"fecha": "2026-11-25T23:58-03:00",
+"huella": "bcbe663d539b"
+},
+"el-reino/leyes-y-justicia": {
+"alta": "2026-11-18T22:22-03:00",
+"fecha": "2026-12-11T07:54-03:00",
+"huella": "d5e53bcbae2c"
+},
+"el-reino/títulos-y-heráldica": {
+"alta": "2026-11-18T22:22-03:00",
+"fecha": "2026-12-07T23:57-03:00",
+"huella": "fb4fb7aa941e"
+},
+"fuentes": {
+"alta": "2026-11-14T17:35-03:00",
+"fecha": "2026-12-27T10:03-03:00",
+"huella": "16da5e7e7586"
+},
+"geografía/castillos/arabellan-palace": {
+"alta": "2026-12-26T22:10-03:00",
+"fecha": "2026-12-26T22:10-03:00",
+"huella": "1a2a62215ec6"
+},
+"geografía/castillos/border-outpost": {
+"alta": "2026-12-22T19:29-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "7c8597e25c3d"
+},
+"geografía/castillos/calantar's-gate": {
+"alta": "2026-12-27T16:48-03:00",
+"fecha": "2026-12-27T16:48-03:00",
+"huella": "b3499d3dda49"
+},
+"geografía/castillos/castle-crag": {
+"alta": "2026-11-14T17:35-03:00",
+"fecha": "2026-11-22T23:55-03:00",
+"huella": "cbcebe5c3a87"
+},
+"geografía/castillos/castle-kilgrave": {
+"alta": "2026-12-22T19:29-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "0144cb58de3d"
+},
+"geografía/castillos/citadel-(arabel)": {
+"alta": "2026-12-24T01:05-03:00",
+"fecha": "2026-12-24T01:05-03:00",
+"huella": "e6202d036fce"
+},
+"geografía/castillos/citadel-of-the-purple-dragons": {
+"alta": "2026-12-22T19:29-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "25c34f910fb0"
+},
+"geografía/castillos/darkhold": {
+"alta": "2026-11-24T07:08-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "1b26d1f9d103"
+},
+"geografía/castillos/eastgate-(arabel)": {
+"alta": "2026-12-27T10:03-03:00",
+"fecha": "2026-12-27T16:48-03:00",
+"huella": "d47d79977e4c"
+},
+"geografía/castillos/helmlands": {
+"alta": "2026-11-14T17:35-03:00",
+"fecha": "2026-11-22T23:55-03:00",
+"huella": "96a5f4fd21e0"
+},
+"geografía/castillos/high-horn": {
+"alta": "2026-11-14T17:35-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "3a7e9d3faafb"
+},
+"geografía/castillos/high-horn-gate": {
+"alta": "2026-12-27T16:48-03:00",
+"fecha": "2026-12-27T16:48-03:00",
+"huella": "e4fbc5aa3f7d"
+},
+"geografía/castillos/high-towers": {
+"alta": "2026-12-22T19:29-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "bd66d3c7fd7b"
+},
+"geografía/castillos/huthduth": {
+"alta": "2026-12-22T19:29-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "818baba49fa1"
+},
+"geografía/castillos/irlingstar": {
+"alta": "2026-12-22T19:29-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "eb41f1c69b69"
+},
+"geografía/castillos/old-axe": {
+"alta": "2026-11-14T17:35-03:00",
+"fecha": "2026-11-22T23:55-03:00",
+"huella": "8f4acd64aa95"
+},
+"geografía/castillos/oldstone-hall": {
+"alta": "2026-12-22T19:29-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "a9eb40b83f4c"
+},
+"geografía/castillos/redstone-castle": {
+"alta": "2026-12-22T19:29-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "2233784fcdc1"
+},
+"geografía/castillos/shield-house": {
+"alta": "2026-12-27T01:17-03:00",
+"fecha": "2026-12-27T01:17-03:00",
+"huella": "f46cba17ab85"
+},
+"geografía/castillos/slingdyke": {
+"alta": "2026-12-22T19:29-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "d49345a98275"
+},
+"geografía/castillos/starwater-keep": {
+"alta": "2026-12-22T19:29-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "42e838564e2d"
+},
+"geografía/castillos/thistleflame-keep": {
+"alta": "2026-12-22T19:29-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "460e43483a52"
+},
+"geografía/castillos/wyvernwatch-castle": {
+"alta": "2026-12-22T19:29-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "86e21ec9d16e"
+},
+"geografía/ciudades/arabel": {
+"alta": "2026-11-14T17:35-03:00",
+"fecha": "2026-12-27T22:41-03:00",
+"huella": "f841df26c032"
+},
+"geografía/ciudades/asbravn": {
+"alta": "2026-12-22T19:29-03:00",
+"fecha": "2026-12-23T15:43-03:00",
+"huella": "902eb76f1d65"
+},
+"geografía/ciudades/berdusk": {
+"alta": "2026-11-25T23:58-03:00",
+"fecha": "2026-12-23T15:43-03:00",
+"huella": "4e1b35edaec7"
+},
+"geografía/ciudades/daerlun": {
+"alta": "2026-11-25T23:58-03:00",
+"fecha": "2026-12-23T15:43-03:00",
+"huella": "65e2e85d7045"
+},
+"geografía/ciudades/dawngleam": {
+"alta": "2026-12-22T19:29-03:00",
+"fecha": "2026-12-23T15:43-03:00",
+"huella": "df3d5ef9bd12"
+},
+"geografía/ciudades/hluthvar": {
+"alta": "2026-12-22T19:29-03:00",
+"fecha": "2026-12-23T15:43-03:00",
+"huella": "23b462cd06a2"
+},
+"geografía/ciudades/index": {
+"alta": "2026-12-22T19:29-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "85ce3bc3705b"
+},
+"geografía/ciudades/iriaebor": {
+"alta": "2026-11-25T23:58-03:00",
+"fecha": "2026-12-27T10:03-03:00",
+"huella": "5e63c2d355c2"
+},
+"geografía/ciudades/marsember": {
+"alta": "2026-11-14T17:35-03:00",
+"fecha": "2026-12-23T15:43-03:00",
+"huella": "d201e0e36934"
+},
+"geografía/ciudades/priapurl": {
+"alta": "2026-12-22T19:29-03:00",
+"fecha": "2026-12-23T15:43-03:00",
+"huella": "9e507286d6ae"
+},
+"geografía/ciudades/suzail": {
+"alta": "2026-11-14T17:35-03:00",
+"fecha": "2026-12-27T23:01-03:00",
+"huella": "4c553c85b077"
+},
+"geografía/ciudades/tilverton": {
+"alta": "2026-11-14T17:35-03:00",
+"fecha": "2026-12-23T15:43-03:00",
+"huella": "515d116302e8"
+},
+"geografía/establecimientos/arabel/posadas-y-tabernas/rhalseer's": {
+"alta": "2026-11-15T13:10-03:00",
+"fecha": "2026-12-11T07:54-03:00",
+"huella": "b91ad7aa6c38"
+},
+"geografía/establecimientos/arabel/posadas-y-tabernas/scarlet-spear": {
+"alta": "2026-12-22T19:29-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "104fde0892fa"
+},
+"geografía/establecimientos/arabel/posadas-y-tabernas/shassra's": {
+"alta": "2026-11-15T13:10-03:00",
+"fecha": "2026-12-28T14:08-03:00",
+"huella": "92255e58e0b4"
+},
+"geografía/establecimientos/arabel/posadas-y-tabernas/the-black-hound": {
+"alta": "2026-11-15T13:10-03:00",
+"fecha": "2026-12-11T07:54-03:00",
+"huella": "88051d576c33"
+},
+"geografía/establecimientos/arabel/posadas-y-tabernas/the-dancing-dracolisk": {
+"alta": "2026-11-15T13:10-03:00",
+"fecha": "2026-12-11T07:54-03:00",
+"huella": "17f4d4d458d6"
+},
+"geografía/establecimientos/arabel/posadas-y-tabernas/the-dancing-dragon": {
+"alta": "2026-11-15T13:10-03:00",
+"fecha": "2026-12-11T07:54-03:00",
+"huella": "2e5f1f930a45"
+},
+"geografía/establecimientos/arabel/posadas-y-tabernas/the-elfskull-inn": {
+"alta": "2026-11-15T13:10-03:00",
+"fecha": "2026-12-27T22:41-03:00",
+"huella": "b5e1b34c90ee"
+},
+"geografía/establecimientos/arabel/posadas-y-tabernas/the-falcon's-rest": {
+"alta": "2026-11-15T13:10-03:00",
+"fecha": "2026-12-28T14:08-03:00",
+"huella": "cfcb040c2391"
+},
+"geografía/establecimientos/arabel/posadas-y-tabernas/the-hungry-man": {
+"alta": "2026-11-15T13:10-03:00",
+"fecha": "2026-12-27T22:41-03:00",
+"huella": "70ec8196f1b1"
+},
+"geografía/establecimientos/arabel/posadas-y-tabernas/the-lavender-lion": {
+"alta": "2026-11-15T13:10-03:00",
+"fecha": "2026-12-27T16:48-03:00",
+"huella": "8edbb669b854"
+},
+"geografía/establecimientos/arabel/posadas-y-tabernas/the-moonlit-touch": {
+"alta": "2026-11-15T13:10-03:00",
+"fecha": "2026-12-11T07:54-03:00",
+"huella": "537fa503efc8"
+},
+"geografía/establecimientos/arabel/posadas-y-tabernas/the-murdered-manticore": {
+"alta": "2026-11-15T13:10-03:00",
+"fecha": "2026-12-11T07:54-03:00",
+"huella": "8efd54a066a8"
+},
+"geografía/establecimientos/arabel/posadas-y-tabernas/the-nine-fires": {
+"alta": "2026-11-15T13:10-03:00",
+"fecha": "2026-12-27T22:41-03:00",
+"huella": "8739f7b3bdf4"
+},
+"geografía/establecimientos/arabel/posadas-y-tabernas/the-pride-of-arabel": {
+"alta": "2026-11-15T13:10-03:00",
+"fecha": "2026-12-27T03:02-03:00",
+"huella": "5aee6b7bf401"
+},
+"geografía/establecimientos/arabel/posadas-y-tabernas/the-red-stirge": {
+"alta": "2026-11-15T13:10-03:00",
+"fecha": "2026-12-11T07:54-03:00",
+"huella": "47349aec72d0"
+},
+"geografía/establecimientos/arabel/posadas-y-tabernas/the-two-headed-lion": {
+"alta": "2026-11-15T13:10-03:00",
+"fecha": "2026-12-11T07:54-03:00",
+"huella": "fcd22b15873f"
+},
+"geografía/establecimientos/arabel/posadas-y-tabernas/the-watchful-lynx": {
+"alta": "2026-11-15T13:10-03:00",
+"fecha": "2026-12-11T07:54-03:00",
+"huella": "035614e4d077"
+},
+"geografía/establecimientos/arabel/posadas-y-tabernas/the-weary-knight": {
+"alta": "2026-11-15T13:10-03:00",
+"fecha": "2026-12-27T10:03-03:00",
+"huella": "3c7b751fd532"
+},
+"geografía/establecimientos/arabel/posadas-y-tabernas/the-wild-goose": {
+"alta": "2026-11-15T13:10-03:00",
+"fecha": "2026-12-27T22:41-03:00",
+"huella": "dc173bfd3564"
+},
+"geografía/establecimientos/arabel/posadas-y-tabernas/the-wink-and-kiss": {
+"alta": "2026-11-15T13:10-03:00",
+"fecha": "2026-12-11T07:54-03:00",
+"huella": "1f9f91ab8a1b"
+},
+"geografía/establecimientos/arabel/posadas-y-tabernas/the-world-serpent-inn": {
+"alta": "2026-11-15T13:10-03:00",
+"fecha": "2026-12-27T22:41-03:00",
+"huella": "9caf53bfa329"
+},
+"geografía/establecimientos/arabel/templos/shrine-to-deneir-(arabel)": {
+"alta": "2026-12-28T22:07-03:00",
+"fecha": "2026-12-28T22:07-03:00",
+"huella": "1c4255c25201"
+},
+"geografía/establecimientos/arabel/templos/shrine-to-helm-(arabel)": {
+"alta": "2026-12-28T22:07-03:00",
+"fecha": "2026-12-28T22:07-03:00",
+"huella": "67d90e578947"
+},
+"geografía/establecimientos/arabel/templos/shrine-to-lliira-(arabel)": {
+"alta": "2026-12-28T22:07-03:00",
+"fecha": "2026-12-28T22:07-03:00",
+"huella": "fae05c94aed1"
+},
+"geografía/establecimientos/arabel/templos/shrine-to-milil-(arabel)": {
+"alta": "2026-12-28T22:07-03:00",
+"fecha": "2026-12-28T22:07-03:00",
+"huella": "75b4019b872e"
+},
+"geografía/establecimientos/arabel/templos/the-harvest-altar": {
+"alta": "2026-12-28T22:07-03:00",
+"fecha": "2026-12-28T22:07-03:00",
+"huella": "21104d6d13f6"
+},
+"geografía/establecimientos/arabel/templos/the-lady's-house": {
+"alta": "2026-11-15T13:10-03:00",
+"fecha": "2026-12-26T23:53-03:00",
+"huella": "fe6a02dce4db"
+},
+"geografía/establecimientos/arabel/tiendas-y-oficios/dulbiir's": {
+"alta": "2026-11-15T13:10-03:00",
+"fecha": "2026-12-11T07:54-03:00",
+"huella": "7e62ef4ce1d9"
+},
+"geografía/establecimientos/arabel/tiendas-y-oficios/elhazir's-exotica": {
+"alta": "2026-11-15T13:10-03:00",
+"fecha": "2026-12-27T22:41-03:00",
+"huella": "191e2216db9d"
+},
+"geografía/establecimientos/arabel/tiendas-y-oficios/eyes-and-ears-of-arabel": {
+"alta": "2026-12-22T19:29-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "bfa1f32e9ff0"
+},
+"geografía/establecimientos/arabel/tiendas-y-oficios/the-baths": {
+"alta": "2026-11-15T13:10-03:00",
+"fecha": "2026-12-27T10:03-03:00",
+"huella": "556178734899"
+},
+"geografía/establecimientos/arabel/tiendas-y-oficios/the-dragon's-rest": {
+"alta": "2026-12-28T14:08-03:00",
+"fecha": "2026-12-28T14:08-03:00",
+"huella": "045bc12c6dfc"
+},
+"geografía/establecimientos/arabel/tiendas-y-oficios/the-lamps": {
+"alta": "2026-11-15T13:10-03:00",
+"fecha": "2026-12-11T07:54-03:00",
+"huella": "1e6308cf5529"
+},
+"geografía/establecimientos/arabel/tiendas-y-oficios/watchful-shield": {
+"alta": "2026-12-28T14:08-03:00",
+"fecha": "2026-12-28T14:08-03:00",
+"huella": "164d0deec50c"
+},
+"geografía/establecimientos/aunkspear/posadas-y-tabernas/the-golden-plow": {
+"alta": "2026-11-15T13:10-03:00",
+"fecha": "2026-12-11T07:54-03:00",
+"huella": "a5bbde36af93"
+},
+"geografía/establecimientos/aunkspear/tiendas-y-oficios/royal-blood-carvers--and--carpentry": {
+"alta": "2026-11-15T13:10-03:00",
+"fecha": "2026-12-11T07:54-03:00",
+"huella": "9023f11e6977"
+},
+"geografía/establecimientos/bogbrook/posadas-y-tabernas/the-utter-inn": {
+"alta": "2026-11-15T13:10-03:00",
+"fecha": "2026-12-11T07:54-03:00",
+"huella": "60955f63c2e1"
+},
+"geografía/establecimientos/caminos-y-parajes/posadas-y-tabernas/journey's-rest-inn": {
+"alta": "2026-11-15T13:10-03:00",
+"fecha": "2026-12-12T18:12-03:00",
+"huella": "8b7e5fc796c4"
+},
+"geografía/establecimientos/caminos-y-parajes/posadas-y-tabernas/the-wanton-wyvern": {
+"alta": "2026-11-15T13:10-03:00",
+"fecha": "2026-12-11T07:54-03:00",
+"huella": "f9f80ccfed89"
+},
+"geografía/establecimientos/crownpost/posadas-y-tabernas/blisterfoot-inn": {
+"alta": "2026-11-15T13:10-03:00",
+"fecha": "2026-12-11T07:54-03:00",
+"huella": "611f40183046"
+},
+"geografía/establecimientos/crownpost/posadas-y-tabernas/the-wizards-pit": {
+"alta": "2026-11-15T13:10-03:00",
+"fecha": "2026-12-11T07:54-03:00",
+"huella": "725b4bb90b04"
+},
+"geografía/establecimientos/crownpost/tiendas-y-oficios/borgil's-bold-buckles": {
+"alta": "2026-11-15T13:10-03:00",
+"fecha": "2026-12-11T07:54-03:00",
+"huella": "b213b62d0488"
+},
+"geografía/establecimientos/crownpost/tiendas-y-oficios/erik-longeye,-helms-and-hilts": {
+"alta": "2026-11-15T13:10-03:00",
+"fecha": "2026-12-11T07:54-03:00",
+"huella": "e6d183c2058f"
+},
+"geografía/establecimientos/crownpost/tiendas-y-oficios/hornscar's-armory": {
+"alta": "2026-11-15T13:10-03:00",
+"fecha": "2026-12-11T07:54-03:00",
+"huella": "e14b1f9d2afd"
+},
+"geografía/establecimientos/crownpost/tiendas-y-oficios/jarn's-place": {
+"alta": "2026-11-15T13:10-03:00",
+"fecha": "2026-12-11T07:54-03:00",
+"huella": "8fc1f03b81f6"
+},
+"geografía/establecimientos/crownpost/tiendas-y-oficios/the-arrow-in-flight": {
+"alta": "2026-11-15T13:10-03:00",
+"fecha": "2026-12-12T18:12-03:00",
+"huella": "221b34929976"
+},
+"geografía/establecimientos/crownpost/tiendas-y-oficios/the-black-bottle-pottery": {
+"alta": "2026-11-15T13:10-03:00",
+"fecha": "2026-12-11T07:54-03:00",
+"huella": "5a1f7ade3d36"
+},
+"geografía/establecimientos/crownpost/tiendas-y-oficios/the-crystal-wyvern": {
+"alta": "2026-11-15T13:10-03:00",
+"fecha": "2026-12-11T07:54-03:00",
+"huella": "6aba6d19cd2d"
+},
+"geografía/establecimientos/crownpost/tiendas-y-oficios/the-silver-feather": {
+"alta": "2026-11-15T13:10-03:00",
+"fecha": "2026-12-11T07:54-03:00",
+"huella": "0f0e18cefe83"
+},
+"geografía/establecimientos/cómo-se-valoran-los-locales": {
+"alta": "2026-12-02T23:02-03:00",
+"fecha": "2026-12-02T23:02-03:00",
+"huella": "6344ad9e0378"
+},
+"geografía/establecimientos/dawngleam/posadas-y-tabernas/the-maiden-danced-at-dawn": {
+"alta": "2026-11-15T13:10-03:00",
+"fecha": "2026-12-11T07:54-03:00",
+"huella": "9cd38f9a2139"
+},
+"geografía/establecimientos/dawngleam/posadas-y-tabernas/the-moondown-mooring": {
+"alta": "2026-11-15T13:10-03:00",
+"fecha": "2026-12-11T07:54-03:00",
+"huella": "a14856317464"
+},
+"geografía/establecimientos/dawngleam/tiendas-y-oficios/argyr's-realmsry": {
+"alta": "2026-11-15T13:10-03:00",
+"fecha": "2026-12-11T07:54-03:00",
+"huella": "a353063c8370"
+},
+"geografía/establecimientos/dhedluk/posadas-y-tabernas/the-blushing-maiden": {
+"alta": "2026-11-15T13:10-03:00",
+"fecha": "2026-12-11T07:54-03:00",
+"huella": "c90961c16c3e"
+},
+"geografía/establecimientos/espar/posadas-y-tabernas/the-watchful-eye": {
+"alta": "2026-11-15T13:10-03:00",
+"fecha": "2026-12-11T07:54-03:00",
+"huella": "d37b83474ed3"
+},
+"geografía/establecimientos/espar/templos/sentinel-rock": {
+"alta": "2026-11-15T13:10-03:00",
+"fecha": "2026-11-22T23:55-03:00",
+"huella": "1ef5c834a8ee"
+},
+"geografía/establecimientos/espar/tiendas-y-oficios/ondrar's-scroll-shop": {
+"alta": "2026-11-15T13:10-03:00",
+"fecha": "2026-12-11T07:54-03:00",
+"huella": "1821a56937f4"
+},
+"geografía/establecimientos/eveningstar/posadas-y-tabernas/olff's-rest": {
+"alta": "2026-11-15T13:10-03:00",
+"fecha": "2026-12-11T07:54-03:00",
+"huella": "e9e3884926af"
+},
+"geografía/establecimientos/eveningstar/posadas-y-tabernas/tethyr's-court": {
+"alta": "2026-11-15T13:10-03:00",
+"fecha": "2026-12-11T07:54-03:00",
+"huella": "9697a81fc9ee"
+},
+"geografía/establecimientos/eveningstar/posadas-y-tabernas/the-golden-unicorn-inn": {
+"alta": "2026-11-15T13:10-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "e36e4a248e6c"
+},
+"geografía/establecimientos/eveningstar/posadas-y-tabernas/the-hailing-hand-inn": {
+"alta": "2026-11-15T13:10-03:00",
+"fecha": "2026-11-22T23:55-03:00",
+"huella": "a435533a1e91"
+},
+"geografía/establecimientos/eveningstar/posadas-y-tabernas/the-lonesome-tankard": {
+"alta": "2026-11-15T13:10-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "24304d055c8f"
+},
+"geografía/establecimientos/eveningstar/posadas-y-tabernas/the-low-lantern": {
+"alta": "2026-11-15T13:10-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "b5c0796bc973"
+},
+"geografía/establecimientos/eveningstar/posadas-y-tabernas/the-welcoming-hand": {
+"alta": "2026-11-15T13:10-03:00",
+"fecha": "2026-11-22T23:55-03:00",
+"huella": "87f544a87207"
+},
+"geografía/establecimientos/eveningstar/templos/the-house-of-the-morning": {
+"alta": "2026-11-15T13:10-03:00",
+"fecha": "2026-12-11T07:54-03:00",
+"huella": "8d3b95fd6f23"
+},
+"geografía/establecimientos/eveningstar/tiendas-y-oficios/baskar's-nook": {
+"alta": "2026-11-15T13:10-03:00",
+"fecha": "2026-12-11T07:54-03:00",
+"huella": "aabf17bc5a8c"
+},
+"geografía/establecimientos/eveningstar/tiendas-y-oficios/deltar's-mill": {
+"alta": "2026-11-15T13:10-03:00",
+"fecha": "2026-12-11T07:54-03:00",
+"huella": "1dbfc600a732"
+},
+"geografía/establecimientos/eveningstar/tiendas-y-oficios/ebbard-highsong,-butcher": {
+"alta": "2026-11-15T13:10-03:00",
+"fecha": "2026-12-11T07:54-03:00",
+"huella": "a7de32e3aa2c"
+},
+"geografía/establecimientos/eveningstar/tiendas-y-oficios/orsborg's-adornments": {
+"alta": "2026-11-15T13:10-03:00",
+"fecha": "2026-12-11T07:54-03:00",
+"huella": "3bf161a70304"
+},
+"geografía/establecimientos/eveningstar/tiendas-y-oficios/syndair's-cloth-fancies": {
+"alta": "2026-11-15T13:10-03:00",
+"fecha": "2026-12-11T07:54-03:00",
+"huella": "8e116724837b"
+},
+"geografía/establecimientos/eveningstar/tiendas-y-oficios/the-iron-hand": {
+"alta": "2026-11-15T13:10-03:00",
+"fecha": "2026-12-11T07:54-03:00",
+"huella": "e4e74e55a9a0"
+},
+"geografía/establecimientos/eveningstar/tiendas-y-oficios/the-old-boot-(eveningstar)": {
+"alta": "2026-11-15T13:10-03:00",
+"fecha": "2026-12-11T07:54-03:00",
+"huella": "49b72f4f1b83"
+},
+"geografía/establecimientos/eveningstar/tiendas-y-oficios/the-silver-branch": {
+"alta": "2026-11-15T13:10-03:00",
+"fecha": "2026-12-11T07:54-03:00",
+"huella": "d10c2a021ef9"
+},
+"geografía/establecimientos/ghars/posadas-y-tabernas/the-bold-bard": {
+"alta": "2026-11-15T13:10-03:00",
+"fecha": "2026-12-11T07:54-03:00",
+"huella": "07f6c08dc244"
+},
+"geografía/establecimientos/ghars/posadas-y-tabernas/the-sheaf-of-wheat": {
+"alta": "2026-11-15T13:10-03:00",
+"fecha": "2026-12-11T07:54-03:00",
+"huella": "3cd7458f24a7"
+},
+"geografía/establecimientos/ghars/posadas-y-tabernas/the-silver-scythe": {
+"alta": "2026-11-15T13:10-03:00",
+"fecha": "2026-12-11T07:54-03:00",
+"huella": "458fafb88b00"
+},
+"geografía/establecimientos/ghars/posadas-y-tabernas/the-swamp-rat": {
+"alta": "2026-11-15T13:10-03:00",
+"fecha": "2026-12-11T07:54-03:00",
+"huella": "ad7de418b7c4"
+},
+"geografía/establecimientos/ghars/tiendas-y-oficios/durn's-smithy": {
+"alta": "2026-11-15T13:10-03:00",
+"fecha": "2026-12-11T07:54-03:00",
+"huella": "56e988999027"
+},
+"geografía/establecimientos/gladehap/posadas-y-tabernas/hot-highsun-handbreads": {
+"alta": "2026-11-15T13:10-03:00",
+"fecha": "2026-12-11T07:54-03:00",
+"huella": "15ce84ba83a9"
+},
+"geografía/establecimientos/gladehap/posadas-y-tabernas/the-baron's-bottle": {
+"alta": "2026-11-15T13:10-03:00",
+"fecha": "2026-12-11T07:54-03:00",
+"huella": "69fcd496c65d"
+},
+"geografía/establecimientos/gladehap/posadas-y-tabernas/the-snowbound-hound": {
+"alta": "2026-11-15T13:10-03:00",
+"fecha": "2026-12-11T07:54-03:00",
+"huella": "aff32d9a4ed5"
+},
+"geografía/establecimientos/gladehap/templos/gladehap-rock": {
+"alta": "2026-11-15T13:10-03:00",
+"fecha": "2026-11-15T13:10-03:00",
+"huella": "bb46803a5b23"
+},
+"geografía/establecimientos/gladehap/tiendas-y-oficios/barthemeir-needle--and--nail-works": {
+"alta": "2026-11-15T13:10-03:00",
+"fecha": "2026-12-11T07:54-03:00",
+"huella": "a7d38c04a35f"
+},
+"geografía/establecimientos/gladehap/tiendas-y-oficios/wyrmkindler-sausage-works": {
+"alta": "2026-11-15T13:10-03:00",
+"fecha": "2026-12-11T07:54-03:00",
+"huella": "48357208b10b"
+},
+"geografía/establecimientos/gray-oaks/posadas-y-tabernas/the-trailswatch": {
+"alta": "2026-11-15T13:10-03:00",
+"fecha": "2026-12-11T07:54-03:00",
+"huella": "dffca9b07b5f"
+},
+"geografía/establecimientos/greatgaunt/posadas-y-tabernas/the-old-bucket-drops": {
+"alta": "2026-11-15T13:10-03:00",
+"fecha": "2026-12-11T07:54-03:00",
+"huella": "b6aa1f171f6d"
+},
+"geografía/establecimientos/greatgaunt/posadas-y-tabernas/the-twelve-dancing-knights": {
+"alta": "2026-11-15T13:10-03:00",
+"fecha": "2026-12-11T07:54-03:00",
+"huella": "85985cd85392"
+},
+"geografía/establecimientos/greatgaunt/templos/moonrise-house": {
+"alta": "2026-11-15T13:10-03:00",
+"fecha": "2026-12-11T07:54-03:00",
+"huella": "91e2bd22be55"
+},
+"geografía/establecimientos/greatgaunt/tiendas-y-oficios/the-shield-of-glory": {
+"alta": "2026-11-15T13:10-03:00",
+"fecha": "2026-12-11T07:54-03:00",
+"huella": "04937b3a3780"
+},
+"geografía/establecimientos/halfhap/posadas-y-tabernas/blacknee's-halfhappenstance": {
+"alta": "2026-11-15T13:10-03:00",
+"fecha": "2026-12-11T07:54-03:00",
+"huella": "d342f409bb89"
+},
+"geografía/establecimientos/halfhap/posadas-y-tabernas/evershield's-embers": {
+"alta": "2026-11-15T13:10-03:00",
+"fecha": "2026-12-11T07:54-03:00",
+"huella": "09db63ad0eb4"
+},
+"geografía/establecimientos/halfhap/posadas-y-tabernas/oldcoats-inn": {
+"alta": "2026-11-15T13:10-03:00",
+"fecha": "2026-11-22T23:55-03:00",
+"huella": "b095ccff58db"
+},
+"geografía/establecimientos/halfhap/posadas-y-tabernas/the-doffed-cloak": {
+"alta": "2026-11-15T13:10-03:00",
+"fecha": "2026-12-11T07:54-03:00",
+"huella": "130fbbfcc5a2"
+},
+"geografía/establecimientos/halfhap/posadas-y-tabernas/the-marching-myrmidon": {
+"alta": "2026-11-15T13:10-03:00",
+"fecha": "2026-12-11T07:54-03:00",
+"huella": "7183803ba6b6"
+},
+"geografía/establecimientos/halfhap/templos/gloryhall": {
+"alta": "2026-11-15T13:10-03:00",
+"fecha": "2026-12-11T07:54-03:00",
+"huella": "965871fb99a9"
+},
+"geografía/establecimientos/halfhap/templos/house-of-duty": {
+"alta": "2026-11-15T13:10-03:00",
+"fecha": "2026-12-11T07:54-03:00",
+"huella": "b35afc31c751"
+},
+"geografía/establecimientos/halfhap/templos/lodge-of-luck": {
+"alta": "2026-11-15T13:10-03:00",
+"fecha": "2026-12-11T07:54-03:00",
+"huella": "6c138619c3f2"
+},
+"geografía/establecimientos/halfhap/tiendas-y-oficios/merry's-mounts-and-more": {
+"alta": "2026-11-15T13:10-03:00",
+"fecha": "2026-12-11T07:54-03:00",
+"huella": "b9f5570af6fe"
+},
+"geografía/establecimientos/halfhap/tiendas-y-oficios/nodric's-home": {
+"alta": "2026-11-15T13:10-03:00",
+"fecha": "2026-12-11T07:54-03:00",
+"huella": "71a9480f1842"
+},
+"geografía/establecimientos/halfhap/tiendas-y-oficios/short-and-tall-supplies": {
+"alta": "2026-11-15T13:10-03:00",
+"fecha": "2026-12-11T07:54-03:00",
+"huella": "894f1ea2e547"
+},
+"geografía/establecimientos/hilp/tiendas-y-oficios/the-slipper-shop": {
+"alta": "2026-11-15T13:10-03:00",
+"fecha": "2026-12-11T07:54-03:00",
+"huella": "4617fb169db5"
+},
+"geografía/establecimientos/hornshield/posadas-y-tabernas/the-weary-worker": {
+"alta": "2026-11-15T13:10-03:00",
+"fecha": "2026-12-11T07:54-03:00",
+"huella": "baa14a9c2c80"
+},
+"geografía/establecimientos/hultail/posadas-y-tabernas/the-blue-dragon's-bones": {
+"alta": "2026-11-15T13:10-03:00",
+"fecha": "2026-12-11T07:54-03:00",
+"huella": "0c6bc209adf7"
+},
+"geografía/establecimientos/hultail/posadas-y-tabernas/the-plate-of-eels": {
+"alta": "2026-11-15T13:10-03:00",
+"fecha": "2026-12-11T07:54-03:00",
+"huella": "6ad1a970f1a0"
+},
+"geografía/establecimientos/hultail/posadas-y-tabernas/the-sixcandles-inn": {
+"alta": "2026-11-15T13:10-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "7e537f4094a1"
+},
+"geografía/establecimientos/hultail/tiendas-y-oficios/trindar-shipyards": {
+"alta": "2026-11-15T13:10-03:00",
+"fecha": "2026-12-11T07:54-03:00",
+"huella": "0a00b1bb6e96"
+},
+"geografía/establecimientos/huthduth/templos/house-of-huthduth": {
+"alta": "2026-11-15T13:10-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "0ff114fafdbb"
+},
+"geografía/establecimientos/immersea/posadas-y-tabernas/five-fine-fish": {
+"alta": "2026-11-15T13:10-03:00",
+"fecha": "2026-12-11T07:54-03:00",
+"huella": "e5a2c402088b"
+},
+"geografía/establecimientos/immersea/posadas-y-tabernas/halaband's-inn": {
+"alta": "2026-11-15T13:10-03:00",
+"fecha": "2026-12-11T07:54-03:00",
+"huella": "694bf94ce963"
+},
+"geografía/establecimientos/immersea/posadas-y-tabernas/the-horn-and-spur": {
+"alta": "2026-11-15T13:10-03:00",
+"fecha": "2026-12-11T07:54-03:00",
+"huella": "1c5bafd5f0f8"
+},
+"geografía/establecimientos/immersea/posadas-y-tabernas/the-immer-inn": {
+"alta": "2026-11-15T13:10-03:00",
+"fecha": "2026-12-11T07:54-03:00",
+"huella": "6a24f04e6140"
+},
+"geografía/establecimientos/immersea/posadas-y-tabernas/the-mist-runner": {
+"alta": "2026-11-15T13:10-03:00",
+"fecha": "2026-12-11T07:54-03:00",
+"huella": "adfdf658b909"
+},
+"geografía/establecimientos/immersea/templos/the-house-of-the-lady": {
+"alta": "2026-11-15T13:10-03:00",
+"fecha": "2026-12-11T07:54-03:00",
+"huella": "d4dc228fff1c"
+},
+"geografía/establecimientos/immersea/tiendas-y-oficios/alzael's-cleaver": {
+"alta": "2026-11-15T13:10-03:00",
+"fecha": "2026-12-11T07:54-03:00",
+"huella": "474d546d9dd3"
+},
+"geografía/establecimientos/immersea/tiendas-y-oficios/chalasse's-fine-clothing": {
+"alta": "2026-11-15T13:10-03:00",
+"fecha": "2026-12-11T07:54-03:00",
+"huella": "1277c06e7cfc"
+},
+"geografía/establecimientos/immersea/tiendas-y-oficios/nelzol's-notions": {
+"alta": "2026-11-15T13:10-03:00",
+"fecha": "2026-12-11T07:54-03:00",
+"huella": "d1b58ad3e848"
+},
+"geografía/establecimientos/jester's-green/posadas-y-tabernas/the-lucky-dragon": {
+"alta": "2026-11-15T13:10-03:00",
+"fecha": "2026-12-11T07:54-03:00",
+"huella": "4fc80830e25f"
+},
+"geografía/establecimientos/jester's-green/tiendas-y-oficios/the-flame-of-love-lutery": {
+"alta": "2026-11-15T13:10-03:00",
+"fecha": "2026-12-11T07:54-03:00",
+"huella": "140f3e02c6e5"
+},
+"geografía/establecimientos/jester's-green/tiendas-y-oficios/the-old-codpiece-arms--and--armory": {
+"alta": "2026-11-15T13:10-03:00",
+"fecha": "2026-12-11T07:54-03:00",
+"huella": "1ba2330b8cab"
+},
+"geografía/establecimientos/juniril/posadas-y-tabernas/the-high-helm": {
+"alta": "2026-11-15T13:10-03:00",
+"fecha": "2026-12-11T07:54-03:00",
+"huella": "ab5705269f55"
+},
+"geografía/establecimientos/kirinwood/posadas-y-tabernas/daliver's-door": {
+"alta": "2026-11-15T13:10-03:00",
+"fecha": "2026-12-11T07:54-03:00",
+"huella": "7b506134f626"
+},
+"geografía/establecimientos/kirinwood/posadas-y-tabernas/the-old-troll's-foot": {
+"alta": "2026-11-15T13:10-03:00",
+"fecha": "2026-12-11T07:54-03:00",
+"huella": "1a213b5003b6"
+},
+"geografía/establecimientos/kirinwood/posadas-y-tabernas/the-unicorn's-pool": {
+"alta": "2026-11-15T13:10-03:00",
+"fecha": "2026-12-11T07:54-03:00",
+"huella": "c036d1f2ad76"
+},
+"geografía/establecimientos/kirinwood/tiendas-y-oficios/galandor's-glassworks": {
+"alta": "2026-11-15T13:10-03:00",
+"fecha": "2026-12-11T07:54-03:00",
+"huella": "ea44020add9a"
+},
+"geografía/establecimientos/knightswood/posadas-y-tabernas/the-old-owlbear": {
+"alta": "2026-11-15T13:10-03:00",
+"fecha": "2026-12-11T07:54-03:00",
+"huella": "7069714d7748"
+},
+"geografía/establecimientos/knightswood/tiendas-y-oficios/aunglar's-mill": {
+"alta": "2026-11-15T13:10-03:00",
+"fecha": "2026-12-11T07:54-03:00",
+"huella": "98504bccabd5"
+},
+"geografía/establecimientos/marsember/posadas-y-tabernas/the-barrelstone-inn": {
+"alta": "2026-11-15T13:10-03:00",
+"fecha": "2026-12-11T07:54-03:00",
+"huella": "93b4b4c7a6b6"
+},
+"geografía/establecimientos/marsember/posadas-y-tabernas/the-cloven-shield": {
+"alta": "2026-11-15T13:10-03:00",
+"fecha": "2026-12-11T07:54-03:00",
+"huella": "17ca2fabe795"
+},
+"geografía/establecimientos/marsember/posadas-y-tabernas/the-drowned-sailors-society": {
+"alta": "2026-11-15T13:10-03:00",
+"fecha": "2026-12-11T07:54-03:00",
+"huella": "39e9f0071bf4"
+},
+"geografía/establecimientos/marsember/posadas-y-tabernas/the-drowning-flagon": {
+"alta": "2026-11-15T13:10-03:00",
+"fecha": "2026-12-11T07:54-03:00",
+"huella": "5bbdd02090bc"
+},
+"geografía/establecimientos/marsember/posadas-y-tabernas/the-masked-merfolk": {
+"alta": "2026-11-15T13:10-03:00",
+"fecha": "2026-12-11T07:54-03:00",
+"huella": "012c485c4ced"
+},
+"geografía/establecimientos/marsember/posadas-y-tabernas/the-old-oak-(marsember)": {
+"alta": "2026-11-15T13:10-03:00",
+"fecha": "2026-12-11T07:54-03:00",
+"huella": "80c4503b3c95"
+},
+"geografía/establecimientos/marsember/posadas-y-tabernas/the-platter-of-plenty": {
+"alta": "2026-11-15T13:10-03:00",
+"fecha": "2026-12-11T07:54-03:00",
+"huella": "6ed2efdf296e"
+},
+"geografía/establecimientos/marsember/posadas-y-tabernas/the-roaring-griffon": {
+"alta": "2026-11-15T13:10-03:00",
+"fecha": "2026-12-11T07:54-03:00",
+"huella": "b1d12eee8f6d"
+},
+"geografía/establecimientos/marsember/posadas-y-tabernas/the-tankard-of-eels": {
+"alta": "2026-11-15T13:10-03:00",
+"fecha": "2026-12-11T07:54-03:00",
+"huella": "9a421a3e31b6"
+},
+"geografía/establecimientos/marsember/posadas-y-tabernas/the-wight-on-a-weredragon": {
+"alta": "2026-11-15T13:10-03:00",
+"fecha": "2026-12-11T07:54-03:00",
+"huella": "f0170434226b"
+},
+"geografía/establecimientos/marsember/templos/morningmist-hall": {
+"alta": "2026-11-15T13:10-03:00",
+"fecha": "2026-12-11T07:54-03:00",
+"huella": "fbe600307f1b"
+},
+"geografía/establecimientos/marsember/tiendas-y-oficios/the-net-of-pearls-(marsember)": {
+"alta": "2026-11-15T13:10-03:00",
+"fecha": "2026-12-11T07:54-03:00",
+"huella": "e648b0db8fe7"
+},
+"geografía/establecimientos/monksblade/posadas-y-tabernas/hunting-the-knight": {
+"alta": "2026-11-15T13:10-03:00",
+"fecha": "2026-12-11T07:54-03:00",
+"huella": "2020380fb1b2"
+},
+"geografía/establecimientos/monksblade/posadas-y-tabernas/the-firedagger-inn": {
+"alta": "2026-11-15T13:10-03:00",
+"fecha": "2026-12-11T07:54-03:00",
+"huella": "4a9745b3ac89"
+},
+"geografía/establecimientos/monksblade/posadas-y-tabernas/the-old-oyster": {
+"alta": "2026-11-15T13:10-03:00",
+"fecha": "2026-12-11T07:54-03:00",
+"huella": "edff51e0bf97"
+},
+"geografía/establecimientos/monksblade/tiendas-y-oficios/wendeira's-wondery": {
+"alta": "2026-11-15T13:10-03:00",
+"fecha": "2026-12-11T07:54-03:00",
+"huella": "3e73615947d8"
+},
+"geografía/establecimientos/mouth-o'-gargoyles/posadas-y-tabernas/the-gargoyle's-perch": {
+"alta": "2026-11-15T13:10-03:00",
+"fecha": "2026-12-11T07:54-03:00",
+"huella": "bbfa5df78e08"
+},
+"geografía/establecimientos/mouth-o'-gargoyles/tiendas-y-oficios/bendagar's-barrels": {
+"alta": "2026-11-15T13:10-03:00",
+"fecha": "2026-12-11T07:54-03:00",
+"huella": "0a5c714760af"
+},
+"geografía/establecimientos/mouth-o'-gargoyles/tiendas-y-oficios/thaelin's-finework": {
+"alta": "2026-11-15T13:10-03:00",
+"fecha": "2026-12-11T07:54-03:00",
+"huella": "47fcb0246e31"
+},
+"geografía/establecimientos/suzail/posadas-y-tabernas/bindles": {
+"alta": "2026-12-22T19:29-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "0c2f2e19139e"
+},
+"geografía/establecimientos/suzail/posadas-y-tabernas/daransa's-moontouch": {
+"alta": "2026-12-22T19:29-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "3f9216fa40dc"
+},
+"geografía/establecimientos/suzail/posadas-y-tabernas/dragonriders'-club": {
+"alta": "2026-12-26T14:19-03:00",
+"fecha": "2026-12-26T14:19-03:00",
+"huella": "6c3648264ba8"
+},
+"geografía/establecimientos/suzail/posadas-y-tabernas/el-dragón-errante": {
+"alta": "2026-12-26T14:19-03:00",
+"fecha": "2026-12-26T14:19-03:00",
+"huella": "a262b842b5dd"
+},
+"geografía/establecimientos/suzail/posadas-y-tabernas/posada-del-carnero-y-el-pato": {
+"alta": "2026-12-26T14:19-03:00",
+"fecha": "2026-12-26T14:19-03:00",
+"huella": "7dc3c88f2393"
+},
+"geografía/establecimientos/suzail/posadas-y-tabernas/shaliber's-ship": {
+"alta": "2026-11-15T13:10-03:00",
+"fecha": "2026-12-11T07:54-03:00",
+"huella": "3d4c9aa36a7f"
+},
+"geografía/establecimientos/suzail/posadas-y-tabernas/teneth's": {
+"alta": "2026-12-27T01:17-03:00",
+"fecha": "2026-12-27T01:17-03:00",
+"huella": "81aa5e394305"
+},
+"geografía/establecimientos/suzail/posadas-y-tabernas/the-black-rat": {
+"alta": "2026-11-15T13:10-03:00",
+"fecha": "2026-12-11T07:54-03:00",
+"huella": "9b6f465e9841"
+},
+"geografía/establecimientos/suzail/posadas-y-tabernas/the-bubbling-bulwark": {
+"alta": "2026-12-22T19:29-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "68e5bec14e64"
+},
+"geografía/establecimientos/suzail/posadas-y-tabernas/the-dragon's-jaws": {
+"alta": "2026-11-15T13:10-03:00",
+"fecha": "2026-12-11T07:54-03:00",
+"huella": "f610e359c0d8"
+},
+"geografía/establecimientos/suzail/posadas-y-tabernas/the-golden-goblin": {
+"alta": "2026-11-15T13:10-03:00",
+"fecha": "2026-12-11T07:54-03:00",
+"huella": "f7e24dbbb9b1"
+},
+"geografía/establecimientos/suzail/posadas-y-tabernas/the-green-wyvern": {
+"alta": "2026-12-27T01:17-03:00",
+"fecha": "2026-12-27T01:17-03:00",
+"huella": "6d8b0af22631"
+},
+"geografía/establecimientos/suzail/posadas-y-tabernas/the-hidden-lady": {
+"alta": "2026-12-27T01:17-03:00",
+"fecha": "2026-12-27T01:17-03:00",
+"huella": "cd791d5d19e3"
+},
+"geografía/establecimientos/suzail/posadas-y-tabernas/the-laughing-lass": {
+"alta": "2026-12-22T19:29-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "82bbcc814985"
+},
+"geografía/establecimientos/suzail/posadas-y-tabernas/the-leaning-post": {
+"alta": "2026-11-15T13:10-03:00",
+"fecha": "2026-12-11T07:54-03:00",
+"huella": "e10511688768"
+},
+"geografía/establecimientos/suzail/posadas-y-tabernas/the-myrmidon": {
+"alta": "2026-12-22T19:29-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "7cd9346859af"
+},
+"geografía/establecimientos/suzail/posadas-y-tabernas/the-nightgate-inn": {
+"alta": "2026-11-15T13:10-03:00",
+"fecha": "2026-12-11T07:54-03:00",
+"huella": "0c5e0ba6afa5"
+},
+"geografía/establecimientos/suzail/posadas-y-tabernas/the-old-boot-(suzail)": {
+"alta": "2026-11-15T13:10-03:00",
+"fecha": "2026-12-11T07:54-03:00",
+"huella": "68a233a09c6e"
+},
+"geografía/establecimientos/suzail/posadas-y-tabernas/the-osculatory": {
+"alta": "2026-12-22T19:29-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "4fbbdf7bb945"
+},
+"geografía/establecimientos/suzail/posadas-y-tabernas/the-puffing-jester": {
+"alta": "2026-11-15T13:10-03:00",
+"fecha": "2026-12-11T07:54-03:00",
+"huella": "4fed1b3ac73d"
+},
+"geografía/establecimientos/suzail/posadas-y-tabernas/the-six-candles": {
+"alta": "2026-11-15T13:10-03:00",
+"fecha": "2026-12-11T07:54-03:00",
+"huella": "8eeee21317e4"
+},
+"geografía/establecimientos/suzail/posadas-y-tabernas/the-stag-transfixed": {
+"alta": "2026-12-27T01:17-03:00",
+"fecha": "2026-12-27T01:17-03:00",
+"huella": "883be2c751fc"
+},
+"geografía/establecimientos/suzail/posadas-y-tabernas/the-wailing-wheel": {
+"alta": "2026-11-15T13:10-03:00",
+"fecha": "2026-12-11T07:54-03:00",
+"huella": "77cd23a0e12e"
+},
+"geografía/establecimientos/suzail/posadas-y-tabernas/the-witch-duke's-bride": {
+"alta": "2026-12-27T01:17-03:00",
+"fecha": "2026-12-27T01:17-03:00",
+"huella": "16e60af092e1"
+},
+"geografía/establecimientos/suzail/templos/house-of-grace": {
+"alta": "2026-12-26T14:19-03:00",
+"fecha": "2026-12-26T14:19-03:00",
+"huella": "d25c36abc64b"
+},
+"geografía/establecimientos/suzail/templos/shrine-to-lliira": {
+"alta": "2026-12-26T14:19-03:00",
+"fecha": "2026-12-26T14:19-03:00",
+"huella": "da1475c68159"
+},
+"geografía/establecimientos/suzail/templos/shrine-to-malar": {
+"alta": "2026-12-26T14:19-03:00",
+"fecha": "2026-12-26T14:19-03:00",
+"huella": "1baa48b0ca34"
+},
+"geografía/establecimientos/suzail/templos/shrine-to-milil": {
+"alta": "2026-12-26T14:19-03:00",
+"fecha": "2026-12-26T14:19-03:00",
+"huella": "b5894197d6bc"
+},
+"geografía/establecimientos/suzail/templos/shrine-to-oghma": {
+"alta": "2026-12-22T19:29-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "e2e215fe9388"
+},
+"geografía/establecimientos/suzail/templos/shrine-to-tempus": {
+"alta": "2026-12-26T14:19-03:00",
+"fecha": "2026-12-26T14:19-03:00",
+"huella": "dfda3f5bfd49"
+},
+"geografía/establecimientos/suzail/templos/shrine-to-tyr": {
+"alta": "2026-12-26T14:19-03:00",
+"fecha": "2026-12-26T14:19-03:00",
+"huella": "277e00e4d8d1"
+},
+"geografía/establecimientos/suzail/templos/the-silent-room": {
+"alta": "2026-12-22T19:29-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "278d260090e2"
+},
+"geografía/establecimientos/suzail/templos/the-towers-of-good-fortune": {
+"alta": "2026-11-15T13:10-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "b5ebb57724ab"
+},
+"geografía/establecimientos/suzail/tiendas-y-oficios/belaeron's-best-bread": {
+"alta": "2026-11-15T13:10-03:00",
+"fecha": "2026-12-11T07:54-03:00",
+"huella": "91ba4bab3801"
+},
+"geografía/establecimientos/suzail/tiendas-y-oficios/stoutbold-marina": {
+"alta": "2026-11-15T13:10-03:00",
+"fecha": "2026-12-11T07:54-03:00",
+"huella": "bd2b5416f3f5"
+},
+"geografía/establecimientos/suzail/tiendas-y-oficios/tarnsar's-platters": {
+"alta": "2026-12-26T14:19-03:00",
+"fecha": "2026-12-26T14:19-03:00",
+"huella": "b0892ba4532c"
+},
+"geografía/establecimientos/suzail/tiendas-y-oficios/tavernant's-tellings": {
+"alta": "2026-11-15T13:10-03:00",
+"fecha": "2026-12-11T07:54-03:00",
+"huella": "7f89070bcc93"
+},
+"geografía/establecimientos/suzail/tiendas-y-oficios/the-ring-of-coins": {
+"alta": "2026-12-27T01:17-03:00",
+"fecha": "2026-12-27T01:17-03:00",
+"huella": "b5df53630c12"
+},
+"geografía/establecimientos/suzail/tiendas-y-oficios/the-wedding-knight": {
+"alta": "2026-12-27T01:17-03:00",
+"fecha": "2026-12-27T01:17-03:00",
+"huella": "54a7ece1844b"
+},
+"geografía/establecimientos/tilverton/posadas-y-tabernas/grimwald's-revenge": {
+"alta": "2026-11-15T13:10-03:00",
+"fecha": "2026-11-22T23:55-03:00",
+"huella": "a2b9b93e7890"
+},
+"geografía/establecimientos/tilverton/posadas-y-tabernas/jonstyl's-banner": {
+"alta": "2026-11-15T13:10-03:00",
+"fecha": "2026-11-22T23:55-03:00",
+"huella": "1c90a66e4a8d"
+},
+"geografía/establecimientos/tilverton/posadas-y-tabernas/the-flagon-held-high": {
+"alta": "2026-11-15T13:10-03:00",
+"fecha": "2026-11-22T23:55-03:00",
+"huella": "4a67c7045d25"
+},
+"geografía/establecimientos/tilverton/posadas-y-tabernas/the-whispering-witch": {
+"alta": "2026-11-15T13:10-03:00",
+"fecha": "2026-11-22T23:55-03:00",
+"huella": "c54a4b581c4d"
+},
+"geografía/establecimientos/tilverton/posadas-y-tabernas/the-windlord's-rest": {
+"alta": "2026-11-15T13:10-03:00",
+"fecha": "2026-11-22T23:55-03:00",
+"huella": "d5e1353e8593"
+},
+"geografía/establecimientos/tilverton/templos/the-house-of-the-wonderbringer": {
+"alta": "2026-11-15T13:10-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "0b07da8c8d6e"
+},
+"geografía/establecimientos/tilverton/tiendas-y-oficios/dundar's-fine-blades": {
+"alta": "2026-11-15T13:10-03:00",
+"fecha": "2026-11-22T23:55-03:00",
+"huella": "afafd3b1cff0"
+},
+"geografía/establecimientos/tilverton/tiendas-y-oficios/tanalar's-fine-mounts": {
+"alta": "2026-11-15T13:10-03:00",
+"fecha": "2026-11-22T23:55-03:00",
+"huella": "b106f4809791"
+},
+"geografía/establecimientos/tilverton/tiendas-y-oficios/undreir-facilitations": {
+"alta": "2026-11-15T13:10-03:00",
+"fecha": "2026-11-22T23:55-03:00",
+"huella": "9eed1d8d25cb"
+},
+"geografía/establecimientos/tyrluk/posadas-y-tabernas/the-old-man's-face": {
+"alta": "2026-11-15T13:10-03:00",
+"fecha": "2026-12-11T07:54-03:00",
+"huella": "f3c2a5417c37"
+},
+"geografía/establecimientos/waymoot/posadas-y-tabernas/beruintar's-hone-warmer": {
+"alta": "2026-11-15T13:10-03:00",
+"fecha": "2026-12-11T07:54-03:00",
+"huella": "fe478dd3c33f"
+},
+"geografía/establecimientos/waymoot/posadas-y-tabernas/the-cup-and-spoon": {
+"alta": "2026-11-15T13:10-03:00",
+"fecha": "2026-12-11T07:54-03:00",
+"huella": "0780cf5f988b"
+},
+"geografía/establecimientos/waymoot/posadas-y-tabernas/the-moon-and-stars": {
+"alta": "2026-11-15T13:10-03:00",
+"fecha": "2026-12-11T07:54-03:00",
+"huella": "c29ad771a6ed"
+},
+"geografía/establecimientos/waymoot/posadas-y-tabernas/the-old-man": {
+"alta": "2026-11-15T13:10-03:00",
+"fecha": "2026-12-11T07:54-03:00",
+"huella": "53b0ed991077"
+},
+"geografía/establecimientos/waymoot/posadas-y-tabernas/the-silver-wink": {
+"alta": "2026-11-15T13:10-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "da6f1000166f"
+},
+"geografía/establecimientos/waymoot/templos/the-sheltering-hand": {
+"alta": "2026-11-15T13:10-03:00",
+"fecha": "2026-12-11T07:54-03:00",
+"huella": "3ddb23119b75"
+},
+"geografía/establecimientos/waymoot/templos/the-sounds-of-joy": {
+"alta": "2026-11-15T13:10-03:00",
+"fecha": "2026-12-11T07:54-03:00",
+"huella": "af975caca730"
+},
+"geografía/establecimientos/waymoot/tiendas-y-oficios/nightstar-guiding--and--outfitters": {
+"alta": "2026-11-15T13:10-03:00",
+"fecha": "2026-12-11T07:54-03:00",
+"huella": "70007d7dec05"
+},
+"geografía/establecimientos/wheloon/posadas-y-tabernas/immerhand-inn": {
+"alta": "2026-11-15T13:10-03:00",
+"fecha": "2026-12-11T07:54-03:00",
+"huella": "493b6506dbbf"
+},
+"geografía/establecimientos/wheloon/posadas-y-tabernas/the-lantern-inn-and-boat-rental": {
+"alta": "2026-11-15T13:10-03:00",
+"fecha": "2026-12-11T07:54-03:00",
+"huella": "9f55dd274efc"
+},
+"geografía/establecimientos/wheloon/posadas-y-tabernas/the-scarlet-sheaf": {
+"alta": "2026-11-15T13:10-03:00",
+"fecha": "2026-12-11T07:54-03:00",
+"huella": "f23266691592"
+},
+"geografía/establecimientos/wheloon/posadas-y-tabernas/the-silvery-sembian-snail": {
+"alta": "2026-11-15T13:10-03:00",
+"fecha": "2026-12-11T07:54-03:00",
+"huella": "a25a1e5cfa93"
+},
+"geografía/establecimientos/wheloon/posadas-y-tabernas/the-sleeping-cat": {
+"alta": "2026-11-15T13:10-03:00",
+"fecha": "2026-12-11T07:54-03:00",
+"huella": "d6a05e760e13"
+},
+"geografía/establecimientos/wheloon/posadas-y-tabernas/wyvern-watch-inn": {
+"alta": "2026-11-15T13:10-03:00",
+"fecha": "2026-12-11T07:54-03:00",
+"huella": "e037ce655529"
+},
+"geografía/establecimientos/wheloon/templos/harvest-hall-(wheloon)": {
+"alta": "2026-11-15T13:10-03:00",
+"fecha": "2026-12-11T07:54-03:00",
+"huella": "c032a8413665"
+},
+"geografía/establecimientos/wheloon/templos/temple-of-mystra-(wheloon)": {
+"alta": "2026-11-15T13:10-03:00",
+"fecha": "2026-12-11T07:54-03:00",
+"huella": "3b2ea0f6ded8"
+},
+"geografía/establecimientos/wheloon/tiendas-y-oficios/cormyrean-coins-coster": {
+"alta": "2026-11-15T13:10-03:00",
+"fecha": "2026-12-11T07:54-03:00",
+"huella": "d5a369a1afeb"
+},
+"geografía/establecimientos/wheloon/tiendas-y-oficios/falconstar-wayshipping": {
+"alta": "2026-11-15T13:10-03:00",
+"fecha": "2026-12-11T07:54-03:00",
+"huella": "741d58d32835"
+},
+"geografía/establecimientos/wheloon/tiendas-y-oficios/haerldoun's-helms--and--shields": {
+"alta": "2026-11-15T13:10-03:00",
+"fecha": "2026-12-11T07:54-03:00",
+"huella": "ce94a55466f1"
+},
+"geografía/establecimientos/wheloon/tiendas-y-oficios/haldos's-fine-butchery": {
+"alta": "2026-11-15T13:10-03:00",
+"fecha": "2026-12-11T07:54-03:00",
+"huella": "ecc28a6ce46c"
+},
+"geografía/establecimientos/wheloon/tiendas-y-oficios/hanno's-herbs-and-medicines": {
+"alta": "2026-11-15T13:10-03:00",
+"fecha": "2026-12-11T07:54-03:00",
+"huella": "0fd25db7019e"
+},
+"geografía/establecimientos/wheloon/tiendas-y-oficios/rallogar-hardware": {
+"alta": "2026-11-15T13:10-03:00",
+"fecha": "2026-12-11T07:54-03:00",
+"huella": "0d08b42179d4"
+},
+"geografía/establecimientos/wheloon/tiendas-y-oficios/redbeard-rental-storage-and-shipping": {
+"alta": "2026-11-15T13:10-03:00",
+"fecha": "2026-12-11T07:54-03:00",
+"huella": "5c51debb551d"
+},
+"geografía/establecimientos/wheloon/tiendas-y-oficios/sendever's-stables": {
+"alta": "2026-11-15T13:10-03:00",
+"fecha": "2026-12-11T07:54-03:00",
+"huella": "46fbd1adc4b5"
+},
+"geografía/establecimientos/wheloon/tiendas-y-oficios/slowtooth-weaponry": {
+"alta": "2026-11-15T13:10-03:00",
+"fecha": "2026-12-11T07:54-03:00",
+"huella": "cd2ab3fe9d18"
+},
+"geografía/establecimientos/wheloon/tiendas-y-oficios/the-blackbard": {
+"alta": "2026-11-15T13:10-03:00",
+"fecha": "2026-12-11T07:54-03:00",
+"huella": "000e86b97eaf"
+},
+"geografía/establecimientos/wheloon/tiendas-y-oficios/the-fish-house": {
+"alta": "2026-11-15T13:10-03:00",
+"fecha": "2026-12-11T07:54-03:00",
+"huella": "3ae0c1940fbb"
+},
+"geografía/establecimientos/wheloon/tiendas-y-oficios/wheloon-tack--and--leather": {
+"alta": "2026-11-15T13:10-03:00",
+"fecha": "2026-12-11T07:54-03:00",
+"huella": "3b72b4378a37"
+},
+"geografía/establecimientos/wheloon/tiendas-y-oficios/woumar's-wheloon-mill": {
+"alta": "2026-11-15T13:10-03:00",
+"fecha": "2026-12-11T07:54-03:00",
+"huella": "bdfdb7ce3348"
+},
+"geografía/establecimientos/winterhaven/posadas-y-tabernas/wrafton's-inn": {
+"alta": "2026-11-15T13:10-03:00",
+"fecha": "2026-11-22T23:55-03:00",
+"huella": "166298248d0a"
+},
+"geografía/establecimientos/wormtower/posadas-y-tabernas/ten-tankards-today": {
+"alta": "2026-11-15T13:10-03:00",
+"fecha": "2026-12-11T07:54-03:00",
+"huella": "8804d841d3c8"
+},
+"geografía/establecimientos/wormtower/posadas-y-tabernas/the-dead-dragon-inn": {
+"alta": "2026-11-15T13:10-03:00",
+"fecha": "2026-12-11T07:54-03:00",
+"huella": "0e79e7d6335e"
+},
+"geografía/establecimientos/wormtower/tiendas-y-oficios/tower-shop": {
+"alta": "2026-11-15T13:10-03:00",
+"fecha": "2026-12-11T07:54-03:00",
+"huella": "fe35216b21d0"
+},
+"geografía/establecimientos/wyvernhunt/templos/spear-rock": {
+"alta": "2026-11-15T13:10-03:00",
+"fecha": "2026-11-22T23:55-03:00",
+"huella": "59be7d7ec617"
+},
+"geografía/establecimientos/yeoman-bridge/posadas-y-tabernas/the-water-witch's-rest": {
+"alta": "2026-11-15T13:10-03:00",
+"fecha": "2026-12-11T07:54-03:00",
+"huella": "14d0f731e335"
+},
+"geografía/index": {
+"alta": "2026-11-14T17:35-03:00",
+"fecha": "2026-11-14T17:35-03:00",
+"huella": "0a9530209bf0"
+},
+"geografía/lugares-menores": {
+"alta": "2026-12-12T18:12-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "6f46236bc933"
+},
+"geografía/otros-lugares/battlerise": {
+"alta": "2026-12-26T14:19-03:00",
+"fecha": "2026-12-26T14:19-03:00",
+"huella": "292090d259e2"
+},
+"geografía/otros-lugares/darkflow-river": {
+"alta": "2026-12-27T01:17-03:00",
+"fecha": "2026-12-27T01:17-03:00",
+"huella": "08608415e663"
+},
+"geografía/otros-lugares/dreamer's-rock": {
+"alta": "2026-12-26T14:19-03:00",
+"fecha": "2026-12-26T14:19-03:00",
+"huella": "1a42eddb1be8"
+},
+"geografía/otros-lugares/eastern-marches": {
+"alta": "2026-12-22T19:29-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "192f7770f913"
+},
+"geografía/otros-lugares/esparin": {
+"alta": "2026-12-13T21:44-03:00",
+"fecha": "2026-12-13T21:44-03:00",
+"huella": "5c1c6a3d2f85"
+},
+"geografía/otros-lugares/eveningspire": {
+"alta": "2026-12-26T14:19-03:00",
+"fecha": "2026-12-26T14:19-03:00",
+"huella": "d0593484dfb3"
+},
+"geografía/otros-lugares/gorthin": {
+"alta": "2026-12-26T14:19-03:00",
+"fecha": "2026-12-26T14:19-03:00",
+"huella": "150710f182d8"
+},
+"geografía/otros-lugares/high-moors": {
+"alta": "2026-12-22T19:29-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "f71516a07aad"
+},
+"geografía/otros-lugares/immerflow": {
+"alta": "2026-12-22T19:29-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "18b04441f5f3"
+},
+"geografía/otros-lugares/irongates-gard": {
+"alta": "2026-12-27T01:17-03:00",
+"fecha": "2026-12-27T01:17-03:00",
+"huella": "383be4afb191"
+},
+"geografía/otros-lugares/jarthroon": {
+"alta": "2026-12-26T14:19-03:00",
+"fecha": "2026-12-26T14:19-03:00",
+"huella": "e106fd599c8b"
+},
+"geografía/otros-lugares/landuth": {
+"alta": "2026-12-27T01:17-03:00",
+"fecha": "2026-12-27T01:17-03:00",
+"huella": "17e265ed80cf"
+},
+"geografía/otros-lugares/moonsea-ride": {
+"alta": "2026-12-22T19:29-03:00",
+"fecha": "2026-12-27T02:25-03:00",
+"huella": "d8d935772ffb"
+},
+"geografía/otros-lugares/ongul's-water": {
+"alta": "2026-12-27T01:17-03:00",
+"fecha": "2026-12-27T01:17-03:00",
+"huella": "f57e2126fda7"
+},
+"geografía/otros-lugares/redspring": {
+"alta": "2026-12-22T19:29-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "39f5990229b2"
+},
+"geografía/otros-lugares/smuggler's-stone": {
+"alta": "2026-12-22T19:29-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "a83dee430ca3"
+},
+"geografía/otros-lugares/stag-skull-bridge": {
+"alta": "2026-12-22T19:29-03:00",
+"fecha": "2026-12-27T02:25-03:00",
+"huella": "7535c82ab490"
+},
+"geografía/otros-lugares/starwater-road": {
+"alta": "2026-12-22T19:29-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "8b1faee4ce85"
+},
+"geografía/otros-lugares/thunder-river": {
+"alta": "2026-12-22T19:29-03:00",
+"fecha": "2026-12-27T02:25-03:00",
+"huella": "e81167193b73"
+},
+"geografía/otros-lugares/tomb-of-chonis": {
+"alta": "2026-12-27T01:17-03:00",
+"fecha": "2026-12-27T01:17-03:00",
+"huella": "e181ab8fe489"
+},
+"geografía/otros-lugares/turnstone": {
+"alta": "2026-12-27T01:17-03:00",
+"fecha": "2026-12-27T01:17-03:00",
+"huella": "88e6d8f6cb00"
+},
+"geografía/otros-lugares/wolf-woods": {
+"alta": "2026-12-22T19:29-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "805883eb1a78"
+},
+"geografía/otros-lugares/wyvernflow": {
+"alta": "2026-12-22T19:29-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "2d9df36521c7"
+},
+"geografía/otros-lugares/wyvernhunt-keep": {
+"alta": "2026-12-27T01:17-03:00",
+"fecha": "2026-12-27T01:17-03:00",
+"huella": "c78edc6f9d8f"
+},
+"geografía/otros-lugares/wyvernstones": {
+"alta": "2026-12-27T01:17-03:00",
+"fecha": "2026-12-27T01:17-03:00",
+"huella": "33f75f57807c"
+},
+"geografía/pueblos/aunkspear": {
+"alta": "2026-11-14T17:35-03:00",
+"fecha": "2026-12-23T15:43-03:00",
+"huella": "d002f4bd38ff"
+},
+"geografía/pueblos/blustich": {
+"alta": "2026-11-14T17:35-03:00",
+"fecha": "2026-12-23T15:43-03:00",
+"huella": "0dc6ed42acc7"
+},
+"geografía/pueblos/bogbrook": {
+"alta": "2026-11-14T17:35-03:00",
+"fecha": "2026-12-23T15:43-03:00",
+"huella": "412e2e7e8457"
+},
+"geografía/pueblos/bospir": {
+"alta": "2026-11-14T17:35-03:00",
+"fecha": "2026-12-23T15:43-03:00",
+"huella": "6a4206c1117d"
+},
+"geografía/pueblos/collinwood": {
+"alta": "2026-11-14T17:35-03:00",
+"fecha": "2026-11-22T23:55-03:00",
+"huella": "6165fbb63be3"
+},
+"geografía/pueblos/crownpost": {
+"alta": "2026-11-14T17:35-03:00",
+"fecha": "2026-12-23T15:43-03:00",
+"huella": "932fe2cd9d54"
+},
+"geografía/pueblos/dhedluk": {
+"alta": "2026-11-14T17:35-03:00",
+"fecha": "2026-12-23T15:43-03:00",
+"huella": "259bad523373"
+},
+"geografía/pueblos/dirx": {
+"alta": "2026-12-26T14:19-03:00",
+"fecha": "2026-12-26T14:19-03:00",
+"huella": "435f3b5f5604"
+},
+"geografía/pueblos/eagle-peak": {
+"alta": "2026-12-03T22:45-03:00",
+"fecha": "2026-12-23T15:43-03:00",
+"huella": "ed4b8944a292"
+},
+"geografía/pueblos/espar": {
+"alta": "2026-11-14T17:35-03:00",
+"fecha": "2026-12-23T15:43-03:00",
+"huella": "2ddb7ab773f7"
+},
+"geografía/pueblos/eveningstar": {
+"alta": "2026-11-14T17:35-03:00",
+"fecha": "2026-12-23T15:43-03:00",
+"huella": "b4572c9d894a"
+},
+"geografía/pueblos/forgemarket": {
+"alta": "2026-12-26T14:19-03:00",
+"fecha": "2026-12-26T14:19-03:00",
+"huella": "7a475d953e77"
+},
+"geografía/pueblos/ghars": {
+"alta": "2026-11-14T17:35-03:00",
+"fecha": "2026-12-23T15:43-03:00",
+"huella": "89ff76745ea8"
+},
+"geografía/pueblos/gladehap": {
+"alta": "2026-11-14T17:35-03:00",
+"fecha": "2026-12-23T15:43-03:00",
+"huella": "8359a6918496"
+},
+"geografía/pueblos/gray-oaks": {
+"alta": "2026-11-14T17:35-03:00",
+"fecha": "2026-12-23T15:43-03:00",
+"huella": "346a6be55232"
+},
+"geografía/pueblos/greatgaunt": {
+"alta": "2026-12-22T19:29-03:00",
+"fecha": "2026-12-23T15:43-03:00",
+"huella": "da43d371e169"
+},
+"geografía/pueblos/griffon-hill": {
+"alta": "2026-12-03T22:45-03:00",
+"fecha": "2026-12-23T15:43-03:00",
+"huella": "523ad28aa6eb"
+},
+"geografía/pueblos/halfhap": {
+"alta": "2026-12-03T22:45-03:00",
+"fecha": "2026-12-23T15:43-03:00",
+"huella": "db5368cb2efb"
+},
+"geografía/pueblos/heldul's-rest": {
+"alta": "2026-12-22T19:29-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "2e6e57cebc78"
+},
+"geografía/pueblos/highcastle": {
+"alta": "2026-11-14T17:35-03:00",
+"fecha": "2026-11-22T23:55-03:00",
+"huella": "148049afacf2"
+},
+"geografía/pueblos/hillmarch": {
+"alta": "2026-11-14T17:35-03:00",
+"fecha": "2026-12-23T15:43-03:00",
+"huella": "d2665fd5cfda"
+},
+"geografía/pueblos/hilp": {
+"alta": "2026-11-14T17:35-03:00",
+"fecha": "2026-12-23T15:43-03:00",
+"huella": "7667a057425f"
+},
+"geografía/pueblos/hornshield": {
+"alta": "2026-11-14T17:35-03:00",
+"fecha": "2026-12-23T15:43-03:00",
+"huella": "969703f11423"
+},
+"geografía/pueblos/hultail": {
+"alta": "2026-11-14T17:35-03:00",
+"fecha": "2026-12-23T15:43-03:00",
+"huella": "e3ddecfa01a3"
+},
+"geografía/pueblos/immersea": {
+"alta": "2026-11-14T17:35-03:00",
+"fecha": "2026-12-23T15:43-03:00",
+"huella": "fa4eb5d84471"
+},
+"geografía/pueblos/index": {
+"alta": "2026-12-22T19:29-03:00",
+"fecha": "2026-12-23T13:04-03:00",
+"huella": "1d0aa162e961"
+},
+"geografía/pueblos/jester's-green": {
+"alta": "2026-12-22T19:29-03:00",
+"fecha": "2026-12-23T15:43-03:00",
+"huella": "fd5edec1304e"
+},
+"geografía/pueblos/juniril": {
+"alta": "2026-11-14T17:35-03:00",
+"fecha": "2026-12-23T15:43-03:00",
+"huella": "070a88af0d70"
+},
+"geografía/pueblos/kallamarn": {
+"alta": "2026-12-26T14:19-03:00",
+"fecha": "2026-12-26T14:19-03:00",
+"huella": "82b46394739e"
+},
+"geografía/pueblos/kirinwood": {
+"alta": "2026-12-22T19:29-03:00",
+"fecha": "2026-12-23T15:43-03:00",
+"huella": "53dafa342be6"
+},
+"geografía/pueblos/knightswood": {
+"alta": "2026-11-14T17:35-03:00",
+"fecha": "2026-12-23T15:43-03:00",
+"huella": "ac84a6ae8e76"
+},
+"geografía/pueblos/lastrest": {
+"alta": "2026-12-26T14:19-03:00",
+"fecha": "2026-12-26T14:19-03:00",
+"huella": "4281886e703a"
+},
+"geografía/pueblos/lowbridge": {
+"alta": "2026-12-26T14:19-03:00",
+"fecha": "2026-12-26T14:19-03:00",
+"huella": "6e9ab962053a"
+},
+"geografía/pueblos/minroe": {
+"alta": "2026-11-14T17:35-03:00",
+"fecha": "2026-12-23T15:43-03:00",
+"huella": "004b1d1ae9db"
+},
+"geografía/pueblos/monksblade": {
+"alta": "2026-12-22T19:29-03:00",
+"fecha": "2026-12-23T15:43-03:00",
+"huella": "858daa25a2f3"
+},
+"geografía/pueblos/moonever": {
+"alta": "2026-11-14T17:35-03:00",
+"fecha": "2026-12-23T15:43-03:00",
+"huella": "5e89519b4dcf"
+},
+"geografía/pueblos/mouth-o'-gargoyles": {
+"alta": "2026-12-22T19:29-03:00",
+"fecha": "2026-12-23T15:43-03:00",
+"huella": "57835f149f3b"
+},
+"geografía/pueblos/muskrin's-well": {
+"alta": "2026-12-26T14:19-03:00",
+"fecha": "2026-12-26T14:19-03:00",
+"huella": "38386e3f6fe7"
+},
+"geografía/pueblos/nesmyth": {
+"alta": "2026-11-14T17:35-03:00",
+"fecha": "2026-12-23T15:43-03:00",
+"huella": "65ff9a00c13d"
+},
+"geografía/pueblos/noktil": {
+"alta": "2026-11-14T17:35-03:00",
+"fecha": "2026-12-23T15:43-03:00",
+"huella": "9fe89691b324"
+},
+"geografía/pueblos/old-axe": {
+"alta": "2026-12-03T22:45-03:00",
+"fecha": "2026-12-23T15:43-03:00",
+"huella": "dee90654cbf1"
+},
+"geografía/pueblos/pros": {
+"alta": "2026-11-14T17:35-03:00",
+"fecha": "2026-11-22T23:55-03:00",
+"huella": "8033010de05f"
+},
+"geografía/pueblos/redwolf": {
+"alta": "2026-12-22T19:29-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "1f4e0785b127"
+},
+"geografía/pueblos/skull-crag": {
+"alta": "2026-12-03T22:45-03:00",
+"fecha": "2026-12-23T15:43-03:00",
+"huella": "7d8cce05866b"
+},
+"geografía/pueblos/stagsteads": {
+"alta": "2026-11-14T17:35-03:00",
+"fecha": "2026-11-22T23:55-03:00",
+"huella": "a6042050b3da"
+},
+"geografía/pueblos/sunset-hill": {
+"alta": "2026-11-14T17:35-03:00",
+"fecha": "2026-12-23T15:43-03:00",
+"huella": "a52036e6f922"
+},
+"geografía/pueblos/tegea": {
+"alta": "2026-12-21T23:28-03:00",
+"fecha": "2026-12-23T15:43-03:00",
+"huella": "95b68e383456"
+},
+"geografía/pueblos/thundarlun": {
+"alta": "2026-12-27T01:17-03:00",
+"fecha": "2026-12-27T01:17-03:00",
+"huella": "a98b0f5add3a"
+},
+"geografía/pueblos/thunderstone": {
+"alta": "2026-11-14T17:35-03:00",
+"fecha": "2026-12-23T15:43-03:00",
+"huella": "110883e286e1"
+},
+"geografía/pueblos/tyrluk": {
+"alta": "2026-11-14T17:35-03:00",
+"fecha": "2026-12-23T15:43-03:00",
+"huella": "ed30de5e248d"
+},
+"geografía/pueblos/waymoot": {
+"alta": "2026-11-14T17:35-03:00",
+"fecha": "2026-12-23T15:43-03:00",
+"huella": "611864ed621f"
+},
+"geografía/pueblos/wheloon": {
+"alta": "2026-11-14T17:35-03:00",
+"fecha": "2026-12-23T15:43-03:00",
+"huella": "358867b80d41"
+},
+"geografía/pueblos/winterhaven": {
+"alta": "2026-12-22T19:29-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "7a432726ba2b"
+},
+"geografía/pueblos/wormtower": {
+"alta": "2026-11-14T17:35-03:00",
+"fecha": "2026-12-23T15:43-03:00",
+"huella": "cbbb9689a6b6"
+},
+"geografía/pueblos/wyvernhunt": {
+"alta": "2026-12-22T19:29-03:00",
+"fecha": "2026-12-23T15:43-03:00",
+"huella": "3607e27aa23a"
+},
+"geografía/pueblos/yeoman-bridge": {
+"alta": "2026-11-14T17:35-03:00",
+"fecha": "2026-12-23T15:43-03:00",
+"huella": "c1be6ec98dae"
+},
+"geografía/regiones/aloushe": {
+"alta": "2026-12-26T14:19-03:00",
+"fecha": "2026-12-26T14:19-03:00",
+"huella": "7b913224bdf8"
+},
+"geografía/regiones/dragonmere": {
+"alta": "2026-11-19T16:58-03:00",
+"fecha": "2026-11-19T16:58-03:00",
+"huella": "014b7576632f"
+},
+"geografía/regiones/goblin-marches": {
+"alta": "2026-11-14T17:35-03:00",
+"fecha": "2026-12-14T19:01-03:00",
+"huella": "246f6f7b2341"
+},
+"geografía/regiones/helmlands": {
+"alta": "2026-12-03T22:45-03:00",
+"fecha": "2026-12-03T22:45-03:00",
+"huella": "b8c01453448c"
+},
+"geografía/regiones/hermit's-wood": {
+"alta": "2026-12-22T19:29-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "c66a54818abd"
+},
+"geografía/regiones/horse-prairie-y-lightning-steppes": {
+"alta": "2026-12-22T19:29-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "e130edfccab6"
+},
+"geografía/regiones/hullack-forest": {
+"alta": "2026-11-14T17:35-03:00",
+"fecha": "2026-11-19T16:58-03:00",
+"huella": "1c14224e418e"
+},
+"geografía/regiones/index": {
+"alta": "2026-12-22T19:29-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "c4c7e2dca3c8"
+},
+"geografía/regiones/king's-forest": {
+"alta": "2026-11-14T17:35-03:00",
+"fecha": "2026-12-12T18:12-03:00",
+"huella": "a90966cdc002"
+},
+"geografía/regiones/prespur": {
+"alta": "2026-12-22T19:29-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "23dde2398e85"
+},
+"geografía/regiones/skull-gorge": {
+"alta": "2026-12-22T19:29-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "1e7c18e3806a"
+},
+"geografía/regiones/stonelands": {
+"alta": "2026-11-14T17:35-03:00",
+"fecha": "2026-11-19T16:58-03:00",
+"huella": "e9015266904e"
+},
+"geografía/regiones/stormhorns": {
+"alta": "2026-11-14T17:35-03:00",
+"fecha": "2026-11-19T16:58-03:00",
+"huella": "06513db18ee5"
+},
+"geografía/regiones/sunset-mountains": {
+"alta": "2026-12-22T19:29-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "13cfe608cda0"
+},
+"geografía/regiones/thunder-peaks": {
+"alta": "2026-11-14T17:35-03:00",
+"fecha": "2026-11-19T16:58-03:00",
+"huella": "a22ff443ee51"
+},
+"geografía/regiones/tilver's-gap": {
+"alta": "2026-12-22T19:29-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "584754729c8d"
+},
+"geografía/regiones/tunlands": {
+"alta": "2026-11-14T17:35-03:00",
+"fecha": "2026-11-19T16:58-03:00",
+"huella": "7f158c414d5c"
+},
+"geografía/regiones/vast-swamp": {
+"alta": "2026-11-14T17:35-03:00",
+"fecha": "2026-11-19T16:58-03:00",
+"huella": "682ecfff11e5"
+},
+"geografía/regiones/wyvernwater": {
+"alta": "2026-12-22T19:29-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "7fbd9e65d2a6"
+},
+"geografía/rutas/bluemist-trail": {
+"alta": "2026-12-27T01:17-03:00",
+"fecha": "2026-12-27T01:17-03:00",
+"huella": "12c43ec16c4c"
+},
+"geografía/rutas/calantar's-bridge": {
+"alta": "2026-11-14T17:35-03:00",
+"fecha": "2026-11-22T23:55-03:00",
+"huella": "a1596bb61072"
+},
+"geografía/rutas/calantar's-way": {
+"alta": "2026-12-22T19:29-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "857b82252526"
+},
+"geografía/rutas/dragon-trail": {
+"alta": "2026-11-14T17:35-03:00",
+"fecha": "2026-11-22T23:55-03:00",
+"huella": "85bda534a2ea"
+},
+"geografía/rutas/east-way": {
+"alta": "2026-11-14T17:35-03:00",
+"fecha": "2026-12-13T21:44-03:00",
+"huella": "22eda59a5350"
+},
+"geografía/rutas/el-lago-wyvernwater": {
+"alta": "2026-11-14T17:35-03:00",
+"fecha": "2026-11-22T23:55-03:00",
+"huella": "739fcda92592"
+},
+"geografía/rutas/el-río-starwater": {
+"alta": "2026-11-14T17:35-03:00",
+"fecha": "2026-11-22T23:55-03:00",
+"huella": "4e3b417b9792"
+},
+"geografía/rutas/gnoll-pass": {
+"alta": "2026-11-14T17:35-03:00",
+"fecha": "2026-11-22T23:55-03:00",
+"huella": "7af86c83c5b7"
+},
+"geografía/rutas/high-road": {
+"alta": "2026-11-14T17:35-03:00",
+"fecha": "2026-11-22T23:55-03:00",
+"huella": "9b389a2ff710"
+},
+"geografía/rutas/hullack-trail": {
+"alta": "2026-12-27T01:17-03:00",
+"fecha": "2026-12-27T01:17-03:00",
+"huella": "e97cfdb7dc60"
+},
+"geografía/rutas/immer-trail": {
+"alta": "2026-11-14T17:35-03:00",
+"fecha": "2026-11-22T23:55-03:00",
+"huella": "f4b1a75288b5"
+},
+"geografía/rutas/index": {
+"alta": "2026-12-22T19:29-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "85a652c73bc0"
+},
+"geografía/rutas/mistwater": {
+"alta": "2026-12-27T01:17-03:00",
+"fecha": "2026-12-27T01:17-03:00",
+"huella": "4d9d3c987192"
+},
+"geografía/rutas/ranger's-way": {
+"alta": "2026-12-27T01:17-03:00",
+"fecha": "2026-12-27T01:17-03:00",
+"huella": "bc715c75e1fd"
+},
+"geografía/rutas/river-sharragh": {
+"alta": "2026-12-27T01:17-03:00",
+"fecha": "2026-12-27T01:17-03:00",
+"huella": "9718d2afa437"
+},
+"geografía/rutas/stonebolt-trail": {
+"alta": "2026-12-27T01:17-03:00",
+"fecha": "2026-12-27T01:17-03:00",
+"huella": "52b7a9c7d1a2"
+},
+"geografía/rutas/sword-river": {
+"alta": "2026-12-27T01:17-03:00",
+"fecha": "2026-12-27T01:17-03:00",
+"huella": "be4857921244"
+},
+"geografía/rutas/thunder-gap": {
+"alta": "2026-12-22T19:29-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "38f4380ba525"
+},
+"geografía/rutas/thunder-way": {
+"alta": "2026-12-27T01:17-03:00",
+"fecha": "2026-12-27T01:17-03:00",
+"huella": "3f0546cc3577"
+},
+"geografía/rutas/way-of-the-dragon": {
+"alta": "2026-11-14T17:35-03:00",
+"fecha": "2026-11-14T17:35-03:00",
+"huella": "64fb6fff6fb3"
+},
+"geografía/rutas/way-of-the-manticore": {
+"alta": "2026-11-14T17:35-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "304d58cdda69"
+},
+"geografía/sitios-naturales/caverns-of-the-claws": {
+"alta": "2026-12-27T01:17-03:00",
+"fecha": "2026-12-27T01:17-03:00",
+"huella": "385f167b977a"
+},
+"geografía/sitios-naturales/index": {
+"alta": "2026-12-03T22:45-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "af92ee3c1a41"
+},
+"geografía/sitios-naturales/knight's-stand": {
+"alta": "2026-12-27T01:17-03:00",
+"fecha": "2026-12-27T01:17-03:00",
+"huella": "d8465bd4eff8"
+},
+"geografía/sitios-naturales/knightswood-nine": {
+"alta": "2026-12-22T19:29-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "2ec68800a41a"
+},
+"geografía/sitios-naturales/laughing-head": {
+"alta": "2026-12-22T19:29-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "10373e5baf4f"
+},
+"geografía/sitios-naturales/mount-shalandragar": {
+"alta": "2026-12-27T01:17-03:00",
+"fecha": "2026-12-27T01:17-03:00",
+"huella": "e2a9067ec237"
+},
+"geografía/sitios-naturales/old-blind-mage-mountain": {
+"alta": "2026-12-27T01:17-03:00",
+"fecha": "2026-12-27T01:17-03:00",
+"huella": "b92f11cb0ace"
+},
+"geografía/sitios-naturales/plungepool": {
+"alta": "2026-12-03T22:45-03:00",
+"fecha": "2026-12-03T22:45-03:00",
+"huella": "a139116fa416"
+},
+"geografía/sitios-naturales/shargrailar's-lair": {
+"alta": "2026-12-27T01:17-03:00",
+"fecha": "2026-12-27T01:17-03:00",
+"huella": "c6ccff4e393c"
+},
+"geografía/sitios-naturales/skull-staff": {
+"alta": "2026-12-22T19:29-03:00",
+"fecha": "2026-12-27T02:25-03:00",
+"huella": "7a991f551aa7"
+},
+"geografía/sitios-naturales/starwater-gorge": {
+"alta": "2026-12-22T19:29-03:00",
+"fecha": "2026-12-27T02:25-03:00",
+"huella": "1d4de34ccd25"
+},
+"geografía/sitios-naturales/unknown-shrine": {
+"alta": "2026-12-27T01:17-03:00",
+"fecha": "2026-12-27T01:17-03:00",
+"huella": "ce598049433b"
+},
+"geografía/sitios-naturales/wailing-fog": {
+"alta": "2026-12-27T01:17-03:00",
+"fecha": "2026-12-27T01:17-03:00",
+"huella": "f14b642b319b"
+},
+"geografía/territorios-y-ruinas/barrenstone": {
+"alta": "2026-12-22T19:29-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "4c271e516273"
+},
+"geografía/territorios-y-ruinas/battlegate": {
+"alta": "2026-12-26T14:19-03:00",
+"fecha": "2026-12-26T14:19-03:00",
+"huella": "dcbcf5a673d0"
+},
+"geografía/territorios-y-ruinas/blackstone": {
+"alta": "2026-12-22T19:29-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "f767f308dc9b"
+},
+"geografía/territorios-y-ruinas/coryl's-lair": {
+"alta": "2026-12-22T19:29-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "ba25be681ce0"
+},
+"geografía/territorios-y-ruinas/darkenshield": {
+"alta": "2026-12-22T19:29-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "25fdabd6db58"
+},
+"geografía/territorios-y-ruinas/dimswart-manor": {
+"alta": "2026-12-26T14:19-03:00",
+"fecha": "2026-12-26T14:19-03:00",
+"huella": "4517484101d7"
+},
+"geografía/territorios-y-ruinas/draegur-high": {
+"alta": "2026-12-26T14:19-03:00",
+"fecha": "2026-12-26T14:19-03:00",
+"huella": "e7299b2ec684"
+},
+"geografía/territorios-y-ruinas/eagle-peak": {
+"alta": "2026-11-14T17:35-03:00",
+"fecha": "2026-11-22T23:55-03:00",
+"huella": "fea48c7c1fed"
+},
+"geografía/territorios-y-ruinas/firefall-keep": {
+"alta": "2026-12-22T19:29-03:00",
+"fecha": "2026-12-27T02:25-03:00",
+"huella": "830dcf5c3488"
+},
+"geografía/territorios-y-ruinas/galdyn's-gorge": {
+"alta": "2026-12-26T14:19-03:00",
+"fecha": "2026-12-26T14:19-03:00",
+"huella": "25e64ebfa119"
+},
+"geografía/territorios-y-ruinas/golden-ruins": {
+"alta": "2026-12-26T14:19-03:00",
+"fecha": "2026-12-26T14:19-03:00",
+"huella": "b75734051c90"
+},
+"geografía/territorios-y-ruinas/griffon-hill": {
+"alta": "2026-11-14T17:35-03:00",
+"fecha": "2026-11-22T23:55-03:00",
+"huella": "4ce1f7264787"
+},
+"geografía/territorios-y-ruinas/gyrlondposts": {
+"alta": "2026-12-26T14:19-03:00",
+"fecha": "2026-12-26T14:19-03:00",
+"huella": "32c9ba4d5d1d"
+},
+"geografía/territorios-y-ruinas/halfhap": {
+"alta": "2026-11-14T17:35-03:00",
+"fecha": "2026-11-22T23:55-03:00",
+"huella": "15bc83a44385"
+},
+"geografía/territorios-y-ruinas/haunted-halls": {
+"alta": "2026-11-14T17:35-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "6b1178815a36"
+},
+"geografía/territorios-y-ruinas/hawkhar": {
+"alta": "2026-12-26T14:19-03:00",
+"fecha": "2026-12-26T14:19-03:00",
+"huella": "f1fb6699ba83"
+},
+"geografía/territorios-y-ruinas/house-on-the-cliff": {
+"alta": "2026-12-26T14:19-03:00",
+"fecha": "2026-12-26T14:19-03:00",
+"huella": "83b98b8d1465"
+},
+"geografía/territorios-y-ruinas/hullack-hall": {
+"alta": "2026-12-26T14:19-03:00",
+"fecha": "2026-12-26T14:19-03:00",
+"huella": "31691c72d5e6"
+},
+"geografía/territorios-y-ruinas/lost-refuge": {
+"alta": "2026-11-14T17:35-03:00",
+"fecha": "2026-11-22T23:55-03:00",
+"huella": "03c7abd94e21"
+},
+"geografía/territorios-y-ruinas/meliyekur": {
+"alta": "2026-12-27T01:17-03:00",
+"fecha": "2026-12-27T01:17-03:00",
+"huella": "55394f104621"
+},
+"geografía/territorios-y-ruinas/northbank": {
+"alta": "2026-12-27T01:17-03:00",
+"fecha": "2026-12-27T01:17-03:00",
+"huella": "98b376b4c2b6"
+},
+"geografía/territorios-y-ruinas/orvaskyte-keep": {
+"alta": "2026-12-22T19:29-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "d09730f9c819"
+},
+"geografía/territorios-y-ruinas/plungepool": {
+"alta": "2026-11-14T17:35-03:00",
+"fecha": "2026-11-22T23:55-03:00",
+"huella": "f867f852f9aa"
+},
+"geografía/territorios-y-ruinas/rivior's-keep": {
+"alta": "2026-12-27T01:17-03:00",
+"fecha": "2026-12-27T01:17-03:00",
+"huella": "cfca778cbcfc"
+},
+"geografía/territorios-y-ruinas/shadow-gap": {
+"alta": "2026-12-22T19:29-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "0c1ae1ec5e54"
+},
+"geografía/territorios-y-ruinas/skull-crag": {
+"alta": "2026-11-14T17:35-03:00",
+"fecha": "2026-11-22T23:55-03:00",
+"huella": "0a51e7929cc9"
+},
+"geografía/territorios-y-ruinas/starwater-(condado)": {
+"alta": "2026-12-22T19:29-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "554e522e6158"
+},
+"geografía/territorios-y-ruinas/stonelands-ruins": {
+"alta": "2026-12-22T19:29-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "8691a7efe588"
+},
+"geografía/territorios-y-ruinas/tethgard": {
+"alta": "2026-12-22T19:29-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "4dcb87128f16"
+},
+"geografía/territorios-y-ruinas/tower-of-ruin": {
+"alta": "2026-12-27T01:17-03:00",
+"fecha": "2026-12-27T01:17-03:00",
+"huella": "960c8170a1b4"
+},
+"geografía/territorios-y-ruinas/warmshores": {
+"alta": "2026-12-27T01:17-03:00",
+"fecha": "2026-12-27T01:17-03:00",
+"huella": "b914818817c2"
+},
+"geografía/territorios-y-ruinas/wyvernshores": {
+"alta": "2026-12-27T01:17-03:00",
+"fecha": "2026-12-27T01:17-03:00",
+"huella": "b1916236bafd"
+},
+"geografía/territorios-y-ruinas/zundle": {
+"alta": "2026-12-27T01:17-03:00",
+"fecha": "2026-12-27T01:17-03:00",
+"huella": "1cbae1b61b47"
+},
+"geografía/vecinos-del-reino/elversult": {
+"alta": "2026-12-13T21:44-03:00",
+"fecha": "2026-12-13T21:44-03:00",
+"huella": "9d7b6416ce53"
+},
+"geografía/vecinos-del-reino/highcastle": {
+"alta": "2026-12-03T22:45-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "db5802d1b78f"
+},
+"geografía/vecinos-del-reino/pros": {
+"alta": "2026-12-03T22:45-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "e4f03611e81b"
+},
+"geografía/vecinos-del-reino/proskur": {
+"alta": "2026-12-22T19:29-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "44e73c43d592"
+},
+"geografía/vecinos-del-reino/teziir": {
+"alta": "2026-12-22T19:29-03:00",
+"fecha": "2026-12-27T10:03-03:00",
+"huella": "2854a8a46584"
+},
+"geografía/vecinos-del-reino/westgate": {
+"alta": "2026-12-22T19:29-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "4206fbd32965"
+},
+"historia/abraxus-affair": {
+"alta": "2026-12-14T19:01-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "9112d0c6cd5d"
+},
+"historia/anexión-de-esparin": {
+"alta": "2026-12-14T19:01-03:00",
+"fecha": "2026-12-14T19:01-03:00",
+"huella": "956f04b58e1d"
+},
+"historia/asedio-de-marsember-(muerte-de-torst-y-godroun)": {
+"alta": "2026-12-14T19:01-03:00",
+"fecha": "2026-12-14T19:01-03:00",
+"huella": "e411db18a226"
+},
+"historia/battle-of-hunter's-hollow": {
+"alta": "2026-12-14T19:01-03:00",
+"fecha": "2026-12-14T19:01-03:00",
+"huella": "146f4a24cf69"
+},
+"historia/caída-de-tilverton": {
+"alta": "2026-12-14T19:01-03:00",
+"fecha": "2026-12-14T19:01-03:00",
+"huella": "746ca0034747"
+},
+"historia/conspiración-de-luthax": {
+"alta": "2026-12-14T19:01-03:00",
+"fecha": "2026-12-14T19:01-03:00",
+"huella": "fd58a60e22f3"
+},
+"historia/cruzada-contra-los-tuigan": {
+"alta": "2026-12-14T19:01-03:00",
+"fecha": "2026-12-14T19:01-03:00",
+"huella": "f315b04044d2"
+},
+"historia/devil-dragon-y-la-goblin-war": {
+"alta": "2026-12-14T19:01-03:00",
+"fecha": "2026-12-14T19:01-03:00",
+"huella": "670dce2806f0"
+},
+"historia/duar-obarskyr-y-magrath-the-minotaur-(venta-y-reconquista-de-suzail)": {
+"alta": "2026-12-14T19:01-03:00",
+"fecha": "2026-12-14T19:01-03:00",
+"huella": "382a60be648f"
+},
+"historia/fundación-de-suzara's-city": {
+"alta": "2026-12-14T19:01-03:00",
+"fecha": "2026-12-14T19:01-03:00",
+"huella": "c44c0cdcfa9d"
+},
+"historia/galaghard-iii-y-los-witch-lords-of-wyvernwater": {
+"alta": "2026-12-14T19:01-03:00",
+"fecha": "2026-12-14T19:01-03:00",
+"huella": "d025b05dd243"
+},
+"historia/ghazneths": {
+"alta": "2026-12-14T19:01-03:00",
+"fecha": "2026-12-14T19:01-03:00",
+"huella": "d114537e772f"
+},
+"historia/guerra-con-valashar-(fields-of-the-dead,-saqueo-de-ithmong)": {
+"alta": "2026-12-14T19:01-03:00",
+"fecha": "2026-12-14T19:01-03:00",
+"huella": "842609adc34d"
+},
+"historia/guerra-contra-el-shoon-imperium": {
+"alta": "2026-12-14T19:01-03:00",
+"fecha": "2026-12-14T19:01-03:00",
+"huella": "2cca11ac4a5b"
+},
+"historia/hallazgo-e-incidente-de-la-harp-of-healing": {
+"alta": "2026-12-22T19:29-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "8bdc6c2b5457"
+},
+"historia/invasión-goblin-de-hlundadim": {
+"alta": "2026-12-14T19:01-03:00",
+"fecha": "2026-12-14T19:01-03:00",
+"huella": "c0da8aa1e3a2"
+},
+"historia/las-joyas-de-los-rayburton": {
+"alta": "2026-12-22T19:29-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "abaf1c2e7f45"
+},
+"historia/pérdida-del-convoy-de-los-lagarr": {
+"alta": "2026-12-22T19:29-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "6a4edb76aaaa"
+},
+"historia/rage-of-dragons": {
+"alta": "2026-12-14T19:01-03:00",
+"fecha": "2026-12-14T19:01-03:00",
+"huella": "d31132e783c5"
+},
+"historia/rebelión-de-gondegal": {
+"alta": "2026-12-14T19:01-03:00",
+"fecha": "2026-12-14T19:01-03:00",
+"huella": "73b1f37e05f9"
+},
+"historia/reinado-de-azoun-i": {
+"alta": "2026-12-22T19:29-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "0e873185f6b5"
+},
+"historia/reinado-de-azoun-iii": {
+"alta": "2026-12-22T19:29-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "f6f98c734f9a"
+},
+"historia/reinado-de-azoun-iv": {
+"alta": "2026-12-22T19:29-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "737449360917"
+},
+"historia/reinado-de-faerlthann": {
+"alta": "2026-12-14T19:01-03:00",
+"fecha": "2026-12-14T19:01-03:00",
+"huella": "78c8820903ae"
+},
+"historia/reinado-de-gantharla": {
+"alta": "2026-12-14T19:01-03:00",
+"fecha": "2026-12-14T19:01-03:00",
+"huella": "99a1bbc6e870"
+},
+"historia/reinado-de-palaghard-ii": {
+"alta": "2026-12-22T19:29-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "8c4cf4ab84a9"
+},
+"historia/reinado-de-rhigaerd-ii": {
+"alta": "2026-12-14T19:01-03:00",
+"fecha": "2026-12-14T19:01-03:00",
+"huella": "aea8253005d8"
+},
+"historia/secesión-de-arabel": {
+"alta": "2026-12-14T19:01-03:00",
+"fecha": "2026-12-14T19:01-03:00",
+"huella": "f1f18a55d5da"
+},
+"historia/steel-regency": {
+"alta": "2026-12-14T19:01-03:00",
+"fecha": "2026-12-14T19:01-03:00",
+"huella": "286486914120"
+},
+"historia/tearing-of-the-weave-(wheloon)": {
+"alta": "2026-12-14T19:01-03:00",
+"fecha": "2026-12-14T19:01-03:00",
+"huella": "1a658fd090e3"
+},
+"historia/thauglor,-el-dragón-púrpura-(destrucción-de-castle-obarskyr)": {
+"alta": "2026-12-14T19:01-03:00",
+"fecha": "2026-12-14T19:01-03:00",
+"huella": "0bbdcac8a1e9"
+},
+"historia/the-hullack-hawk": {
+"alta": "2026-12-22T19:29-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "5f56fd5eeaf0"
+},
+"historia/the-missing-wagon": {
+"alta": "2026-12-22T19:29-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "481d81d073c2"
+},
+"historia/time-of-troubles": {
+"alta": "2026-12-14T19:01-03:00",
+"fecha": "2026-12-14T19:01-03:00",
+"huella": "dbc4c556cf43"
+},
+"historia/war-of-regency-(rhigaerd-ii-contra-salember)": {
+"alta": "2026-12-14T19:01-03:00",
+"fecha": "2026-12-14T19:01-03:00",
+"huella": "f8710cc339bb"
+},
+"licencia-ogl": {
+"alta": "2026-11-25T23:58-03:00",
+"fecha": "2026-11-25T23:58-03:00",
+"huella": "d517c15f6d8b"
+},
+"organizaciones/especiales-y-secretas/dark-justiciars": {
+"alta": "2026-11-14T17:35-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "1dfb6af6e3ff"
+},
+"organizaciones/especiales-y-secretas/index": {
+"alta": "2026-11-14T17:35-03:00",
+"fecha": "2026-11-14T17:35-03:00",
+"huella": "cf7182a51b25"
+},
+"organizaciones/especiales-y-secretas/society-of-stalwart-adventurers": {
+"alta": "2026-11-14T17:35-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "290fd70d2113"
+},
+"organizaciones/especiales-y-secretas/sword-heralds": {
+"alta": "2026-11-14T17:35-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "c535786b1fae"
+},
+"organizaciones/facciones/cult-of-the-dragon": {
+"alta": "2026-12-12T18:12-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "412a2b6bba7d"
+},
+"organizaciones/facciones/eldreth-veluuthra": {
+"alta": "2026-12-14T19:01-03:00",
+"fecha": "2026-12-14T19:01-03:00",
+"huella": "443ff8764039"
+},
+"organizaciones/facciones/fire-knives": {
+"alta": "2026-12-14T19:01-03:00",
+"fecha": "2026-12-14T19:01-03:00",
+"huella": "c263c0914361"
+},
+"organizaciones/facciones/harpers": {
+"alta": "2026-12-13T21:44-03:00",
+"fecha": "2026-12-27T10:03-03:00",
+"huella": "64bd9415410e"
+},
+"organizaciones/facciones/iron-throne": {
+"alta": "2026-12-13T21:44-03:00",
+"fecha": "2026-12-13T21:44-03:00",
+"huella": "a1bfce85ef8b"
+},
+"organizaciones/facciones/night-masks": {
+"alta": "2026-12-14T19:01-03:00",
+"fecha": "2026-12-14T19:01-03:00",
+"huella": "62455f21d6a0"
+},
+"organizaciones/facciones/night-parade": {
+"alta": "2026-12-22T19:29-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "93a160c32180"
+},
+"organizaciones/facciones/red-wizards-of-thay": {
+"alta": "2026-12-13T21:44-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "070e3e5ad097"
+},
+"organizaciones/facciones/rightful-conspiracy": {
+"alta": "2026-12-14T19:01-03:00",
+"fecha": "2026-12-14T19:01-03:00",
+"huella": "e4f5ff0de9fe"
+},
+"organizaciones/facciones/rogues-of-tilverton": {
+"alta": "2026-12-14T19:01-03:00",
+"fecha": "2026-12-14T19:01-03:00",
+"huella": "23912a870a28"
+},
+"organizaciones/facciones/shadovar": {
+"alta": "2026-12-14T19:01-03:00",
+"fecha": "2026-12-14T19:01-03:00",
+"huella": "f8a480b668c9"
+},
+"organizaciones/facciones/shadowscales": {
+"alta": "2026-12-14T19:01-03:00",
+"fecha": "2026-12-14T19:01-03:00",
+"huella": "aa12c83780b9"
+},
+"organizaciones/facciones/sharptooth": {
+"alta": "2026-12-14T19:01-03:00",
+"fecha": "2026-12-14T19:01-03:00",
+"huella": "50511507aef0"
+},
+"organizaciones/facciones/sons-of-gondegal": {
+"alta": "2026-12-14T19:01-03:00",
+"fecha": "2026-12-14T19:01-03:00",
+"huella": "bf3cb2043a28"
+},
+"organizaciones/facciones/tuigan": {
+"alta": "2026-12-22T19:29-03:00",
+"fecha": "2026-12-27T10:03-03:00",
+"huella": "b6801a832fd1"
+},
+"organizaciones/facciones/tun-bandits": {
+"alta": "2026-12-14T19:01-03:00",
+"fecha": "2026-12-14T19:01-03:00",
+"huella": "7b8dfb70ef56"
+},
+"organizaciones/facciones/women-of-the-woods": {
+"alta": "2026-12-14T19:01-03:00",
+"fecha": "2026-12-14T19:01-03:00",
+"huella": "7ce95b4f6359"
+},
+"organizaciones/facciones/zhentarim": {
+"alta": "2026-12-14T19:01-03:00",
+"fecha": "2026-12-27T10:03-03:00",
+"huella": "f22c05c3bdc2"
+},
+"organizaciones/gremios/armorers-guild": {
+"alta": "2026-11-14T17:35-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "8e6b0b2974f5"
+},
+"organizaciones/gremios/brewers-and-cheesemakers-guild": {
+"alta": "2026-11-14T17:35-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "21d3425d5776"
+},
+"organizaciones/gremios/guild-of-carpenters-and-joiners": {
+"alta": "2026-11-14T17:35-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "a54afda17858"
+},
+"organizaciones/gremios/guild-of-coachlars,-carriers,-waymen,-and-locksters": {
+"alta": "2026-11-14T17:35-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "408d4839d100"
+},
+"organizaciones/gremios/guild-of-naturalists": {
+"alta": "2026-11-14T17:35-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "6b624e08d091"
+},
+"organizaciones/gremios/guild-of-weavers-and-coopers": {
+"alta": "2026-11-14T17:35-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "5775fd497f26"
+},
+"organizaciones/gremios/index": {
+"alta": "2026-11-14T17:35-03:00",
+"fecha": "2026-12-23T13:04-03:00",
+"huella": "11c39e7bf9ba"
+},
+"organizaciones/gremios/roofers,-thatchers,-and-glaziers-guild": {
+"alta": "2026-11-14T17:35-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "6c79d2966c10"
+},
+"organizaciones/gremios/sculptors-and-masons-guild": {
+"alta": "2026-11-14T17:35-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "3cb7a38ded02"
+},
+"organizaciones/gremios/seafarers-guild": {
+"alta": "2026-11-14T17:35-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "9521bd21cb7b"
+},
+"organizaciones/gremios/tanners-and-leatherers-guild": {
+"alta": "2026-11-14T17:35-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "3a66043e6a98"
+},
+"organizaciones/gremios/truebreeds-guild": {
+"alta": "2026-11-14T17:35-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "640ce247af9e"
+},
+"organizaciones/gremios/vintners-and-falconers-guild": {
+"alta": "2026-11-14T17:35-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "c1a762ce12d5"
+},
+"organizaciones/gremios/warrior-guild": {
+"alta": "2026-11-14T17:35-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "1dc18633b8c2"
+},
+"organizaciones/index": {
+"alta": "2026-11-14T17:35-03:00",
+"fecha": "2026-11-14T17:35-03:00",
+"huella": "4ff6987c75d2"
+},
+"organizaciones/mercenarias/index": {
+"alta": "2026-11-14T17:35-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "4011055aadb9"
+},
+"organizaciones/mercenarias/knights-of-myth-drannor": {
+"alta": "2026-12-22T19:29-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "7565dc785dc3"
+},
+"organizaciones/mercenarias/pegasus-archery-company": {
+"alta": "2026-11-14T17:35-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "734a06b1d681"
+},
+"organizaciones/mercenarias/red-raven-mercenary-company": {
+"alta": "2026-11-14T17:35-03:00",
+"fecha": "2026-12-27T17:14-03:00",
+"huella": "760c90a511b4"
+},
+"organizaciones/militares-de-la-corona/battlepriests-of-cormyr": {
+"alta": "2026-12-22T19:29-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "578d7a9a3651"
+},
+"organizaciones/militares-de-la-corona/council-of-mages": {
+"alta": "2026-11-14T17:35-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "696e05934eb0"
+},
+"organizaciones/militares-de-la-corona/imperial-navy": {
+"alta": "2026-11-14T17:35-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "520ab8912d8c"
+},
+"organizaciones/militares-de-la-corona/index": {
+"alta": "2026-12-22T19:29-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "f6b9b53db2ec"
+},
+"organizaciones/militares-de-la-corona/local-militias": {
+"alta": "2026-12-22T19:29-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "b4b49ed0dae3"
+},
+"organizaciones/militares-de-la-corona/purple-dragons": {
+"alta": "2026-11-14T17:35-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "7d917b275bbe"
+},
+"organizaciones/militares-de-la-corona/royal-scouts-of-cormyr": {
+"alta": "2026-12-22T19:29-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "3af48d9aba0f"
+},
+"organizaciones/militares-de-la-corona/war-wizards": {
+"alta": "2026-11-14T17:35-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "5461712a31d3"
+},
+"organizaciones/otras-organizaciones/church-of-oghma": {
+"alta": "2026-12-22T19:29-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "d8be1c03e743"
+},
+"organizaciones/otras-organizaciones/marsh-drovers": {
+"alta": "2026-12-22T19:29-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "ec785df3ae3e"
+},
+"organizaciones/otras-organizaciones/palace-guard": {
+"alta": "2026-12-22T19:29-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "64e181ead2ee"
+},
+"organizaciones/otras-organizaciones/seven-suns-trading-coster": {
+"alta": "2026-12-22T19:29-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "be53f16652a3"
+},
+"organizaciones/otras-organizaciones/six-coffers-market-priakos": {
+"alta": "2026-12-22T19:29-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "d19a631e7654"
+},
+"organizaciones/otras-organizaciones/thousandheads-trading-coster": {
+"alta": "2026-12-22T19:29-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "63448681301b"
+},
+"organizaciones/otras-organizaciones/trueshield-trading-priakos": {
+"alta": "2026-12-22T19:29-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "08265a3a14d6"
+},
+"organizaciones/religiosas-extintas/index": {
+"alta": "2026-11-14T17:35-03:00",
+"fecha": "2026-11-14T17:35-03:00",
+"huella": "1217e234e1a0"
+},
+"organizaciones/religiosas-extintas/lucky-knights-of-tyche": {
+"alta": "2026-11-14T17:35-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "c506a419127d"
+},
+"organizaciones/religiosas-extintas/red-knights-of-tempus": {
+"alta": "2026-11-14T17:35-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "3060bb7ee75f"
+},
+"organizaciones/religiosas-extintas/watchers-over-the-land": {
+"alta": "2026-11-14T17:35-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "720f66fed010"
+},
+"organizaciones/religiosas/index": {
+"alta": "2026-12-22T19:29-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "3469efcd2857"
+},
+"organizaciones/religiosas/oghmanyte-church-in-exile": {
+"alta": "2026-11-14T17:35-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "223266eab42a"
+},
+"organizaciones/religiosas/sharran-darkcloaks": {
+"alta": "2026-11-14T17:35-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "7c5b194a1d82"
+},
+"organizaciones/religiosas/worshipers-of-the-wave": {
+"alta": "2026-11-14T17:35-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "83522ae214a9"
+},
+"para-el-dm/clima-y-calendario": {
+"alta": "2026-11-27T23:35-03:00",
+"fecha": "2026-11-27T23:35-03:00",
+"huella": "e47d479c0679"
+},
+"para-el-dm/cuaderno-de-viaje": {
+"alta": "2026-12-23T22:48-03:00",
+"fecha": "2026-12-23T22:48-03:00",
+"huella": "2d76dcff10c0"
+},
+"para-el-dm/ganchos-de-aventura": {
+"alta": "2026-11-14T17:35-03:00",
+"fecha": "2026-11-28T08:57-03:00",
+"huella": "b3d2c0155176"
+},
+"para-el-dm/generador-de-encuentros": {
+"alta": "2026-11-25T23:58-03:00",
+"fecha": "2026-12-23T22:34-03:00",
+"huella": "85b12c38f813"
+},
+"para-el-dm/secretos-e-intrigas": {
+"alta": "2026-11-14T17:35-03:00",
+"fecha": "2026-12-27T22:41-03:00",
+"huella": "8b9438b287bd"
+},
+"personajes/adon": {
+"alta": "2026-12-22T19:29-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "8504eb9ae7e0"
+},
+"personajes/alaphondar-emmarask": {
+"alta": "2026-12-22T19:29-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "f169e2557c49"
+},
+"personajes/alaslyn-rowanmantle": {
+"alta": "2026-12-22T19:29-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "078382c94d09"
+},
+"personajes/alusair-nacacia-obarskyr": {
+"alta": "2026-11-18T22:22-03:00",
+"fecha": "2026-12-27T10:03-03:00",
+"huella": "84561c8fb91f"
+},
+"personajes/angus-materi": {
+"alta": "2026-12-22T19:29-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "e396499f79db"
+},
+"personajes/ashemmi": {
+"alta": "2026-12-22T19:29-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "bac0bc471959"
+},
+"personajes/aunadar-bleth": {
+"alta": "2026-12-22T19:29-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "fa7192da91e5"
+},
+"personajes/ayesunder-truesilver": {
+"alta": "2026-12-22T19:29-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "8ad38cf6360d"
+},
+"personajes/azoun-iv": {
+"alta": "2026-11-18T22:22-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "2fe927d40cda"
+},
+"personajes/azoun-v": {
+"alta": "2026-12-22T19:29-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "c258406ec7a9"
+},
+"personajes/barandos-hawklin": {
+"alta": "2026-12-22T19:29-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "596e5745b048"
+},
+"personajes/bhereu": {
+"alta": "2026-12-22T19:29-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "ee84179b8a21"
+},
+"personajes/caladnei": {
+"alta": "2026-11-18T22:22-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "58e76164908a"
+},
+"personajes/daramos-lauthyr": {
+"alta": "2026-11-18T22:22-03:00",
+"fecha": "2026-12-16T17:19-03:00",
+"huella": "fcddfdd323d9"
+},
+"personajes/dauneth-marliir": {
+"alta": "2026-12-22T19:29-03:00",
+"fecha": "2026-12-26T14:19-03:00",
+"huella": "ac8b43b66fd0"
+},
+"personajes/dhamir-ercals": {
+"alta": "2026-12-22T19:29-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "83629e646a75"
+},
+"personajes/dier-of-emmarask": {
+"alta": "2026-12-22T19:29-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "8b79ddc9bf71"
+},
+"personajes/filfaeril-selazair-obarskyr": {
+"alta": "2026-12-10T18:35-03:00",
+"fecha": "2026-12-16T17:19-03:00",
+"huella": "ce5ead4894e8"
+},
+"personajes/gaspar-cormaeril": {
+"alta": "2026-12-22T19:29-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "3f93c52503a1"
+},
+"personajes/gruen-bleth": {
+"alta": "2026-12-22T19:29-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "53d14f36fee1"
+},
+"personajes/gwennath": {
+"alta": "2026-12-22T19:29-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "0640eb6c3760"
+},
+"personajes/gwydion": {
+"alta": "2026-12-22T19:29-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "579e91b1e38a"
+},
+"personajes/hector-the-sailor": {
+"alta": "2026-12-22T19:29-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "fa4100bf377f"
+},
+"personajes/huldyl-rauthur": {
+"alta": "2026-12-22T19:29-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "79d6360abb73"
+},
+"personajes/index": {
+"alta": "2026-11-18T22:22-03:00",
+"fecha": "2026-12-23T13:04-03:00",
+"huella": "2989f7a44841"
+},
+"personajes/kimba-crownsilver": {
+"alta": "2026-12-22T19:29-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "2519604c9773"
+},
+"personajes/kurthryn-shandarn": {
+"alta": "2026-12-22T19:29-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "d0ab1a7bfa8d"
+},
+"personajes/lamiril": {
+"alta": "2026-12-22T19:29-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "e6e01ef8f616"
+},
+"personajes/laspeera-naerinth": {
+"alta": "2026-12-22T19:29-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "e3fa669140fe"
+},
+"personajes/maestoon-huntsilver": {
+"alta": "2026-12-22T19:29-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "2bfa272759cf"
+},
+"personajes/maniol-crownsilver": {
+"alta": "2026-12-22T19:29-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "b36564e3898f"
+},
+"personajes/maniol-of-suzail": {
+"alta": "2026-12-22T19:29-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "4c7ae1764b3c"
+},
+"personajes/martin-frayault-illance": {
+"alta": "2026-12-22T19:29-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "643c6ee7dfa9"
+},
+"personajes/myrmeen-lhal": {
+"alta": "2026-11-14T17:35-03:00",
+"fecha": "2026-12-24T02:32-03:00",
+"huella": "238d81143121"
+},
+"personajes/pereghost": {
+"alta": "2026-12-22T19:29-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "25c277cdb83e"
+},
+"personajes/raynaar-marliir": {
+"alta": "2026-12-22T19:29-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "d3ac1ce5e33e"
+},
+"personajes/rinda": {
+"alta": "2026-12-22T19:29-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "801fa97d41ef"
+},
+"personajes/rowen-cormaeril": {
+"alta": "2026-12-22T19:29-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "8b0f268a1d2b"
+},
+"personajes/sememmon": {
+"alta": "2026-12-22T19:29-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "4502afe2f270"
+},
+"personajes/sthavar": {
+"alta": "2026-12-22T19:29-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "a0add86927b8"
+},
+"personajes/tanalasta-obarskyr": {
+"alta": "2026-11-18T22:22-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "16a0d93875fa"
+},
+"personajes/tessaril-winter": {
+"alta": "2026-12-22T19:29-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "b3e500214df1"
+},
+"personajes/thomdor-ammaeth": {
+"alta": "2026-11-18T22:22-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "ff2ff79fde6e"
+},
+"personajes/vangerdahast-aeiulvana": {
+"alta": "2026-11-18T22:22-03:00",
+"fecha": "2026-12-27T10:03-03:00",
+"huella": "8af0d89314ab"
+},
+"personajes/xanthon-cormaeril": {
+"alta": "2026-12-22T19:29-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "34c4d5ab1e96"
+},
+"planos/arabel": {
+"alta": "2026-12-04T22:35-03:00",
+"fecha": "2026-12-30T15:43-03:00",
+"huella": "13f11525b566"
+},
+"planos/arabel-baerlear": {
+"alta": "2026-12-27T10:03-03:00",
+"fecha": "2026-12-27T10:03-03:00",
+"huella": "ef98d4e412a4"
+},
+"planos/arabel-baths": {
+"alta": "2026-12-27T10:03-03:00",
+"fecha": "2026-12-27T10:03-03:00",
+"huella": "15082c19738b"
+},
+"planos/arabel-bhela": {
+"alta": "2026-12-30T15:43-03:00",
+"fecha": "2026-12-30T15:43-03:00",
+"huella": "290e1d69f760"
+},
+"planos/arabel-calantar": {
+"alta": "2026-12-27T16:48-03:00",
+"fecha": "2026-12-27T16:48-03:00",
+"huella": "10d872e7bb8a"
+},
+"planos/arabel-chauntea": {
+"alta": "2026-12-28T22:07-03:00",
+"fecha": "2026-12-28T22:07-03:00",
+"huella": "7f573ac62abd"
+},
+"planos/arabel-ciudadela": {
+"alta": "2026-12-24T00:39-03:00",
+"fecha": "2026-12-24T03:04-03:00",
+"huella": "368c866f5a68"
+},
+"planos/arabel-deneir": {
+"alta": "2026-12-28T22:07-03:00",
+"fecha": "2026-12-28T22:07-03:00",
+"huella": "fad29f61974f"
+},
+"planos/arabel-dragoneye": {
+"alta": "2026-12-27T17:14-03:00",
+"fecha": "2026-12-27T17:14-03:00",
+"huella": "1728e11b9603"
+},
+"planos/arabel-dragoneye-corrales": {
+"alta": "2026-12-27T17:14-03:00",
+"fecha": "2026-12-27T17:14-03:00",
+"huella": "c87e857264d2"
+},
+"planos/arabel-dragonsrest": {
+"alta": "2026-12-28T14:08-03:00",
+"fecha": "2026-12-28T14:08-03:00",
+"huella": "427a167ca36f"
+},
+"planos/arabel-eastgate": {
+"alta": "2026-12-27T10:03-03:00",
+"fecha": "2026-12-27T16:48-03:00",
+"huella": "1a15d4e5977c"
+},
+"planos/arabel-elfskull": {
+"alta": "2026-12-27T22:41-03:00",
+"fecha": "2026-12-27T22:41-03:00",
+"huella": "443477091182"
+},
+"planos/arabel-elhazir": {
+"alta": "2026-12-27T22:41-03:00",
+"fecha": "2026-12-27T22:41-03:00",
+"huella": "074aaee11a01"
+},
+"planos/arabel-falcon": {
+"alta": "2026-12-28T14:08-03:00",
+"fecha": "2026-12-28T14:08-03:00",
+"huella": "ebaa22d55e09"
+},
+"planos/arabel-gelzunduth": {
+"alta": "2026-12-30T15:43-03:00",
+"fecha": "2026-12-30T15:43-03:00",
+"huella": "e5a00b104c1f"
+},
+"planos/arabel-goose": {
+"alta": "2026-12-27T22:41-03:00",
+"fecha": "2026-12-27T22:41-03:00",
+"huella": "11e2b01685a6"
+},
+"planos/arabel-helm": {
+"alta": "2026-12-28T22:07-03:00",
+"fecha": "2026-12-28T22:07-03:00",
+"huella": "c0dcf8f333e5"
+},
+"planos/arabel-highhorn": {
+"alta": "2026-12-27T16:48-03:00",
+"fecha": "2026-12-27T16:48-03:00",
+"huella": "02b5eb0194af"
+},
+"planos/arabel-hungry": {
+"alta": "2026-12-27T22:41-03:00",
+"fecha": "2026-12-27T22:41-03:00",
+"huella": "e7b08aa14279"
+},
+"planos/arabel-knight": {
+"alta": "2026-12-27T10:03-03:00",
+"fecha": "2026-12-27T10:03-03:00",
+"huella": "f65cc6d68848"
+},
+"planos/arabel-kraliqh": {
+"alta": "2026-12-30T15:43-03:00",
+"fecha": "2026-12-30T15:43-03:00",
+"huella": "af6231711157"
+},
+"planos/arabel-lion": {
+"alta": "2026-12-27T16:48-03:00",
+"fecha": "2026-12-27T16:48-03:00",
+"huella": "06cb6c48fdf4"
+},
+"planos/arabel-lliira": {
+"alta": "2026-12-28T22:07-03:00",
+"fecha": "2026-12-28T22:07-03:00",
+"huella": "cdbf168e158a"
+},
+"planos/arabel-marliir": {
+"alta": "2026-12-27T02:04-03:00",
+"fecha": "2026-12-27T02:04-03:00",
+"huella": "a82746d8331d"
+},
+"planos/arabel-milil": {
+"alta": "2026-12-28T22:07-03:00",
+"fecha": "2026-12-28T22:07-03:00",
+"huella": "b860ec5feb18"
+},
+"planos/arabel-misrim": {
+"alta": "2026-12-27T10:03-03:00",
+"fecha": "2026-12-27T10:03-03:00",
+"huella": "022f7217db4b"
+},
+"planos/arabel-ninefires": {
+"alta": "2026-12-27T22:41-03:00",
+"fecha": "2026-12-27T22:41-03:00",
+"huella": "2d3fc1d5e94b"
+},
+"planos/arabel-nyaril": {
+"alta": "2026-12-28T14:08-03:00",
+"fecha": "2026-12-28T14:08-03:00",
+"huella": "b7e6674be729"
+},
+"planos/arabel-nyaril-almacen": {
+"alta": "2026-12-28T14:08-03:00",
+"fecha": "2026-12-28T14:08-03:00",
+"huella": "3a35f121da44"
+},
+"planos/arabel-palacio": {
+"alta": "2026-12-26T22:10-03:00",
+"fecha": "2026-12-26T22:10-03:00",
+"huella": "390fdad98ae1"
+},
+"planos/arabel-pride": {
+"alta": "2026-12-27T03:02-03:00",
+"fecha": "2026-12-27T03:02-03:00",
+"huella": "62daab2ed61d"
+},
+"planos/arabel-ravens": {
+"alta": "2026-12-27T17:14-03:00",
+"fecha": "2026-12-27T17:14-03:00",
+"huella": "fa4bca80c501"
+},
+"planos/arabel-serpent": {
+"alta": "2026-12-27T22:41-03:00",
+"fecha": "2026-12-27T22:41-03:00",
+"huella": "efb7a753f95b"
+},
+"planos/arabel-shassra": {
+"alta": "2026-12-28T14:08-03:00",
+"fecha": "2026-12-28T14:08-03:00",
+"huella": "85d01bfcdacf"
+},
+"planos/arabel-shield": {
+"alta": "2026-12-28T14:08-03:00",
+"fecha": "2026-12-28T14:08-03:00",
+"huella": "1ea8d14adf0a"
+},
+"planos/arabel-templo": {
+"alta": "2026-12-26T23:53-03:00",
+"fecha": "2026-12-26T23:53-03:00",
+"huella": "5b698f80e4e4"
+},
+"planos/arabel-thond": {
+"alta": "2026-12-30T15:43-03:00",
+"fecha": "2026-12-30T15:43-03:00",
+"huella": "80e07978f1dd"
+},
+"planos/arabel-thond-almacen": {
+"alta": "2026-12-30T15:43-03:00",
+"fecha": "2026-12-30T15:43-03:00",
+"huella": "093fcc70c945"
+},
+"planos/arabel-thond-naves": {
+"alta": "2026-12-30T15:43-03:00",
+"fecha": "2026-12-30T15:43-03:00",
+"huella": "1b5f0c192f77"
+},
+"planos/suzail": {
+"alta": "2026-12-27T23:01-03:00",
+"fecha": "2026-12-27T23:01-03:00",
+"huella": "19b4e46b4db0"
+},
+"religión/azuth": {
+"alta": "2026-12-22T19:29-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "52b656b2b553"
+},
+"religión/beshaba": {
+"alta": "2026-12-10T18:35-03:00",
+"fecha": "2026-12-10T18:35-03:00",
+"huella": "e37deb450a13"
+},
+"religión/bright-nydra": {
+"alta": "2026-12-27T01:17-03:00",
+"fecha": "2026-12-27T01:17-03:00",
+"huella": "b050864c5ca8"
+},
+"religión/chauntea": {
+"alta": "2026-12-10T18:35-03:00",
+"fecha": "2026-12-10T18:35-03:00",
+"huella": "3d34c7c184ef"
+},
+"religión/chronos": {
+"alta": "2026-12-12T18:12-03:00",
+"fecha": "2026-12-12T18:12-03:00",
+"huella": "22b685e49113"
+},
+"religión/cyric": {
+"alta": "2026-12-10T18:35-03:00",
+"fecha": "2026-12-10T18:35-03:00",
+"huella": "bdd51693b491"
+},
+"religión/deneir": {
+"alta": "2026-12-12T18:12-03:00",
+"fecha": "2026-12-12T18:12-03:00",
+"huella": "7f4843180e23"
+},
+"religión/essylliss": {
+"alta": "2026-12-10T18:35-03:00",
+"fecha": "2026-12-10T18:35-03:00",
+"huella": "53a7d0fd94c4"
+},
+"religión/gond": {
+"alta": "2026-12-10T18:35-03:00",
+"fecha": "2026-12-10T18:35-03:00",
+"huella": "3ffa9c7fb532"
+},
+"religión/helm": {
+"alta": "2026-12-10T18:35-03:00",
+"fecha": "2026-12-10T18:35-03:00",
+"huella": "d0f3c3000fdc"
+},
+"religión/iyachtu-xvim": {
+"alta": "2026-12-10T18:35-03:00",
+"fecha": "2026-12-10T18:35-03:00",
+"huella": "4e5d3dffc3c8"
+},
+"religión/kelemvor": {
+"alta": "2026-12-10T18:35-03:00",
+"fecha": "2026-12-10T18:35-03:00",
+"huella": "a24f5e9527a3"
+},
+"religión/lathander": {
+"alta": "2026-12-10T18:35-03:00",
+"fecha": "2026-12-10T18:35-03:00",
+"huella": "8f8c9407e5f8"
+},
+"religión/leira": {
+"alta": "2026-12-10T18:35-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "695c9675dae9"
+},
+"religión/lliira": {
+"alta": "2026-12-10T18:35-03:00",
+"fecha": "2026-12-10T18:35-03:00",
+"huella": "c503ff0ea9e9"
+},
+"religión/malar": {
+"alta": "2026-12-12T18:12-03:00",
+"fecha": "2026-12-12T18:12-03:00",
+"huella": "f24ae9029e44"
+},
+"religión/mask": {
+"alta": "2026-12-12T18:12-03:00",
+"fecha": "2026-12-12T18:12-03:00",
+"huella": "15b79f4dbead"
+},
+"religión/mielikki": {
+"alta": "2026-12-10T18:35-03:00",
+"fecha": "2026-12-10T18:35-03:00",
+"huella": "4890640532e1"
+},
+"religión/milil": {
+"alta": "2026-12-10T18:35-03:00",
+"fecha": "2026-12-10T18:35-03:00",
+"huella": "8677ce4051e3"
+},
+"religión/mystra": {
+"alta": "2026-12-10T18:35-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "fa34ae64eead"
+},
+"religión/oghma": {
+"alta": "2026-12-12T18:12-03:00",
+"fecha": "2026-12-13T21:44-03:00",
+"huella": "cc204b99abf4"
+},
+"religión/selûne": {
+"alta": "2026-12-10T18:35-03:00",
+"fecha": "2026-12-10T18:35-03:00",
+"huella": "fafb1736947f"
+},
+"religión/shar": {
+"alta": "2026-12-12T18:12-03:00",
+"fecha": "2026-12-22T19:29-03:00",
+"huella": "4f594c4fff74"
+},
+"religión/siamorphe": {
+"alta": "2026-12-12T18:12-03:00",
+"fecha": "2026-12-12T18:12-03:00",
+"huella": "f25b068ebce3"
+},
+"religión/silvanus": {
+"alta": "2026-12-12T18:12-03:00",
+"fecha": "2026-12-12T18:12-03:00",
+"huella": "e976f6d3e05a"
+},
+"religión/sune": {
+"alta": "2026-12-12T18:12-03:00",
+"fecha": "2026-12-12T18:12-03:00",
+"huella": "4d15f60c4d0f"
+},
+"religión/tempus": {
+"alta": "2026-12-12T18:12-03:00",
+"fecha": "2026-12-12T18:12-03:00",
+"huella": "4b77350f4445"
+},
+"religión/torm": {
+"alta": "2026-12-12T18:12-03:00",
+"fecha": "2026-12-13T21:44-03:00",
+"huella": "e8b036857dc8"
+},
+"religión/tymora": {
+"alta": "2026-12-12T18:12-03:00",
+"fecha": "2026-12-12T18:12-03:00",
+"huella": "49ff0df6d75b"
+},
+"religión/tyr": {
+"alta": "2026-12-12T18:12-03:00",
+"fecha": "2026-12-12T18:12-03:00",
+"huella": "4c977e6cedff"
+},
+"religión/umberlee": {
+"alta": "2026-12-12T18:12-03:00",
+"fecha": "2026-12-12T18:12-03:00",
+"huella": "d6652edd7ea0"
+},
+"religión/waukeen": {
+"alta": "2026-12-12T18:12-03:00",
+"fecha": "2026-12-12T18:12-03:00",
+"huella": "4b3be4748c3c"
+}
+}

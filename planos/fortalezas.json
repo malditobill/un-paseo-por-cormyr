@@ -1709,5 +1709,275 @@
    },
    "salas_antes_de": "The fire of 1371"
   }
+ },
+ "arabel-thond": {
+  "nombre": "House of Thond",
+  "articulo": "Casas nobles/Casas mercantes/Casa Thond",
+  "antes_de": "Peraphon Thond",
+  "titulo": "La casa de los Thond por dentro",
+  "nota": "Está documentado dónde queda la casa y qué forma tiene por fuera, pero no cómo es por dentro. Las salas, el taller, el terreno y la gente son una reconstrucción.",
+  "inicio": "#/arabel/thond",
+  "ciudad": {
+   "plano": "arabel",
+   "nombre": "Arabel",
+   "articulo": "Geografía/Ciudades/Arabel",
+   "marca": [
+    3133,
+    2046
+   ],
+   "metros": 70
+  },
+  "rutas": {
+   "Una casa que no se muestra": [
+    "edificio/pb/entrada",
+    "la casa de los Thond"
+   ]
+  },
+  "salas_antes_de": "Miembros de la casa",
+  "salas_titulo": "La casa, sala por sala",
+  "en": {
+   "nombre": "House of Thond",
+   "articulo": "Noble Houses/Merchant Houses/House Thond",
+   "antes_de": "Peraphon Thond",
+   "titulo": "Inside the Thond house",
+   "nota": "Where the house stands and its outer shape are documented, but not what it looks like inside. The rooms, the workshop, the grounds and the people are a reconstruction.",
+   "ciudad": {
+    "articulo": "Geography/Cities/Arabel"
+   },
+   "rutas": {
+    "A house that keeps to itself": [
+     "edificio/pb/entrada",
+     "the Thond house"
+    ]
+   },
+   "salas_antes_de": "Members of the House",
+   "salas_titulo": "The house, room by room"
+  }
+ },
+ "arabel-thond-almacen": {
+  "nombre": "House of Thond: la nave 8",
+  "articulo": "Casas nobles/Casas mercantes/Casa Thond",
+  "antes_de": "Peraphon Thond",
+  "titulo": "La nave 8 por dentro",
+  "nota": "Están documentados el lugar de la nave, el inquilino y la mercadería, sin fecha precisa. El reparto de adentro y la gente son una reconstrucción.",
+  "inicio": "#/arabel/thond-almacen",
+  "ciudad": {
+   "plano": "arabel",
+   "nombre": "Arabel",
+   "articulo": "Geografía/Ciudades/Arabel",
+   "marca": [
+    1719,
+    2364
+   ],
+   "metros": 60
+  },
+  "rutas": {
+   "Los ocho almacenes": [
+    "edificio/pb/pasillo-de-carros",
+    "la nave 8"
+   ]
+  },
+  "salas_antes_de": "Miembros de la casa",
+  "salas_titulo": "La nave 8, lugar por lugar",
+  "en": {
+   "nombre": "House of Thond: Warehouse 8",
+   "articulo": "Noble Houses/Merchant Houses/House Thond",
+   "antes_de": "Peraphon Thond",
+   "titulo": "Inside warehouse 8",
+   "nota": "The location, the tenant and the goods are documented, though without a precise date. The interior layout and the people are a reconstruction.",
+   "ciudad": {
+    "articulo": "Geography/Cities/Arabel"
+   },
+   "rutas": {
+    "The eight warehouses": [
+     "edificio/pb/pasillo-de-carros",
+     "warehouse 8"
+    ]
+   },
+   "salas_antes_de": "Members of the House",
+   "salas_titulo": "Warehouse 8, place by place"
+  }
+ },
+ "arabel-thond-naves": {
+  "nombre": "House of Thond: naves 1 a 7",
+  "articulo": "Casas nobles/Casas mercantes/Casa Thond",
+  "antes_de": "Peraphon Thond",
+  "titulo": "Las naves 1 a 7 por dentro",
+  "nota": "Está documentado dónde quedan las naves y que se alquilan. Los inquilinos, la mercadería y el interior son una reconstrucción.",
+  "inicio": "#/arabel/thond-naves",
+  "ciudad": {
+   "plano": "arabel",
+   "nombre": "Arabel",
+   "articulo": "Geografía/Ciudades/Arabel",
+   "marca": [
+    1830,
+    1963
+   ],
+   "metros": 150
+  },
+  "rutas": {
+   "Los ocho almacenes": [
+    "edificio/pb/nave-1-la-joyeria",
+    "las naves 1 a 7"
+   ]
+  },
+  "salas_antes_de": "Miembros de la casa",
+  "salas_titulo": "Las naves 1 a 7, una por una",
+  "en": {
+   "nombre": "House of Thond: Warehouses 1 to 7",
+   "articulo": "Noble Houses/Merchant Houses/House Thond",
+   "antes_de": "Peraphon Thond",
+   "titulo": "Inside warehouses 1 to 7",
+   "nota": "Where the warehouses are and that they are for rent is documented. The tenants, the goods and the interiors are a reconstruction.",
+   "ciudad": {
+    "articulo": "Geography/Cities/Arabel"
+   },
+   "rutas": {
+    "The eight warehouses": [
+     "edificio/pb/nave-1-la-joyeria",
+     "warehouses 1 to 7"
+    ]
+   },
+   "salas_antes_de": "Members of the House",
+   "salas_titulo": "Warehouses 1 to 7, one by one"
+  }
+ },
+ "arabel-kraliqh": {
+  "nombre": "House of Kraliqh",
+  "articulo": "Casas nobles/Casas mercantes/Casa Kraliqh",
+  "antes_de": "Una noche de 1348",
+  "titulo": "House of Kraliqh por dentro",
+  "nota": "Están documentados las torres, los marcos de las ventanas, los negocios de la familia y la escena de 1348, pero no la planta. Tampoco consta que se cobraran rentas en la casa, ni qué le pasó durante la ocupación de 1371: aquí se la muestra en pie. El dibujo, las medidas, los patios y el reparto de las salas son una reconstrucción.",
+  "inicio": "#/arabel/kraliqh",
+  "ciudad": {
+   "plano": "arabel",
+   "nombre": "Arabel",
+   "articulo": "Geografía/Ciudades/Arabel",
+   "marca": [
+    2309,
+    1762
+   ],
+   "metros": 90
+  },
+  "rutas": {
+   "La mansión de las torres": [
+    "edificio/pb/sala-de-rentas",
+    "la sala de rentas"
+   ],
+   "Lady Kraliqh": [
+    "edificio/p1/despacho-de-la-senora",
+    "el despacho de la señora"
+   ]
+  },
+  "salas_antes_de": "Miembros de la casa",
+  "en": {
+   "nombre": "House of Kraliqh",
+   "articulo": "Noble Houses/Merchant Houses/House Kraliqh",
+   "antes_de": "One Night in 1348",
+   "titulo": "Inside the House of Kraliqh",
+   "nota": "The towers, the window frames, the family's business and the scene of 1348 are documented, but the floor plan is not. Nor is it recorded that rents were collected in the house, or what happened to it during the occupation of 1371: here it is shown standing. The drawing, the measurements, the yards and the layout of the rooms are a reconstruction.",
+   "ciudad": {
+    "articulo": "Geography/Cities/Arabel"
+   },
+   "rutas": {
+    "The Turreted Mansion": [
+     "edificio/pb/sala-de-rentas",
+     "the rent hall"
+    ],
+    "Lady Kraliqh": [
+     "edificio/p1/despacho-de-la-senora",
+     "the lady's office"
+    ]
+   },
+   "salas_antes_de": "Members of the House"
+  }
+ },
+ "arabel-bhela": {
+  "nombre": "House of Bhela",
+  "articulo": "Casas nobles/Casas mercantes/Casa Bhela",
+  "antes_de": "El conde y los caminos",
+  "titulo": "La casa de los Bhela por dentro",
+  "nota": "Está documentado dónde queda la casa y qué forma tiene por fuera, pero no cómo es por dentro ni quiénes viven en ella, aparte del conde. El dibujo de las salas, el terreno y las medidas interiores son una reconstrucción.",
+  "inicio": "#/arabel/bhela",
+  "ciudad": {
+   "plano": "arabel",
+   "nombre": "Arabel",
+   "articulo": "Geografía/Ciudades/Arabel",
+   "marca": [
+    2399,
+    1742
+   ],
+   "metros": 84
+  },
+  "rutas": {
+   "Una casa sin torres": [
+    "edificio/pb/patio",
+    "la casa de los Bhela"
+   ]
+  },
+  "salas_antes_de": "Miembros de la casa",
+  "salas_titulo": "La casa, sala por sala",
+  "en": {
+   "nombre": "House of Bhela",
+   "articulo": "Noble Houses/Merchant Houses/House Bhela",
+   "antes_de": "The count and the roads",
+   "titulo": "Inside the Bhela house",
+   "nota": "Where the house stands and its outer shape are documented, but not what it looks like inside or who lives there, apart from the count. The rooms, the grounds and the interior measurements are a reconstruction.",
+   "ciudad": {
+    "articulo": "Geography/Cities/Arabel"
+   },
+   "rutas": {
+    "A house without towers": [
+     "edificio/pb/patio",
+     "the Bhela house"
+    ]
+   },
+   "salas_antes_de": "Members of the House",
+   "salas_titulo": "The house, room by room"
+  }
+ },
+ "arabel-gelzunduth": {
+  "nombre": "House of Gelzunduth",
+  "articulo": "Casas nobles/Casas mercantes/Casa Gelzunduth",
+  "antes_de": "La vidriera",
+  "titulo": "La casa de los Gelzunduth por dentro",
+  "nota": "Está documentado dónde queda la casa, qué forma tiene por fuera y que en 1358 DR tenía una vidriera, pero no cómo es por dentro ni quiénes viven en ella. El dibujo de las salas, el terreno y las medidas interiores son una reconstrucción.",
+  "inicio": "#/arabel/gelzunduth",
+  "ciudad": {
+   "plano": "arabel",
+   "nombre": "Arabel",
+   "articulo": "Geografía/Ciudades/Arabel",
+   "marca": [
+    2032,
+    1919
+   ],
+   "metros": 64
+  },
+  "rutas": {
+   "La casa de tres torres": [
+    "edificio/pb/tienda",
+    "la casa de los Gelzunduth"
+   ]
+  },
+  "salas_antes_de": "Rumores",
+  "salas_titulo": "La casa, sala por sala",
+  "en": {
+   "nombre": "House of Gelzunduth",
+   "articulo": "Noble Houses/Merchant Houses/House Gelzunduth",
+   "antes_de": "The Shop Window",
+   "titulo": "Inside the Gelzunduth house",
+   "nota": "Where the house stands, its outer shape and the shop window it had in 1358 DR are documented, but not what it looks like inside or who lives there. The rooms, the grounds and the interior measurements are a reconstruction.",
+   "ciudad": {
+    "articulo": "Geography/Cities/Arabel"
+   },
+   "rutas": {
+    "The House of Three Towers": [
+     "edificio/pb/tienda",
+     "the Gelzunduth house"
+    ]
+   },
+   "salas_antes_de": "Rumors",
+   "salas_titulo": "The house, room by room"
+  }
  }
 }

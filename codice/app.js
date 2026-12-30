@@ -17,6 +17,7 @@ const T = {
     empezar: 'Abrir el códice', verAtlas: 'Recorrer el atlas', abajo: 'desplaza para entrar',
     prologo: 'Prólogo', prologoTxt: ['Bienvenido a Un paseo por Cormyr, un códice del reino: una obra dedicada a explorar, documentar y reconstruir uno de los reinos más emblemáticos de los Reinos Olvidados.', 'A través de sus páginas recorreremos sus ciudades y aldeas, sus bosques y montañas, sus caminos y fortalezas. Conoceremos a quienes forjaron su historia, a las familias que gobiernan sus tierras, a las instituciones que sostienen la Corona y a las gentes que dan vida al reino.'], prologoAviso: 'Las estadísticas siguen D&D 3.5. Los secretos para el DM vienen sellados y lo posterior a 1374 aparece aparte.',
     hoy: 'Hoy en el reino', hoyNota: 'La fecha del Calendario de Harptos, la luna y el clima de un lugar al azar.',
+    novedades: 'Artículos nuevos', novTodo: 'Ver todo lo cargado, día por día', novPag: 'artículos-nuevos',
     destacados: 'Artículos destacados', tambien: 'Para seguir leyendo', seguir: 'Seguir leyendo el prólogo',
     capitulos: 'Capítulos', articulosSitio: 'artículos',
     atlasTit: 'El reino en el mapa', atlasTxt: 'Otra forma de recorrer el códice: el mapa del reino, con sus caminos, ríos y fronteras. Toca un lugar para ver su resumen y abrir el artículo.', atlasBtn: 'Abrir el atlas',
@@ -43,6 +44,7 @@ const T = {
     empezar: 'Open the codex', verAtlas: 'Walk the atlas', abajo: 'scroll to enter',
     prologo: 'Prologue', prologoTxt: ['Welcome to A Walk Through Cormyr, a codex of the realm: a work devoted to exploring, documenting and rebuilding one of the most iconic kingdoms of the Forgotten Realms.', 'Through its pages we will travel its cities and villages, its forests and mountains, its roads and fortresses. We will meet those who shaped its history, the families who rule its lands, the institutions that uphold the Crown and the people who give the realm its life.'], prologoAviso: 'Statistics follow D&D 3.5. DM secrets come sealed, and anything after 1374 appears apart.',
     hoy: 'Today in the realm', hoyNota: 'Harptos date, moon and weather for a random place (in Spanish only, for now).',
+    novedades: 'New articles', novTodo: 'See everything added, day by day', novPag: 'new-articles',
     destacados: 'Featured articles', tambien: 'Read on', seguir: 'Keep reading the prologue',
     capitulos: 'Chapters', articulosSitio: 'articles',
     atlasTit: 'The realm on the map', atlasTxt: 'Another way through the codex: the map of the realm, with its roads, rivers and borders. Tap a place to read its summary and open the article.', atlasBtn: 'Open the atlas',
@@ -144,6 +146,11 @@ function portada() {
     <h2 class="rotulo">${esc(t().prologo)}</h2>
     <div class="intro">${t().prologoTxt.map((p) => `<p>${esc(p)}</p>`).join('')}<details class="mas-prologo"><summary>${esc(t().seguir)}</summary>${P0.prologo}</details><p class="aviso">${esc(t().prologoAviso)}</p></div>
   </section>
+  ${P0.nov ? `<section class="envoltura bloque nv-port" aria-labelledby="novTit">
+    <h2 class="rotulo" id="novTit">${esc(t().novedades)}</h2>
+    <ol class="nv">${P0.nov}</ol>
+    <p class="nv-mas"><a class="btn" href="${C.sitio(t().novPag)}">${esc(t().novTodo)}</a></p>
+  </section>` : ''}
   <section class="envoltura bloque">
     <h2 class="rotulo">${esc(t().capitulos)}</h2>
     <div class="caps">${W.cats.map((c, i) => `<a class="cap" href="#codice-${esc(c.u)}"><i>${ROM[i]}</i><b>${esc(catNombre(c))}</b><span>${c.n} ${esc(t().articulosSitio)}</span></a>`).join('')}</div>
@@ -333,7 +340,7 @@ const indice = (() => {
     for (const k of Object.keys(raiz.h)) if (!D.world.cats.some((c) => capU(c.u) === k)) h += `<li><details><summary>${esc(bonito(k))}<small>${total(raiz.h[k])}</small></summary><ul>${rama(raiz.h[k], k)}</ul></details></li>`
     arbol.innerHTML = `<ul>${h}</ul><p class="ind-vacio" hidden>${esc(L.indiceVacio)}</p>`
     q.placeholder = L.indiceFiltro; q.setAttribute('aria-label', L.indiceFiltro)
-    $('#indNota').textContent = L.indiceNota; $('#indX').setAttribute('aria-label', L.indiceCerrar)
+    $('#indNota').innerHTML = `${esc(L.indiceNota)} <a href="${C.sitio(L.novPag)}">${esc(L.novedades)}</a>`; $('#indX').setAttribute('aria-label', L.indiceCerrar)
     hecho = lang; api.listo = true; q.value = ''
   }
   function marcar() {
