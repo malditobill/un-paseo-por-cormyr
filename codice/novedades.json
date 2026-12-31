@@ -2429,6 +2429,16 @@
 "fecha": "2026-12-23T15:43-03:00",
 "huella": "515d116302e8"
 },
+"geografía/establecimientos/arabel/posadas-y-tabernas/black-barrel": {
+"alta": "2026-12-31T19:01-03:00",
+"fecha": "2026-12-31T19:01-03:00",
+"huella": "f3e978269e90"
+},
+"geografía/establecimientos/arabel/posadas-y-tabernas/black-mask": {
+"alta": "2026-12-31T19:01-03:00",
+"fecha": "2026-12-31T19:01-03:00",
+"huella": "867ab382fd17"
+},
 "geografía/establecimientos/arabel/posadas-y-tabernas/rhalseer's": {
 "alta": "2026-11-15T13:10-03:00",
 "fecha": "2026-12-30T16:46-03:00",
@@ -2526,8 +2536,8 @@
 },
 "geografía/establecimientos/arabel/posadas-y-tabernas/the-wink-and-kiss": {
 "alta": "2026-11-15T13:10-03:00",
-"fecha": "2026-12-11T07:54-03:00",
-"huella": "1f9f91ab8a1b"
+"fecha": "2026-12-31T19:01-03:00",
+"huella": "c1c556aeceea"
 },
 "geografía/establecimientos/arabel/posadas-y-tabernas/the-world-serpent-inn": {
 "alta": "2026-11-15T13:10-03:00",
@@ -5209,6 +5219,11 @@
 "fecha": "2026-12-27T10:03-03:00",
 "huella": "ef98d4e412a4"
 },
+"planos/arabel-barrel": {
+"alta": "2026-12-31T19:01-03:00",
+"fecha": "2026-12-31T19:01-03:00",
+"huella": "a886f2c56a1a"
+},
 "planos/arabel-baths": {
 "alta": "2026-12-27T10:03-03:00",
 "fecha": "2026-12-27T10:03-03:00",
@@ -5339,6 +5354,11 @@
 "fecha": "2026-12-27T02:04-03:00",
 "huella": "a82746d8331d"
 },
+"planos/arabel-mask": {
+"alta": "2026-12-31T19:01-03:00",
+"fecha": "2026-12-31T19:01-03:00",
+"huella": "6fb858ab8966"
+},
 "planos/arabel-milil": {
 "alta": "2026-12-28T22:07-03:00",
 "fecha": "2026-12-28T22:07-03:00",
@@ -5433,6 +5453,11 @@
 "alta": "2026-12-30T15:43-03:00",
 "fecha": "2026-12-30T15:43-03:00",
 "huella": "1b5f0c192f77"
+},
+"planos/arabel-wink": {
+"alta": "2026-12-31T19:01-03:00",
+"fecha": "2026-12-31T19:01-03:00",
+"huella": "dc4f45922b7f"
 },
 "planos/suzail": {
 "alta": "2026-12-27T23:01-03:00",

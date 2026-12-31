@@ -2329,5 +2329,147 @@
    },
    "salas_antes_de": "Prices and services"
   }
+ },
+ "arabel-barrel": {
+  "nombre": "The Black Barrel",
+  "articulo": "Geografía/Establecimientos/Arabel/Posadas y tabernas/Black Barrel",
+  "antes_de": "El salón y la barra",
+  "titulo": "The Black Barrel por dentro",
+  "nota": "Están documentados el oficio, el lugar en el mapa, la fama, la barra, el salón y los cajones de atrás, pero no la planta del edificio. El dibujo, las medidas, las salas, el patio y la gente que vive en ella son una reconstrucción.",
+  "inicio": "#/arabel/barrel",
+  "ciudad": {
+   "plano": "arabel",
+   "nombre": "Arabel",
+   "articulo": "Geografía/Ciudades/Arabel",
+   "marca": [
+    2442,
+    1927
+   ],
+   "metros": 48
+  },
+  "rutas": {
+   "El salón y la barra": [
+    "edificio/pb/salon",
+    "el salón"
+   ],
+   "La emboscada de 1348 DR": [
+    "edificio/pb/cajones",
+    "los cajones del patio"
+   ]
+  },
+  "salas_antes_de": "La emboscada de 1348 DR",
+  "en": {
+   "nombre": "The Black Barrel",
+   "articulo": "Geography/Establishments/Arabel/Inns and Taverns/Black Barrel",
+   "antes_de": "The taproom and the bar",
+   "titulo": "Inside The Black Barrel",
+   "nota": "The trade, the place on the map, the fame, the bar, the taproom and the crates at the back are documented, but the floor plan of the building is not. The drawing, the measurements, the rooms, the yard and the people who live there are a reconstruction.",
+   "ciudad": {
+    "articulo": "Geography/Cities/Arabel"
+   },
+   "rutas": {
+    "The taproom and the bar": [
+     "edificio/pb/salon",
+     "the taproom"
+    ],
+    "The ambush of 1348 DR": [
+     "edificio/pb/cajones",
+     "the crates in the yard"
+    ]
+   },
+   "salas_antes_de": "The ambush of 1348 DR"
+  }
+ },
+ "arabel-wink": {
+  "nombre": "The Wink and Kiss",
+  "articulo": "Geografía/Establecimientos/Arabel/Posadas y tabernas/The Wink and Kiss",
+  "antes_de": "Clientela",
+  "titulo": "The Wink and Kiss por dentro",
+  "nota": "Están documentados la fama de la casa, la buena comida, los chismes y el lugar que ocupa junto a la muralla, pero no la planta del edificio. El dibujo, las medidas y el reparto de las salas son una reconstrucción.",
+  "inicio": "#/arabel/wink",
+  "ciudad": {
+   "plano": "arabel",
+   "nombre": "Arabel",
+   "articulo": "Geografía/Ciudades/Arabel",
+   "marca": [
+    3640,
+    2978
+   ],
+   "metros": 45
+  },
+  "rutas": {
+   "Clientela": [
+    "edificio/pb/sala-comun",
+    "la sala común"
+   ]
+  },
+  "salas_antes_de": "Precios y servicios",
+  "en": {
+   "nombre": "The Wink and Kiss",
+   "articulo": "Geography/Establishments/Arabel/Inns and Taverns/The Wink and Kiss",
+   "antes_de": "Patrons",
+   "titulo": "Inside The Wink and Kiss",
+   "nota": "The tavern's reputation, its good food, the gossip and its place beside the wall are documented, but the floor plan of the building is not. The drawing, the measurements and the layout of the rooms are a reconstruction.",
+   "ciudad": {
+    "articulo": "Geography/Cities/Arabel"
+   },
+   "rutas": {
+    "Patrons": [
+     "edificio/pb/sala-comun",
+     "the common room"
+    ]
+   },
+   "salas_antes_de": "Prices and services"
+  }
+ },
+ "arabel-mask": {
+  "nombre": "The Black Mask",
+  "articulo": "Geografía/Establecimientos/Arabel/Posadas y tabernas/Black Mask",
+  "antes_de": "La esfera de luz",
+  "titulo": "The Black Mask por dentro",
+  "nota": "De esta taberna solo están documentados el nombre, el lugar, la fama, el caso de la esfera y una muerte en una pelea. El dibujo, las medidas, las salas, el patio y la gente que vive en ella son una reconstrucción.",
+  "inicio": "#/arabel/mask",
+  "ciudad": {
+   "plano": "arabel",
+   "nombre": "Arabel",
+   "articulo": "Geografía/Ciudades/Arabel",
+   "marca": [
+    3194,
+    2248
+   ],
+   "metros": 45
+  },
+  "rutas": {
+   "La esfera de luz": [
+    "edificio/pb/la-vereda",
+    "la vereda"
+   ],
+   "Una muerte en la taberna": [
+    "edificio/pb/sala-comun",
+    "la sala común"
+   ]
+  },
+  "salas_antes_de": "Una muerte en la taberna",
+  "en": {
+   "nombre": "The Black Mask",
+   "articulo": "Geography/Establishments/Arabel/Inns and Taverns/Black Mask",
+   "antes_de": "The sphere of light",
+   "titulo": "Inside The Black Mask",
+   "nota": "Only the name, the place, the renown, the affair of the sphere and one killing are documented for this tavern. The drawing, the measurements, the rooms, the yard and the people who live in it are a reconstruction.",
+   "ciudad": {
+    "articulo": "Geography/Cities/Arabel"
+   },
+   "rutas": {
+    "The sphere of light": [
+     "edificio/pb/la-vereda",
+     "the pavement"
+    ],
+    "A killing at the tavern": [
+     "edificio/pb/sala-comun",
+     "the common room"
+    ]
+   },
+   "salas_antes_de": "A killing at the tavern"
+  }
  }
 }
