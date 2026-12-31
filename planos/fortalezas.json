@@ -2229,5 +2229,105 @@
    },
    "salas_antes_de": "Who runs it"
   }
+ },
+ "arabel-spear": {
+  "nombre": "The Scarlet Spear",
+  "articulo": "Geografía/Establecimientos/Arabel/Posadas y tabernas/Scarlet Spear",
+  "antes_de": "La vecindad",
+  "titulo": "The Scarlet Spear por dentro",
+  "nota": "Está documentado que es una posada económica, dónde queda y que en 1358 DR se la recomendaba cuando The Pride of Arabel estaba llena. De la casa por dentro no se sabe nada: el dibujo, las medidas, las salas y la gente son una reconstrucción.",
+  "inicio": "#/arabel/spear",
+  "ciudad": {
+   "plano": "arabel",
+   "nombre": "Arabel",
+   "articulo": "Geografía/Ciudades/Arabel",
+   "marca": [
+    3735,
+    2507
+   ],
+   "metros": 45
+  },
+  "rutas": {
+   "La vecindad": [
+    "edificio/pb/patio",
+    "el patio"
+   ],
+   "Una noche de 1358 DR": [
+    "edificio/pb/sala-comun",
+    "la sala común"
+   ]
+  },
+  "salas_antes_de": "Una noche de 1358 DR",
+  "en": {
+   "nombre": "The Scarlet Spear",
+   "articulo": "Geography/Establishments/Arabel/Inns and Taverns/Scarlet Spear",
+   "antes_de": "The neighborhood",
+   "titulo": "Inside The Scarlet Spear",
+   "nota": "It is documented that this is a budget hostel, where it stands, and that in 1358 DR it was suggested when the Pride of Arabel was full. Nothing is known of the inside of the house: the drawing, the measurements, the rooms and the people are a reconstruction.",
+   "ciudad": {
+    "articulo": "Geography/Cities/Arabel"
+   },
+   "rutas": {
+    "The neighborhood": [
+     "edificio/pb/patio",
+     "the yard"
+    ],
+    "One night in 1358 DR": [
+     "edificio/pb/sala-comun",
+     "the common room"
+    ]
+   },
+   "salas_antes_de": "One night in 1358 DR"
+  }
+ },
+ "arabel-lion2": {
+  "nombre": "The Two-Headed Lion",
+  "articulo": "Geografía/Establecimientos/Arabel/Posadas y tabernas/The Two-Headed Lion",
+  "antes_de": "Quién lo lleva",
+  "titulo": "The Two-Headed Lion por dentro",
+  "nota": "Están documentados el salón, la cortina con el reservado, la escalera de atrás, el pasillo con sus cuartos y la trampa del techo, casi todo en 1348 DR, pero no la planta del edificio. El dibujo, las medidas y el reparto de las salas son una reconstrucción.",
+  "inicio": "#/arabel/lion2",
+  "ciudad": {
+   "plano": "arabel",
+   "nombre": "Arabel",
+   "articulo": "Geografía/Ciudades/Arabel",
+   "marca": [
+    2690,
+    2366
+   ],
+   "metros": 45
+  },
+  "rutas": {
+   "El local y su oficio": [
+    "edificio/pb/salon",
+    "el salón"
+   ],
+   "Quién lo lleva": [
+    "edificio/p1/cuarto-del-tabernero",
+    "el cuarto del tabernero"
+   ]
+  },
+  "salas_antes_de": "Precios y servicios",
+  "en": {
+   "nombre": "The Two-Headed Lion",
+   "articulo": "Geography/Establishments/Arabel/Inns and Taverns/The Two-Headed Lion",
+   "antes_de": "Who runs it",
+   "titulo": "Inside The Two-Headed Lion",
+   "nota": "The taproom, the curtain and its alcove, the back stairs, the hall with its rooms and the roof trapdoor are documented, almost all of them in 1348 DR, but the floor plan of the building is not. The drawing, the measurements and the layout of the rooms are a reconstruction.",
+   "ciudad": {
+    "articulo": "Geography/Cities/Arabel"
+   },
+   "rutas": {
+    "The place and its trade": [
+     "edificio/pb/salon",
+     "the taproom"
+    ],
+    "Who runs it": [
+     "edificio/p1/cuarto-del-tabernero",
+     "the tavernmaster's room"
+    ]
+   },
+   "salas_antes_de": "Prices and services"
+  }
  }
 }

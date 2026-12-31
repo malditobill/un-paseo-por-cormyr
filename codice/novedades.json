@@ -2436,8 +2436,8 @@
 },
 "geografía/establecimientos/arabel/posadas-y-tabernas/scarlet-spear": {
 "alta": "2026-12-22T19:29-03:00",
-"fecha": "2026-12-22T19:29-03:00",
-"huella": "104fde0892fa"
+"fecha": "2026-12-30T23:10-03:00",
+"huella": "94d4f0553a0a"
 },
 "geografía/establecimientos/arabel/posadas-y-tabernas/shassra's": {
 "alta": "2026-11-15T13:10-03:00",
@@ -2451,8 +2451,8 @@
 },
 "geografía/establecimientos/arabel/posadas-y-tabernas/the-dancing-dracolisk": {
 "alta": "2026-11-15T13:10-03:00",
-"fecha": "2026-12-11T07:54-03:00",
-"huella": "17f4d4d458d6"
+"fecha": "2026-12-30T23:10-03:00",
+"huella": "ab6a26380fd2"
 },
 "geografía/establecimientos/arabel/posadas-y-tabernas/the-dancing-dragon": {
 "alta": "2026-11-15T13:10-03:00",
@@ -2506,8 +2506,8 @@
 },
 "geografía/establecimientos/arabel/posadas-y-tabernas/the-two-headed-lion": {
 "alta": "2026-11-15T13:10-03:00",
-"fecha": "2026-12-11T07:54-03:00",
-"huella": "fcd22b15873f"
+"fecha": "2026-12-30T23:10-03:00",
+"huella": "b22c79f7d185"
 },
 "geografía/establecimientos/arabel/posadas-y-tabernas/the-watchful-lynx": {
 "alta": "2026-11-15T13:10-03:00",
@@ -4616,8 +4616,8 @@
 },
 "historia/time-of-troubles": {
 "alta": "2026-12-14T19:01-03:00",
-"fecha": "2026-12-14T19:01-03:00",
-"huella": "dbc4c556cf43"
+"fecha": "2026-12-30T23:10-03:00",
+"huella": "a86230d0b333"
 },
 "historia/war-of-regency-(rhigaerd-ii-contra-salember)": {
 "alta": "2026-12-14T19:01-03:00",
@@ -5319,6 +5319,11 @@
 "fecha": "2026-12-27T16:48-03:00",
 "huella": "06cb6c48fdf4"
 },
+"planos/arabel-lion2": {
+"alta": "2026-12-30T23:10-03:00",
+"fecha": "2026-12-30T23:10-03:00",
+"huella": "751c307416d9"
+},
 "planos/arabel-lliira": {
 "alta": "2026-12-28T22:07-03:00",
 "fecha": "2026-12-28T22:07-03:00",
@@ -5398,6 +5403,11 @@
 "alta": "2026-12-28T14:08-03:00",
 "fecha": "2026-12-28T14:08-03:00",
 "huella": "1ea8d14adf0a"
+},
+"planos/arabel-spear": {
+"alta": "2026-12-30T23:10-03:00",
+"fecha": "2026-12-30T23:10-03:00",
+"huella": "4873c8637ec7"
 },
 "planos/arabel-stirge": {
 "alta": "2026-12-30T16:46-03:00",
