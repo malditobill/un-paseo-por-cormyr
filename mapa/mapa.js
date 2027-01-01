@@ -28,7 +28,7 @@
     "Intensidad del dibujo": "Drawing intensity", "Tono sepia del dibujo": "Sepia tone of the drawing",
     "Ver todos los lugares y nombres a cualquier zoom, a escala del mapa": "Show every place and name at any zoom, to the map's scale",
     "Mostrar todo": "Show all", "Pantalla completa": "Full screen", "Salir de pantalla completa": "Exit full screen",
-    "Cerrar": "Close", "Leer el artículo →": "Read the article →", "Ver plano de la ciudad →": "See the city map →",
+    "Cerrar": "Close", "Leer el artículo →": "Read the article →", "Ver plano de la ciudad →": "See the city map →", "Ver por dentro →": "See inside →",
     "No se pudo cargar el mapa.": "The map could not be loaded.",
   }
   const tx = (t) => (EN && TR[t]) || t
@@ -198,9 +198,12 @@
     if (!EDITAR) map.on("resize", () => {
       const enVistaCompleta = map.getZoom() - map.getMinZoom() < 0.05
       map.setMinZoom(0)
-      map.setMinZoom(map.getBoundsZoom(lim))
+      // sin animación: la de Leaflet termina después y pisaría la vista de quien ubique el mapa mientras tanto
+      const lejos = map.getBoundsZoom(lim)
+      if (map.getZoom() < lejos) map.setView(map.getCenter(), lejos, { animate: false })
+      map.setMinZoom(lejos)
       if (!usado) map.fitBounds(L.latLngBounds(map.unproject([2004, 3319], Z), map.unproject([6096, 583], Z)), { animate: false })
-      else if (enVistaCompleta) map.fitBounds(lim)
+      else if (enVistaCompleta) map.fitBounds(lim, { animate: false })
       else map.panInsideBounds(lim, { animate: false })
     })
 
@@ -287,6 +290,7 @@
       delete el.dataset.elegido
     }
     // las ciudades con plano salen de web/planos.tsv (planos/niveles.js)
+    const suelto = (n) => !!(window.NIVELES && window.NIVELES.sueltoDe && window.NIVELES.sueltoDe(n))   // un castillo sin ciudad, con plano por dentro
     const conPlano = (n) => !!(window.NIVELES && window.NIVELES.ciudadDe(n))
     function mostrarFicha(f, marca) {
       const d = fichaCtl.getContainer()
@@ -298,7 +302,8 @@
         `<b>${esc(f.n)}</b>${f.tipo ? `<small>${esc(f.tipo)}</small>` : ""}` +
         (f.r ? `<p>${esc(f.r)}</p>` : "") +
         (f.u ? `<a href="${RAIZ}${encodeURI(f.u)}" class="internal">${tx("Leer el artículo →")}</a>` : "") +
-        (f.u && conPlano(f.n) ? `<br><a href="${RAIZ}${encodeURI(f.u)}#plano-de-la-ciudad" class="internal" data-nivel="${esc(f.n)}">${tx("Ver plano de la ciudad →")}</a>` : "")
+        (f.u && conPlano(f.n) ? `<br><a href="${RAIZ}${encodeURI(f.u)}#plano-de-la-ciudad" class="internal" data-nivel="${esc(f.n)}">${tx("Ver plano de la ciudad →")}</a>` : "") +
+        (f.u && suelto(f.n) ? `<br><a href="${RAIZ}${encodeURI(f.u)}#plano-por-dentro" class="internal" data-nivel="${esc(f.n)}">${tx("Ver por dentro →")}</a>` : "")
       d.querySelector(".mapa-ficha-cerrar").addEventListener("click", cerrarFicha)
       // clima de hoy en el lugar (lo arma viaje.js con el módulo de clima de la wiki)
       if (f.x != null && window.MAPA_VIAJE && window.MAPA_VIAJE.climaFicha) {

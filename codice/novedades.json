@@ -2306,8 +2306,8 @@
 },
 "geografía/castillos/high-horn": {
 "alta": "2026-11-14T17:35-03:00",
-"fecha": "2026-12-22T19:29-03:00",
-"huella": "3a7e9d3faafb"
+"fecha": "2027-01-01T19:01-03:00",
+"huella": "fae1faef8791"
 },
 "geografía/castillos/high-horn-gate": {
 "alta": "2026-12-27T16:48-03:00",
@@ -5458,6 +5458,11 @@
 "alta": "2026-12-31T19:01-03:00",
 "fecha": "2026-12-31T19:01-03:00",
 "huella": "dc4f45922b7f"
+},
+"planos/castillo-highhorn": {
+"alta": "2027-01-01T19:01-03:00",
+"fecha": "2027-01-01T19:01-03:00",
+"huella": "6f69d62dc09c"
 },
 "planos/suzail": {
 "alta": "2026-12-27T23:01-03:00",

@@ -25,13 +25,19 @@
     .then(([n, f]) => { CIUDADES = n.ciudades; EDIFICIOS = f }).catch((e) => { pedido = null; throw e }))
   const estilos = () => { if (!document.getElementById("niveles-css")) pon("link", { id: "niveles-css", rel: "stylesheet", href: RAIZ + "planos/niveles.css" + v }).catch(() => {}) }
 
+  // un edificio cuelga de su ciudad («ciudad.plano») o, si está suelto, del reino («reino»: su nombre en el mapa del reino)
+  const suelto = (c) => !!(EDIFICIOS[c] && EDIFICIOS[c].reino)
+  const madre = (c) => suelto(c) ? "reino" : EDIFICIOS[c].ciudad.plano
+  const enReino = (c) => CIUDADES[c] ? CIUDADES[c].nombre : suelto(c) ? EDIFICIOS[c].reino : ""      // el lugar del reino donde está
+  const bajables = () => [...Object.keys(CIUDADES), ...Object.keys(EDIFICIOS).filter(suelto)]
+
   const ORDEN = { recorte: 0, reino: 0, ciudad: 1, edificio: 2 }
   const anfitriones = new WeakMap()
 
   /* ---------- los tres niveles, con la misma forma ---------- */
   function reino(el) {
     const ctx = el._ctx, m = ctx.map, marco = el.querySelector(".mapa-lienzo")
-    const lugar = (c) => ctx.lugares.find((l) => l.n === CIUDADES[c].nombre)
+    const lugar = (c) => ctx.lugares.find((l) => l.n === enReino(c))
     const punto = (c) => { const l = lugar(c); return l && m.latLngToContainerPoint(m.unproject([l.x, l.y], ctx.Z)) }
     return { tipo: "reino", clave: "reino", el, marco, mapa: m, punto,
       llena: () => el.classList.contains("pantalla-completa"),
@@ -44,12 +50,15 @@
       // el lugar del artículo queda señalado, aunque de lejos su nombre no se muestre
       senala(n) { for (const x of el.querySelectorAll(".nv-aqui")) x.classList.remove("nv-aqui")
         const k = n && ctx.porNombre[n.toLowerCase()], e = k && k.getElement(); if (e) e.classList.add("nv-aqui") },
-      // la ciudad a la que se está apuntando: la que está bajo el puntero o la que se tocó, si sigue a la vista
+      // la ciudad o el edificio suelto al que se está apuntando: lo que está bajo el puntero o lo que se tocó, si sigue a la vista; entre varios, el tocado y si no el más cercano
       destino(p) {
         if (marco.classList.contains("midiendo")) return
         const w = marco.clientWidth, h = marco.clientHeight, cerca = Math.max(60, Math.min(w, h) * .2)
-        return Object.keys(CIUDADES).find((c) => { const q = punto(c); if (!q) return false
-          return Math.hypot(q.x - p.x, q.y - p.y) < cerca || (el.dataset.elegido === CIUDADES[c].nombre && q.x > 0 && q.y > 0 && q.x < w && q.y < h) })
+        let cual, d0 = cerca
+        for (const c of bajables()) { const q = punto(c); if (!q) continue
+          if (el.dataset.elegido === enReino(c) && q.x > 0 && q.y > 0 && q.x < w && q.y < h) return c
+          const d = Math.hypot(q.x - p.x, q.y - p.y); if (d < d0) { d0 = d; cual = c } }
+        return cual
       } }
   }
   // «Dónde queda»: la imagen fija del artículo. No es un nivel: es la puerta del mapa del reino
@@ -93,7 +102,7 @@
     if (tipo !== "reino") caja.addEventListener("mouseleave", () => { const N = H.actual; if (N && N.tipo === "reino" && !N.llena()) N.activa(false) })
     return H
   }
-  const padre = (H, N) => N.tipo === "edificio" ? EDIFICIOS[N.clave].ciudad.plano : "reino"
+  const padre = (H, N) => N.tipo === "edificio" ? madre(N.clave) : "reino"
 
   let REINO = null                                   // hay un solo mapa del reino por página: va al recuadro que lo pide
   async function muda(H) {
@@ -123,6 +132,12 @@
         else await guion("MAPA_INICIAR", "codice/mapa/mapa.js").catch(() => guion("MAPA_INICIAR", "mapa/mapa.js"))
         await listo
         N = reino(el)
+      } else if (suelto(clave)) {                    // un edificio suelto se abre directo sobre el mapa del reino
+        el.dataset.id = clave; el.dataset.capa = "1"; H.caja.append(el)
+        await guion("PLANO_FORTALEZA", "planos/plano-fortaleza.js")
+        await window.PLANO_FORTALEZA.montar(el)
+        el._subir = () => sube(H)
+        N = edificio(el)
       } else {
         el.classList.add("plano-ciudad"); el.dataset.ciudad = clave
         if (H.nativo === "reino") el.dataset.libre = "1"
@@ -188,13 +203,16 @@
     if (!H.caja.isConnected) { H.yendo = false; return }
     const entra = ORDEN[B.tipo] > ORDEN[A.tipo], llena = A.llena(), arriba = entra ? B : A
     // de un edificio al reino: se centra en la ciudad de ese edificio
-    const sale = !entra && (A.tipo === "edificio" && B.tipo === "reino" ? padre(H, A) : A.clave)
+    const sale = !entra && (A.tipo === "edificio" && B.tipo === "reino" && !suelto(A.clave) ? madre(A.clave) : A.clave)
     H.actual = B; recorrido(H, B); guias(H)      // antes de ubicar la vista: la guía puede cambiarle el alto al mapa
     B.el.style.visibility = ""; B.el.inert = false
-    if (llena) B.completa(true)
+    // un edificio suelto no entra en un recuadro bajo ni en el celular: va a pantalla completa, y al salir el mapa vuelve a su recuadro
+    const amplia = entra && !llena && suelto(clave) && (H.caja.clientHeight < 380 || matchMedia("(max-width:700px)").matches)
+    if (amplia || (llena && !(H.amplio && !entra))) B.completa(true)
+    H.amplio = amplia
     if (B.mapa) B.mapa.invalidateSize({ animate: false })
     if (A.tipo === "recorte") B.ubica(A.lugar); else entra ? B.entero() : B.desde(sale)
-    const p = entra ? A.punto && A.punto(A.tipo === "reino" && B.tipo === "edificio" ? padre(H, B) : clave) : A.tipo !== "recorte" && B.punto(sale)
+    const p = entra ? A.punto && A.punto(A.tipo === "reino" && B.tipo === "edificio" && !suelto(clave) ? madre(clave) : clave) : A.tipo !== "recorte" && B.punto(sale)
     const w = arriba.marco.clientWidth || 1, h = arriba.marco.clientHeight || 1
     const eje = p ? `${Math.min(100, Math.max(0, p.x / w * 100))}% ${Math.min(100, Math.max(0, p.y / h * 100))}%` : "50% 50%"
     if (A.tipo === "recorte") { if (!quieto()) B.el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300 }) }
@@ -222,7 +240,7 @@
   /* ---------- la guía: Cormyr › Arabel › La Ciudadela ---------- */
   const nombre = (c) => c === "reino" ? "Cormyr" : CIUDADES[c] ? CIUDADES[c].nombre : (EN && EDIFICIOS[c].en || EDIFICIOS[c]).nombre
   function recorrido(H, N) {
-    const r = !ORDEN[N.tipo] ? ["reino"] : N.tipo === "ciudad" ? ["reino", N.clave] : ["reino", EDIFICIOS[N.clave].ciudad.plano, N.clave]
+    const r = !ORDEN[N.tipo] ? ["reino"] : N.tipo === "ciudad" ? ["reino", N.clave] : suelto(N.clave) ? ["reino", N.clave] : ["reino", madre(N.clave), N.clave]
     // lo ya visitado más abajo queda a mano para volver
     if (!r.every((x, i) => H.rastro[i] === undefined || H.rastro[i] === x) || r.length >= H.rastro.length) H.rastro = r
   }
@@ -259,9 +277,9 @@
   }
   function baja(H, c) {
     const N = H.actual
-    if (EDIFICIOS[c] && !H.niveles[c]) {            // el edificio se abre encima del plano de su ciudad
-      const madre = EDIFICIOS[c].ciudad.plano, abre = () => { const f = H.actual.el._fortalezas; if (H.actual.clave === madre && f && f[c]) f[c].abre() }
-      return N.clave === madre ? abre() : pasa(H, madre).then(abre)
+    if (EDIFICIOS[c] && !suelto(c) && !H.niveles[c]) {            // el edificio se abre encima del plano de su ciudad
+      const suya = madre(c), abre = () => { const f = H.actual.el._fortalezas; if (H.actual.clave === suya && f && f[c]) f[c].abre() }
+      return N.clave === suya ? abre() : pasa(H, suya).then(abre)
     }
     pasa(H, c)
   }
@@ -311,7 +329,7 @@
       const b = e.target.closest(".leaflet-control-zoom-in, .leaflet-control-zoom-out")
       if (b && va(b.classList.contains("leaflet-control-zoom-in"), centro())) { e.preventDefault(); e.stopPropagation(); return }
       // «Ver plano de la ciudad», en la ficha de un lugar del reino: se abre aquí mismo
-      const a = e.target.closest("a[data-nivel]"), c = a && ciudadDe(a.dataset.nivel)
+      const a = e.target.closest("a[data-nivel]"), c = a && planoDe(a.dataset.nivel)
       if (c && !e.ctrlKey && !e.metaKey && !e.shiftKey) { e.preventDefault(); e.stopPropagation(); pasa(N.H, c) }
     }, true)
     M.addEventListener("dblclick", (e) => { if (!e.target.closest(".leaflet-control") && va(true, lugar(e.clientX, e.clientY))) { e.preventDefault(); e.stopPropagation() } }, true)
@@ -348,6 +366,7 @@
     const T = trayendo.get(H) || {}; trayendo.set(H, T)
     return (T[c] = T[c] || nivel(H, c).finally(() => delete T[c]))
   }
+  const planoDe = (n) => CIUDADES && bajables().find((c) => enReino(c) === n)
   const ciudadDe = (n) => CIUDADES && Object.keys(CIUDADES).find((c) => CIUDADES[c].nombre === n)
 
   /* ---------- engancharse a los mapas de la página ---------- */
@@ -361,7 +380,7 @@
       const N = forma(el); H.niveles[N.clave] = N; H.actual = H.propio = N; if (tipo === "reino") REINO = N
       conecta(H, N); recorrido(H, N); guias(H); botones(H, N)
       if (tipo === "edificio") {
-        const c = EDIFICIOS[N.clave].ciudad.plano
+        const c = madre(N.clave)
         el._subir = (que) => sube(H, que === "reino" ? "reino" : c)
       }
     }).catch(() => {})
@@ -373,7 +392,7 @@
     const r = document.getElementById("mapa-reino")
     if (r && r._ctx) engancha(r, "reino", () => r._ctx, reino)
   }
-  window.NIVELES = { iniciar, ciudadDe }
+  window.NIVELES = { iniciar, ciudadDe, sueltoDe: (n) => { const c = planoDe(n); return c && suelto(c) ? c : undefined } }
   document.addEventListener("nav", iniciar)
   if (document.readyState !== "loading") iniciar(); else document.addEventListener("DOMContentLoaded", iniciar)
 })()

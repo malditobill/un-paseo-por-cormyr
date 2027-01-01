@@ -6,6 +6,14 @@
 .nv>.plano-ciudad.nv-capa .pc-cuerpo{flex:1 1 auto;min-height:0;display:flex}
 .nv>.plano-ciudad.nv-capa .pc-marco{flex:1 1 auto;aspect-ratio:auto;max-height:none;min-height:0}
 .nv>#mapa-reino.nv-capa .mapa-lienzo{flex:1 1 auto;height:auto;aspect-ratio:auto;max-height:none;min-height:0}
+/* un edificio suelto, encima del mapa del reino: mismo recuadro, con la barra arriba */
+.nv>.plano-fortaleza.nv-capa .pf-marco{flex:1 1 auto;height:auto;min-height:0}
+.nv>.plano-fortaleza.nv-capa .pf-nota{display:none}
+.nv>.plano-fortaleza.nv-capa:not(.pf-full) .pf-barra{margin:0 0 6px;flex:0 0 auto}
+.nv>:is(.nv-capa,#sube-peso).pf-full{position:fixed;z-index:10000;padding:8px}
+/* donde el recuadro no alcanza se abre ya a pantalla completa: de ahí se vuelve al mapa, no al recuadro */
+.nv-chica>.plano-fortaleza.nv-capa .pf-boton:not(.pf-atras){display:none}
+@media(max-width:700px){.nv>.plano-fortaleza.nv-capa .pf-boton:not(.pf-atras){display:none}}
 .nv>:is(.nv-capa,#sube-peso):is(.pc-full,.pantalla-completa){position:fixed;z-index:10000}
 .nv-pasa>*{pointer-events:none}
 .nv>:is(.nv-arriba,#sube-peso){z-index:2;background:transparent!important}

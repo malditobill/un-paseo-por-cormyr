@@ -2471,5 +2471,51 @@
    },
    "salas_antes_de": "A killing at the tavern"
   }
+ },
+ "castillo-highhorn": {
+  "nombre": "High Horn",
+  "articulo": "Geografía/Castillos/High Horn",
+  "antes_de": "Una década de piedra",
+  "titulo": "High Horn por dentro",
+  "nota": "Están documentados los tres recintos, las puertas, los senderos, los usos de los patios, la planta baja del castillo y su torre. La forma exacta de la montaña, los accesos, el interior de los edificios y los subsuelos son una reconstrucción. El observatorio de la torre es una invención de este sitio.",
+  "inicio": "#/high-horn/castillo",
+  "reino": "High Horn",
+  "rutas": {
+   "La subida": [
+    "senderos",
+    "los tres senderos"
+   ],
+   "La guarnición": [
+    "barraca/p1/dormitorio-de-tropa",
+    "el dormitorio de tropa"
+   ],
+   "Lo que ya ocurrió aquí": [
+    "castillo/n7/aposento-del-comandante",
+    "el aposento del comandante"
+   ]
+  },
+  "salas_antes_de": "Rumores",
+  "en": {
+   "nombre": "High Horn",
+   "articulo": "Geography/Castles/High Horn",
+   "antes_de": "A decade of stone",
+   "titulo": "Inside High Horn",
+   "nota": "The three wards, the gates, the trails, the uses of the wards, the castle's ground floor and its tower are documented. The exact shape of the mountain, the approaches, the interiors of the buildings and the basements are a reconstruction. The observatory on the tower is an invention of this site.",
+   "rutas": {
+    "The way up": [
+     "senderos",
+     "the three trails"
+    ],
+    "The garrison": [
+     "barraca/p1/dormitorio-de-tropa",
+     "the troops' dormitory"
+    ],
+    "What has already happened here": [
+     "castillo/n7/aposento-del-comandante",
+     "the commander's quarters"
+    ]
+   },
+   "salas_antes_de": "Rumors"
+  }
  }
 }

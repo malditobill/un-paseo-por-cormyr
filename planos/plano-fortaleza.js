@@ -3,7 +3,8 @@
    - en su artículo: <div class="plano-fortaleza" data-id="arabel-ciudadela">, lo pone scripts/web/planos.py. Los títulos del
      artículo que figuran en «rutas» llevan un botón que mueve el plano hasta esa sala;
    - en el plano de la ciudad: se abre encima, en el mismo marco, con el enlace de la marca o al seguir acercándose, y
-     al alejarse se vuelve a la ciudad.
+     al alejarse se vuelve a la ciudad;
+   - encima del mapa del reino, si el edificio está suelto («reino» en lugar de «ciudad»): lo monta planos/niveles.js.
    No modifica plano-ciudad.js: usa el mapa que ese archivo deja en el elemento (_mapa). */
 (function () {
   "use strict"
@@ -43,15 +44,18 @@
 
   /* ---------- en el artículo del edificio ---------- */
   function articulo(el, F) {
-    const id = el.dataset.id, C = F.ciudad, pide = decodeURIComponent(location.hash), enlace = (pide + "/").startsWith(F.inicio + "/") ? pide : ""   // puede haber dos planos en el artículo: cada uno atiende lo suyo
-    el.innerHTML = `<div class="pf-barra"><a class="pf-ciudad" href="${RAIZ + (EN ? "en/" : "") + slug(C.articulo)}#plano-de-la-ciudad">${_("Ver en el plano de ", "See on the plan of ")}${C.nombre}</a><button type="button" class="pf-boton">${_("Pantalla completa", "Full screen")}</button></div>
+    const id = el.dataset.id, C = F.ciudad, capa = el.hasAttribute("data-capa"), pide = decodeURIComponent(location.hash), enlace = !capa && (pide + "/").startsWith(F.inicio + "/") ? pide : ""   // puede haber dos planos en el artículo: cada uno atiende lo suyo
+    const atras = capa ? `<button type="button" class="pf-boton pf-atras">${_("Volver al mapa de Cormyr", "Back to the map of Cormyr")}</button>`
+      : F.reino ? `<a class="pf-ciudad" href="${RAIZ + (EN ? "en/" : "")}#atlas-${slug(F.articulo).split("/").pop()}">${_("Ver en el plano de Cormyr", "See on the map of Cormyr")}</a>`
+      : `<a class="pf-ciudad" href="${RAIZ + (EN ? "en/" : "") + slug(C.articulo)}#plano-de-la-ciudad">${_("Ver en el plano de ", "See on the plan of ")}${C.nombre}</a>`
+    el.innerHTML = `<div class="pf-barra">${atras}<button type="button" class="pf-boton">${_("Pantalla completa", "Full screen")}</button></div>
       <div class="pf-marco"><button type="button" class="pf-velo"><span>${_("Recorrer el plano", "Explore the plan")}</span></button></div><p class="pf-nota">${F.nota}</p>`
-    const marco = el.querySelector(".pf-marco"), velo = el.querySelector(".pf-velo"), boton = el.querySelector(".pf-boton")
+    const marco = el.querySelector(".pf-marco"), velo = el.querySelector(".pf-velo"), boton = el.querySelector(".pf-boton:not(.pf-atras)")
     let f = null
     const abre = (hash) => {
       if (f) { if (hash) f.contentWindow.location.replace(f.src.split("#")[0] + hash); return }
-      f = visor(id, F, "articulo", hash); marco.prepend(f)
-      f.addEventListener("ruta", (e) => history.replaceState(history.state, "", e.detail === F.inicio ? location.pathname + location.search : e.detail))
+      f = visor(id, F, capa ? "plano" : "articulo", hash); marco.prepend(f)
+      if (!capa) f.addEventListener("ruta", (e) => history.replaceState(history.state, "", e.detail === F.inicio ? location.pathname + location.search : e.detail))
       // alejarse más allá del edificio sube a la ciudad (planos/niveles.js); Escape solo sale de pantalla completa
       f.addEventListener("salir", (e) => el._subir ? el._subir(e.detail) : completa(false))
       f.addEventListener("escape", () => completa(false))
@@ -65,6 +69,10 @@
     el._volver = () => { activa(true); f.contentWindow.postMessage({ fortaleza: "encuadra" }, location.origin) }
     marco.addEventListener("mouseleave", () => { if (!el.classList.contains("pf-full")) activa(false) })
     addEventListener("keydown", (e) => { if (e.key === "Escape" && el.classList.contains("pf-full")) completa(false) })
+    if (capa) {
+      el.querySelector(".pf-atras").addEventListener("click", () => el._subir()); abre()
+      return new Promise((ok) => { f.addEventListener("load", ok, { once: true }); setTimeout(ok, 25000) })
+    }
     const lleva = (hash, ya) => { abre(hash); el.scrollIntoView({ behavior: ya || matchMedia("(prefers-reduced-motion:reduce)").matches ? "instant" : "smooth", block: "center" }) }
     new IntersectionObserver((x, o) => { if (x.some((y) => y.isIntersecting)) { o.disconnect(); abre(enlace) } }, { rootMargin: "400px" }).observe(el)
     if (enlace) { abre(enlace); const va = () => setTimeout(() => lleva("", true), 60); document.readyState === "complete" ? va() : addEventListener("load", va, { once: true }) }
@@ -132,7 +140,7 @@
     lee().then((T) => {
       for (const el of arts) if (T[el.dataset.id] && !el.dataset.listo) { el.dataset.listo = "1"; estilos(); articulo(el, propio(T[el.dataset.id])) }
       // «fuera»: no ocupa lugar en la ciudad (la World Serpent), así que no se engancha a su plano
-      for (const el of pls) for (const [id, F] of Object.entries(T)) if (F.ciudad.plano === el.dataset.ciudad && !F.fuera && !(el.dataset.fort || "").split(" ").includes(id)) {
+      for (const el of pls) for (const [id, F] of Object.entries(T)) if (!F.reino && F.ciudad.plano === el.dataset.ciudad && !F.fuera && !(el.dataset.fort || "").split(" ").includes(id)) {
         el.dataset.fort = `${el.dataset.fort || ""} ${id}`.trim(); estilos()
         let hecho = false      // varios avisos del observador pueden llegar juntos: se engancha una sola vez
         const va = () => { if (hecho) return true; if (el._mapa) { hecho = true; ciudad(el, id, propio(F)); return true } }
@@ -140,7 +148,8 @@
       }
     }).catch(() => arts.forEach((el) => { el.textContent = _("No se pudo cargar el plano.", "The plan could not be loaded.") }))
   }
-  window.PLANO_FORTALEZA = { iniciar, datos: lee }
+  const montar = (el) => lee().then((T) => { el.classList.add("plano-fortaleza"); el.dataset.listo = "1"; estilos(); return articulo(el, propio(T[el.dataset.id])) })
+  window.PLANO_FORTALEZA = { iniciar, montar, datos: lee }
   document.addEventListener("nav", iniciar)
   if (document.readyState !== "loading") iniciar(); else document.addEventListener("DOMContentLoaded", iniciar)
 })()
