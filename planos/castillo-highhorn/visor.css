@@ -157,6 +157,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .lacre:focus-visible{outline:3px solid var(--vio);outline-offset:2px;border-radius:10px}
 .marca.secreto b{background:#a32c22}
 .zonas a.secreto path:not(.halo){stroke:#a32c22}
+.hojas .zonas path{stroke-width:calc(2.5px/var(--k))}.hojas .zonas a.sel path{stroke-width:calc(4px/var(--k))}.hojas .zonas a:focus-visible path{stroke-width:calc(5px/var(--k))}.hojas .zonas a:is(:hover,:focus-visible,.tema,.sel) .halo{stroke-width:calc(9px/var(--k))}
 @media(max-width:860px){.lacre{right:8px;top:6px;min-height:52px}.lacre i{width:52px;height:52px}.lacre span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);padding:0;border:0}}
 /* con doce pisos, los renglones se achican para entrar encima de la brújula; si ni así entran, la lista se desplaza */
 .corte:has(a:nth-child(12)){max-height:calc(100% - 94px);overflow-y:auto;overscroll-behavior:contain}
