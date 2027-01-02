@@ -9,7 +9,7 @@ const src = r => (window.INCRUSTADO && INCRUSTADO[r]) ? (URLS[r] ||= URL.createO
 // dentro de un marco (artículo del edificio o plano de la ciudad, plano-fortaleza.js): empieza en el edificio y avisa al de afuera
 const MARCO = parent !== window ? new URLSearchParams(location.search).get('marco') || '' : '', avisa = (que, hash) => parent.postMessage({fortaleza: que, hash}, location.origin);
 if (MARCO) document.documentElement.classList.add('marco');
-const ve = h => h === '#salir' ? avisa('salir') : h === '#salir-reino' ? avisa('salir', 'reino') : MARCO ? location.replace(h) : location.hash = h;   // en el marco no se llena el historial del lector
+const ve = h => { if (DM && h.startsWith('#salir')) rompe(false); va(h); }, va = h => h === '#salir' ? avisa('salir') : h === '#salir-reino' ? avisa('salir', 'reino') : MARCO ? location.replace(h) : location.hash = h;   // en el marco no se llena el historial del lector
 if (MARCO) addEventListener('click', e => { const a = e.target.closest?.('a[href^="#"]'); if (a && !e.defaultPrevented) { e.preventDefault(); ve(a.getAttribute('href')); } });
 const URLS = {};
 // inglés (W.en): textos propios del visor y medidas en pies
@@ -23,19 +23,76 @@ const conRotulos = async (i, ruta) => { const t = await (await fetch(src(ruta)))
 const lugar = () => {
   const p = decodeURIComponent(location.hash.replace(/^#\/?/, '')).split('/').filter(Boolean), L = {p};
   const c = W.ciudades[p[0]]; if (!c) return L; L.ciudad = p[0];
-  const f = c.fortalezas?.[p[1]]; if (!f) return L; L.fort = p[1]; L.f = f;
+  const f = abierta(c.fortalezas?.[p[1]]); if (!f) return L; L.fort = p[1]; L.f = f;
   L.piso = 'techos';
   if (p[2] === 'piso' && f.conjunto.niveles.some(n => n.id === p[3])) { L.piso = p[3]; return L; }
   if (p[2] === 'tema' && f.temas[p[3]]) { L.tema = p[3]; return L; }
   const e = f.edificios[p[2]]; if (!e) return L; L.ed = p[2]; L.e = e;
   if (!e.planos) { L.piso = f.conjunto.niveles.some(n => n.id === 'pb') ? 'pb' : 'techos'; return L; }
-  L.piso = e.planos.niveles.find(n => n.id === p[3]) ? p[3] : e.planos.niveles.some(n => n.id === 'pb') ? 'pb' : e.planos.niveles[0].id;
+  L.piso = e.planos.niveles.find(n => n.id === p[3]) ? p[3] : encima(f, p[2], p[3]) || (e.planos.niveles.some(n => n.id === 'pb') ? 'pb' : e.planos.niveles[0].id);
   if (e.salas[p[4]] && L.piso === p[3]) L.sala = p[4];
   return L;
 };
 // una parte del conjunto puede ser una sala de otro edificio (va: [edificio, piso, sala])
 const irA = (L, k) => dir(L, ...(L.f.edificios[k].va || [k]));
 const base = L => `#/${L.ciudad}/${L.fort}`, dir = (L, ...x) => [base(L), ...x].join('/');
+
+/* ---------- modo DM ----------
+   Una fortaleza puede traer un bloque «dm» con lo que solo se ve al romper el lacre: partes, salas, pisos y temas. Arranca siempre
+   apagado y no se guarda: dura lo que dure abierto el visor, y salir al mapa de afuera lo apaga. Apagado, nada de la página lo cuenta ni lo nombra. */
+let DM = false; const abiertas = new Map();
+const suma = (n, x) => x ? {...n, ...x, salas: [...(x.salas || n.salas), ...(x.mas || [])]} : n;
+function abierta(f) {
+  if (!DM || !f?.dm) return f;
+  if (!abiertas.has(f)) {
+    const d = f.dm, eds = {...f.edificios}, por = (ns, id) => ns?.find(n => n.id === id);
+    for (const [k, x] of Object.entries(d.edificios || {})) { const e = eds[k], ns = x.planos?.niveles; if (!e) { eds[k] = x; continue; }
+      const pisos = e.planos.niveles.flatMap(n => [...(ns || []).filter(m => m.bajo === n.id), suma(n, por(ns, n.id))]);
+      eds[k] = {...e, ...x, salas: {...e.salas, ...x.salas}, niveles: {...e.niveles, ...x.niveles}, planos: {...e.planos, niveles: pisos}}; }
+    abiertas.set(f, {...f, ...(d.cifras && {cifras: d.cifras}), edificios: eds, temas: {...f.temas, ...d.temas}, conjunto: {...f.conjunto, niveles: f.conjunto.niveles.map(n => suma(n, por(d.conjunto?.niveles, n.id)))}});
+  }
+  return abiertas.get(f);
+}
+// un enlace a un piso secreto con el modo apagado cae en el piso que tiene encima
+const encima = (f, e, n) => !DM && f?.dm?.edificios?.[e]?.planos?.niveles.find(x => x.id === n)?.bajo;
+// y la dirección queda en lo que de verdad se ve
+function corrige() {
+  if (!L.f?.dm || L.p.length < 3) return;
+  const q = L.tema ? dir(L, 'tema', L.tema) : L.ed ? dir(L, L.ed, ...(L.e.planos && L.p[3] ? [L.piso, ...(L.sala ? [L.sala] : [])] : [])) : L.p[2] === 'piso' && L.p[3] === L.piso ? dir(L, 'piso', L.piso) : base(L);
+  if (q !== '#/' + L.p.join('/')) history.replaceState(null, '', q);
+}
+let lacre = null;
+// en el artículo, el sitio pone encima el botón «Recorrer el plano»: mientras esté, el lacre no se ve
+const caja = MARCO ? window.frameElement?.closest('.plano-fortaleza') : null, tapado = () => { const v = caja?.querySelector('.pf-velo'); return !!v && parent.getComputedStyle(v).display !== 'none'; };
+if (caja) new MutationObserver(() => lacre && sella()).observe(caja, {attributes: true, attributeFilter: ['class']});
+const rueda = c => !!c && c.scrollHeight > c.clientHeight + 1;      // la lista de pisos, cuando no entra entera
+function sella() {
+  if (!L.f?.dm) { if (lacre) lacre.hidden = true; return; }
+  if (!lacre) {
+    lacre = document.createElement('button'); lacre.type = 'button'; lacre.className = 'lacre'; lacre.innerHTML = `<span>${_('Secretos para el DM', 'DM secrets')}</span><i aria-hidden="true"></i>`;
+    lacre.title = _('Secretos para el DM', 'DM secrets'); lacre.onclick = () => rompe(!DM); mesa.append(lacre);
+  }
+  lacre.hidden = tapado(); lacre.setAttribute('aria-pressed', DM);
+}
+// encender o apagar: la cámara no se mueve; cambian el dibujo, las zonas y la ficha
+function rompe(si) {
+  DM = si; sella();
+  const cambia = () => {
+    if (DM !== si) return;
+    const nombre = $('h1', panel)?.textContent, alto = panel.scrollTop; L = lugar(); corrige(); if (MARCO) avisa('ruta', decodeURIComponent(location.hash));
+    if (tema && !L.f.temas[tema]) tema = null;
+    if (claveDe(L) !== actual.clave) return ir();
+    corta(); pon(actual, cam); pone_pisos(actual); actual.el.classList.toggle('recien', !si);      // al apagar, sin fundido: nada secreto queda a medio borrar
+    arma(); marcas(true); regla(); migas(); hoja();
+    if ($('h1', panel).textContent === nombre) panel.scrollTop = alto;
+    if (actual.t === 'e') setTimeout(() => actual.t === 'e' && L.e?.planos?.niveles.forEach(n => piso(actual, n.svg)), 400);
+  };
+  if (!si) return cambia();
+  // al encender se espera el dibujo nuevo, para que el plano no parpadee
+  const M = lugar(); if (claveDe(M) !== actual.clave) return cambia();
+  Promise.all(pone_pisos(actual, M).map(i => i.complete && i.naturalWidth ? 0 : new Promise(ok => { i.addEventListener('load', ok, {once: true}); setTimeout(ok, 2500); }))).then(cambia);
+}
+const pone_pisos = (E, l = L) => E.t === 'e' || E.t === 'f' ? [nivelDe(l).svg, nivelDe(l).capa].filter(Boolean).map(r => piso(E, r, nivelDe(l).caja)) : [];
 
 /* ---------- escenas ---------- */
 let L = {}, cam = null, actual = null, viva = 0, fantasma = false, tema = null, meta = null;
@@ -137,18 +194,19 @@ function arma() {
       const f = E.t === 'f' ? L.f.edificios[s.id] : L.e.salas[s.id]; if (!f) continue;
       const toca = T && (E.t === 'f' ? (f.temas || []).includes(T) || Object.values(f.salas || {}).some(x => x.temas?.includes(T)) : f.temas?.includes(T));
       const sel = s.id === (E.t === 'f' ? L.ed : L.sala), href = E.t === 'f' ? irA(L, s.id) : dir(L, L.ed, L.piso, s.id);
-      h.push(`<a href="${href}" aria-label="${esc(f.n)}" class="${sel ? 'sel ' : ''}${toca ? 'tema' : ''}" ${sel ? 'aria-current="true"' : ''}><title>${esc(f.n)}</title><path class="halo" d="${s.d}"/><path fill-rule="evenodd" d="${s.d}"/></a>`);
-      if (E.t === 'f') pone(...f.punto || s.centro, f.num, f.n, href, 'solo' + (toca ? ' tema' : ''));
+      h.push(`<a href="${href}" aria-label="${esc(f.n)}" class="${sel ? 'sel ' : ''}${f.secreto ? 'secreto ' : ''}${toca ? 'tema' : ''}" ${sel ? 'aria-current="true"' : ''}><title>${esc(f.n)}</title><path class="halo" d="${s.d}"/><path fill-rule="evenodd" d="${s.d}"/></a>`);
+      if (E.t === 'f') pone(...f.punto || s.centro, f.num, f.n, href, 'solo' + (f.secreto ? ' secreto' : '') + (toca ? ' tema' : ''));
     }
     E.svg.innerHTML = h.join('');
   }
   const ac = $('.activo'); ac.hidden = !(E.t === 'e' && tema); if (tema) { ac.textContent = L.f?.temas[tema].nombre; ac.setAttribute('aria-label', _('Dejar de marcar: ', 'Stop marking: ') + ac.textContent); ac.title = _('Dejar de marcar este tema', 'Stop marking this theme'); }
   $('.corte').innerHTML = E.t === 'f' ? [['techos', _('Desde arriba', 'From above')], ['alto', _('Piso alto', 'Upper floor')], ['pb', _('Planta baja', 'Ground floor')]].filter(([k]) => L.f.conjunto.niveles.some(n => n.id === k)).map(([k, n]) => `<a class="${k === 'pb' ? 'suelo' : ''}" href="${k === 'techos' ? base(L) : dir(L, 'piso', k)}" ${k === L.piso ? 'aria-current="true"' : ''}>${n}</a>`).join('') : E.t === 'e' ? [...L.e.planos.niveles].reverse().map(n => { const i = L.e.niveles[n.id], T = tema && Object.values(L.e.salas).some(s => s.nivel === n.id && s.temas?.includes(tema));
     return `<a href="${dir(L, L.ed, n.id)}" class="${i.cota < 0 ? 'bajo ' : ''}${i.cota === 0 ? 'suelo ' : ''}${T ? 'tema' : ''}" ${n.id === L.piso ? 'aria-current="true"' : ''}>${esc(i.n)} <small>${i.cota > 0 ? '+' : ''}${altura(i.cota)}</small></a>`; }).join('') : '';
+  const pisos = $('.corte'), este = $('.corte [aria-current]'); if (este && rueda(pisos)) pisos.scrollTop = este.offsetTop - pisos.clientHeight / 2;
   leyenda();
   const gh = $('.fantasma'), i = E.t === 'e' ? L.e.planos.niveles.findIndex(n => n.id === L.piso) : 0;
   gh.hidden = !(E.t === 'e' && i > 0); gh.setAttribute('aria-pressed', fantasma);
-  for (const [r, im] of Object.entries(E.pisos)) { const top = r === nivelDe(L).svg, bajo = E.t === 'e' && fantasma && i > 0 && r === L.e.planos.niveles[i - 1].svg;
+  for (const [r, im] of Object.entries(E.pisos)) { const top = r === nivelDe(L).svg || r === nivelDe(L).capa, bajo = E.t === 'e' && fantasma && i > 0 && r === L.e.planos.niveles[i - 1].svg;
     im.style.opacity = top ? 1 : bajo ? .45 : 0; im.style.visibility = top || bajo ? 'visible' : 'hidden'; im.style.zIndex = bajo ? 2 : ''; im.style.mixBlendMode = bajo ? 'multiply' : ''; }
   E.svg.style.zIndex = 3;
 }
@@ -190,10 +248,10 @@ function hoja() {
     h = `<h1 tabindex="-1">${esc(t.nombre)}</h1><p class="sub">${esc(L.f.nombre)}${_(' por tema', ' by theme')}</p><p>${esc(t.texto)}</p>${t.tablas.map(b => `<h2>${esc(b.titulo)}</h2><table class="tabla">${b.filas.map(([a, n, d]) => `<tr><th scope="row">${esc(a)}${d ? `<small>${esc(d)}</small>` : ''}</th><td>${esc(n)}</td></tr>`).join('')}</table>`).join('')}<p class="recon">${esc(t.nota || _('Los números de estas tablas son una reconstrucción: no están documentados.', 'The figures in these tables are a reconstruction: they are not documented.'))}</p>${sabido(t.sabido)}${gente(L.f, t.pnj)}<h2>${_('Dónde verlo', 'Where to see it')}</h2><ul class="lista">${salas.map(([q, e, ss]) => ss.length ? ss.map(([k, s]) => fila(dir(L, q, s.nivel, k.split('@')[0]), s.n, `${e.n}, ${e.niveles[s.nivel].n.toLowerCase()}`)).join('') : fila(dir(L, q), e.n, e.que)).join('')}</ul>${temas(L)}`; }
   else if (!L.ed) h = `<h1 tabindex="-1">${esc(L.f.nombre)}</h1><p class="sub">${esc(L.f.lema)}. ${esc(L.f.donde)}.</p><p>${esc(L.f.resumen)}</p>${MARCO === 'articulo' ? '' : `<p><a href="${W.wiki}${encodeURI(L.f.wiki)}">${esc(L.f.articulo || _('Leer el artículo de la Ciudadela', 'Read the article on the Citadel'))}</a></p>`}<ul class="cifras">${L.f.cifras.map(([a, b]) => `<li><b>${esc(a)}</b>${esc(b)}</li>`).join('')}</ul><p class="recon">${_('Cifras reconstruidas: no están documentadas.', 'Reconstructed figures: they are not documented.')}</p>${temas(L)}<h2>${esc(L.f.partes || _('Los edificios', 'The buildings'))}</h2><ul class="lista">${Object.entries(L.f.edificios).sort((a, b) => a[1].num - b[1].num).map(([k, e]) => fila(irA(L, k), e.n, e.que, '', e.num)).join('')}</ul>${sabido(L.f.sabido)}<h2>${_('Lo que pasó aquí', 'What happened here')}</h2><table class="tabla hist">${L.f.historia.map(([a, t]) => `<tr><th scope="row"><b>${esc(a)}</b><br>${esc(t)}</th></tr>`).join('')}</table><p class="aviso">${esc(L.f.aviso)}</p><p class="legal" lang="en">${W.legal}</p>`;
   else if (!L.sala) { const e = L.e, ns = e.planos ? [...e.planos.niveles].reverse() : [];
-    h = `<h1 tabindex="-1">${esc(e.n)}</h1><p class="sub">${esc(e.que)}</p><p class="recon">${e.recon ? esc(e.recon) : _('Edificio, medidas y salas: reconstrucción, sin documentar.', 'Building, measurements and rooms: a reconstruction, not documented.')}</p><p>${esc(e.texto)}</p>${e.guarda ? `<dl><div><dt>${_('Qué hay', 'What is here')}</dt><dd>${esc(lista(e.guarda))}</dd></div></dl>` : ''}${ns.map(n => `<h2>${esc(e.niveles[n.id].n)}</h2><ul class="lista">${n.salas.filter(s => ficha(L, n.id, s.id)).map(s => fila(dir(L, L.ed, n.id, s.id), ficha(L, n.id, s.id).n, '', area(s.m2))).join('')}</ul>`).join('')}${sabido(e.sabido)}`; }
+    h = `<h1 tabindex="-1">${esc(e.n)}</h1><p class="sub">${esc(e.que)}</p><p class="recon">${e.recon ? esc(e.recon) : _('Edificio, medidas y salas: reconstrucción, sin documentar.', 'Building, measurements and rooms: a reconstruction, not documented.')}</p><p>${esc(e.texto)}</p>${e.guarda ? `<dl><div><dt>${_('Qué hay', 'What is here')}</dt><dd>${esc(lista(e.guarda))}</dd></div></dl>` : ''}${ns.map(n => `<h2>${esc(e.niveles[n.id].n)}</h2><ul class="lista">${n.salas.filter(s => ficha(L, n.id, s.id)).map(s => fila(dir(L, L.ed, n.id, s.id), ficha(L, n.id, s.id).n, '', ficha(L, n.id, s.id).punto ? '' : area(s.m2))).join('')}</ul>`).join('')}${sabido(e.sabido)}`; }
   else { const s = L.e.salas[L.sala], z = nivelDe(L).salas.find(x => x.id === L.sala), o = orden(L), i = o.findIndex(([n, k]) => n === L.piso && k === L.sala);
     const mm = Object.entries(z.muebles || {}).filter(([k]) => MUEBLES[k]).map(([k, n]) => `${n} ${MUEBLES[k][n > 1 ? 1 : 0]}`), v = [o[i - 1], o[i + 1]];
-    h = `<h1 tabindex="-1">${esc(s.n)}</h1><p class="sub">${esc(L.e.niveles[L.piso].n)}, ${L.e.niveles[L.piso].cota ? _('a ', 'at ') + altura(L.e.niveles[L.piso].cota) : _('a nivel del patio', 'at courtyard level')}${EN && L.e.niveles[L.piso].cota ? '' : '.'} ${area(z.m2)}</p><p class="recon">${s.recon ? esc(s.recon) : _('Uso, gente, objetos y medidas: reconstrucción, sin documentar.', 'Use, people, objects and measurements: a reconstruction, not documented.')}</p><dl><div><dt>${_('Para qué se usa', 'What it is for')}</dt><dd>${esc(s.uso)}</dd></div><div><dt>${_('Quiénes', 'Who')}</dt><dd>${esc(s.quienes)}</dd></div>${s.guarda ? `<div><dt>${_('Qué guarda', 'What it holds')}</dt><dd><ul>${s.guarda.map(g => `<li>${esc(g)}</li>`).join('')}</ul></dd></div>` : ''}${mm.length ? `<div><dt>${_('Qué se ve en el plano', 'What the plan shows')}</dt><dd>${esc(lista(mm))}.</dd></div>` : ''}</dl>${sabido(s.sabido)}${gente(L.f, s.pnj)}${s.temas ? `<h2>${_('Seguir por tema', 'Follow a theme')}</h2><div class="temas">${s.temas.map(t => `<a class="btn" href="${dir(L, 'tema', t)}">${esc(L.f.temas[t].nombre)}</a>`).join('')}</div>` : ''}<nav class="sigue" aria-label="${_('Salas vecinas', 'Neighboring rooms')}">${v.map((x, j) => x ? `<a href="${dir(L, L.ed, ...x)}"><small>${j ? _('Siguiente', 'Next') : _('Anterior', 'Previous')}</small>${esc(ficha(L, ...x).n)}</a>` : '<span></span>').join('')}</nav>`; }
+    h = `<h1 tabindex="-1">${esc(s.n)}</h1><p class="sub">${esc(L.e.niveles[L.piso].n)}, ${L.e.niveles[L.piso].cota ? _('a ', 'at ') + altura(L.e.niveles[L.piso].cota) : _('a nivel del patio', 'at courtyard level')}${EN && L.e.niveles[L.piso].cota ? '' : '.'} ${s.punto ? '' : area(z.m2)}</p><p class="recon">${s.recon ? esc(s.recon) : _('Uso, gente, objetos y medidas: reconstrucción, sin documentar.', 'Use, people, objects and measurements: a reconstruction, not documented.')}</p><dl><div><dt>${_('Para qué se usa', 'What it is for')}</dt><dd>${esc(s.uso)}</dd></div><div><dt>${_('Quiénes', 'Who')}</dt><dd>${esc(s.quienes)}</dd></div>${s.guarda ? `<div><dt>${_('Qué guarda', 'What it holds')}</dt><dd><ul>${s.guarda.map(g => `<li>${esc(g)}</li>`).join('')}</ul></dd></div>` : ''}${mm.length ? `<div><dt>${_('Qué se ve en el plano', 'What the plan shows')}</dt><dd>${esc(lista(mm))}.</dd></div>` : ''}</dl>${sabido(s.sabido)}${gente(L.f, s.pnj)}${s.temas ? `<h2>${_('Seguir por tema', 'Follow a theme')}</h2><div class="temas">${s.temas.map(t => `<a class="btn" href="${dir(L, 'tema', t)}">${esc(L.f.temas[t].nombre)}</a>`).join('')}</div>` : ''}<nav class="sigue" aria-label="${_('Salas vecinas', 'Neighboring rooms')}">${v.map((x, j) => x ? `<a href="${dir(L, L.ed, ...x)}"><small>${j ? _('Siguiente', 'Next') : _('Anterior', 'Previous')}</small>${esc(ficha(L, ...x).n)}</a>` : '<span></span>').join('')}</nav>`; }
   panel.innerHTML = h; panel.scrollTop = 0; if (MARCO) for (const a of panel.querySelectorAll('a[href]:not([href^="#"]):not([target])')) a.target = '_top';
 }
 const ficha = (L, n, s) => { const f = L.e.salas[s]; return f && f.nivel === n ? f : null; };
@@ -206,12 +264,12 @@ function migas() {
 
 /* ---------- ir ---------- */
 function ir(primera) {
-  const antes = L; L = lugar(); if (MARCO && !L.fort) { history.replaceState(null, '', W.inicio); L = lugar(); } if (MARCO) avisa('ruta', decodeURIComponent(location.hash)); if (L.tema) tema = L.tema; else if (!L.ed) tema = null;
+  const antes = L; L = lugar(); if (MARCO && !L.fort) { history.replaceState(null, '', W.inicio); L = lugar(); } corrige(); if (MARCO) avisa('ruta', decodeURIComponent(location.hash)); if (L.tema) tema = L.tema; else if (!L.ed) tema = null;
   const E = escena(claveDe(L), L), cambia = E !== actual;
-  if (E.t === 'e' || E.t === 'f') piso(E, nivelDe(L).svg, nivelDe(L).caja);
+  pone_pisos(E); sella();
   const quieroSala = L.sala || (E.t === 'f' && L.ed);
   let c = null;
-  meta = () => {
+  meta = () => { const quieroSala = L.sala || (E.t === 'f' && L.ed);      // la sala pudo desaparecer al apagar el modo DM
   if (quieroSala) { let c; const s = nivelDe(L).salas.find(s => s.id === quieroSala), [a, b, x, y] = s.caja, m = Math.max(3, (x - a) * .22, (y - b) * .22); c = encuadre(E, [a - m, b - m, x + m, y + m], .02); c.z = Math.min(c.z, maximo(E)); return c; }
   return encuadre(E, E.t === 'c' ? W.ciudades[L.ciudad].foco : nivelDe(L)?.foco || E.caja, E.t === 'r' || E.t === 'c' ? -.0 : .03);
   };
@@ -225,7 +283,7 @@ function ir(primera) {
 }
 addEventListener('hashchange', () => ir());
 // al volver desde el plano de la ciudad: otra vez el edificio entero
-if (MARCO) addEventListener('message', e => { if (e.origin !== location.origin || e.data?.fortaleza !== 'encuadra' || !actual) return; freno = performance.now() + 500; tapa = freno + 700; corta(); if (location.hash !== W.inicio) ve(W.inicio); cam = meta(); pon(actual, cam); marcas(true); regla(); });
+if (MARCO) addEventListener('message', e => { if (e.origin !== location.origin || e.data?.fortaleza !== 'encuadra' || !actual) return; freno = performance.now() + 500; tapa = freno + 700; if (DM) rompe(false); corta(); if (location.hash !== W.inicio) ve(W.inicio); cam = meta(); pon(actual, cam); marcas(true); regla(); });
 addEventListener('resize', () => { if (!actual) return; viva++; dejaSolo(actual); cam = meta(); pon(actual, cam); marcas(true); regla(); });
 
 /* ---------- mano, rueda y teclado ---------- */
@@ -242,15 +300,15 @@ function sale(z) {
 function zoom(k, px, py) { if (performance.now() < freno) return true; if (k < 1 && sale(cam.z * k)) return true; const E = actual, [vw, vh] = vista(), z = Math.min(maximo(E), Math.max(minimo(E), cam.z * k)); px ??= vw / 2; py ??= vh / 2;
   cam = {...cam, x: cam.x + (px - vw / 2) * (1 / cam.z - 1 / z), y: cam.y + (py - vh / 2) * (1 / cam.z - 1 / z), z}; tope(); }
 function tope() { const E = actual, [a, b, c, d] = E.caja; cam.x = Math.min(c, Math.max(a, cam.x)); cam.y = Math.min(d, Math.max(b, cam.y)); pon(E, cam); marcas(true); regla(); }
-mesa.addEventListener('pointerdown', e => { if (e.target.closest('.corte,.lado,.abajo,.leyenda')) return; if (!dedos.size) { corta(); movido = false; d0 = 0; } dedos.set(e.pointerId, [e.clientX, e.clientY]); });
+mesa.addEventListener('pointerdown', e => { if (e.target.closest('.corte,.lado,.abajo,.leyenda,.lacre')) return; if (!dedos.size) { corta(); movido = false; d0 = 0; } dedos.set(e.pointerId, [e.clientX, e.clientY]); });
 addEventListener('pointermove', e => { const p = dedos.get(e.pointerId); if (!p) return; const n = [e.clientX, e.clientY];
   if (dedos.size === 1) { d0 += Math.hypot(n[0] - p[0], n[1] - p[1]); if (d0 > 6) { movido = true; mesa.classList.add('arrastra'); } if (movido) { cam.x -= (n[0] - p[0]) / cam.z; cam.y -= (n[1] - p[1]) / cam.z; tope(); } }
   else { movido = true; const o = [...dedos].find(([k]) => k !== e.pointerId)[1], r = mesa.getBoundingClientRect(); if (zoom(Math.hypot(n[0] - o[0], n[1] - o[1]) / Math.max(1, Math.hypot(p[0] - o[0], p[1] - o[1])), (n[0] + o[0]) / 2 - r.left, (n[1] + o[1]) / 2 - r.top)) { dedos.clear(); return; } cam.x -= (n[0] - p[0]) / 2 / cam.z; cam.y -= (n[1] - p[1]) / 2 / cam.z; tope(); }
   dedos.set(e.pointerId, n); });
 for (const t of ['pointerup', 'pointercancel']) addEventListener(t, e => { dedos.delete(e.pointerId); if (!dedos.size) mesa.classList.remove('arrastra'); });
-mesa.addEventListener('click', e => { if (movido && !e.target.closest('.corte,.lado,.abajo,.leyenda')) { e.preventDefault(); e.stopPropagation(); } }, true);
+mesa.addEventListener('click', e => { if (movido && !e.target.closest('.corte,.lado,.abajo,.leyenda,.lacre')) { e.preventDefault(); e.stopPropagation(); } }, true);
 mesa.addEventListener('dragstart', e => e.preventDefault());
-mesa.addEventListener('wheel', e => { if (e.target.closest('.leyenda')) return; e.preventDefault(); const ya = performance.now(); if (ya < freno) { if (freno < tapa) freno = Math.min(tapa, Math.max(freno, ya + 160)); return; } corta(); const r = mesa.getBoundingClientRect(); zoom(Math.exp(-e.deltaY * (e.deltaMode ? .05 : .0016)), e.clientX - r.left, e.clientY - r.top); }, {passive: false});
+mesa.addEventListener('wheel', e => { if (e.target.closest('.leyenda') || rueda(e.target.closest('.corte'))) return; e.preventDefault(); const ya = performance.now(); if (ya < freno) { if (freno < tapa) freno = Math.min(tapa, Math.max(freno, ya + 160)); return; } corta(); const r = mesa.getBoundingClientRect(); zoom(Math.exp(-e.deltaY * (e.deltaMode ? .05 : .0016)), e.clientX - r.left, e.clientY - r.top); }, {passive: false});
 const cerca = k => { if (performance.now() < freno) return; corta(); const a = cam; if (zoom(k)) return; const b = cam; cam = a; volar(b, 200); };
 $('#mas').onclick = () => cerca(1.6); $('#menos').onclick = () => cerca(1 / 1.6);
 $('#todo').onclick = () => { corta(); volar(encuadre(actual, actual.t === 'c' ? W.ciudades[L.ciudad].foco : nivelDe(L)?.foco || actual.caja, .03)); };
